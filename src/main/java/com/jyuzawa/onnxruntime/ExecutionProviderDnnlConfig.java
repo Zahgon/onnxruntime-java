@@ -15,22 +15,21 @@ final class ExecutionProviderDnnlConfig extends ExecutionProviderObjectConfig {
 
     @Override
     protected MemorySegment create(ApiImpl api, MemorySegment out) {
-        return api.CreateDnnlProviderOptions.apply(out);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected void release(ApiImpl api, MemorySegment config) {
-        api.ReleaseDnnlProviderOptions.apply(config);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    protected MemorySegment update(
-            ApiImpl api, MemorySegment config, MemorySegment keys, MemorySegment values, int numProperties) {
-        return api.UpdateDnnlProviderOptions.apply(config, keys, values, numProperties);
+    protected MemorySegment update(ApiImpl api, MemorySegment config, MemorySegment keys, MemorySegment values, int numProperties) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected MemorySegment append(ApiImpl api, MemorySegment sessionOptions, MemorySegment config) {
-        return api.SessionOptionsAppendExecutionProvider_Dnnl.apply(sessionOptions, config);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

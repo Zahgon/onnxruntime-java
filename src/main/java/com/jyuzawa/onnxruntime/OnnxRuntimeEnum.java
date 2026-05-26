@@ -12,17 +12,17 @@ import java.util.Set;
 import java.util.stream.Stream;
 
 interface OnnxRuntimeEnum {
+
     int getNumber();
 
     static final class NumberMap<T extends Enum<T> & OnnxRuntimeEnum> extends AbstractMap<Integer, T> {
+
         private final Object[] table;
+
         private final Set<Entry<Integer, T>> entrySet;
 
         public NumberMap(Class<T> clazz) {
-            int maxNum = Stream.of(clazz.getEnumConstants())
-                    .map(OnnxRuntimeEnum::getNumber)
-                    .max(Integer::compare)
-                    .get();
+            int maxNum = Stream.of(clazz.getEnumConstants()).map(OnnxRuntimeEnum::getNumber).max(Integer::compare).get();
             this.table = new Object[maxNum + 1];
             Set<Entry<Integer, T>> entrySet = new LinkedHashSet<>();
             for (T value : clazz.getEnumConstants()) {
@@ -35,24 +35,18 @@ interface OnnxRuntimeEnum {
 
         @Override
         public T get(Object key) {
-            return getOrDefault(key, null);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @SuppressWarnings("unchecked")
         @Override
         public T getOrDefault(Object key, T defaultValue) {
-            if (key instanceof Integer number && number >= 0 && number < table.length) {
-                Object value = table[number];
-                if (value != null) {
-                    return (T) value;
-                }
-            }
-            return defaultValue;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Set<Entry<Integer, T>> entrySet() {
-            return entrySet;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

@@ -5,7 +5,6 @@
 package com.jyuzawa.onnxruntime;
 
 import static com.jyuzawa.onnxruntime_extern.onnxruntime_all_h.*;
-
 import java.lang.System.Logger;
 import java.lang.System.Logger.Level;
 import java.lang.foreign.Arena;
@@ -23,15 +22,13 @@ import java.util.Map;
  * @since 1.0.0
  */
 public enum OnnxRuntimeLoggingLevel implements OnnxRuntimeEnum {
-    VERBOSE(ORT_LOGGING_LEVEL_VERBOSE()),
-    INFO(ORT_LOGGING_LEVEL_INFO()),
-    WARNING(ORT_LOGGING_LEVEL_WARNING()),
-    ERROR(ORT_LOGGING_LEVEL_ERROR()),
-    FATAL(ORT_LOGGING_LEVEL_FATAL());
+
+    VERBOSE(ORT_LOGGING_LEVEL_VERBOSE()), INFO(ORT_LOGGING_LEVEL_INFO()), WARNING(ORT_LOGGING_LEVEL_WARNING()), ERROR(ORT_LOGGING_LEVEL_ERROR()), FATAL(ORT_LOGGING_LEVEL_FATAL());
 
     private static final Logger LOG = System.getLogger(Environment.class.getName());
 
     static final MemorySegment LOG_CALLBACK = createCallback();
+
     static final OnnxRuntimeLoggingLevel DEFAULT = getDefaultLogLevel(LOG);
 
     private final int number;
@@ -42,11 +39,10 @@ public enum OnnxRuntimeLoggingLevel implements OnnxRuntimeEnum {
 
     @Override
     public int getNumber() {
-        return number;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private static final Map<Integer, OnnxRuntimeLoggingLevel> NUMBER_TO_VALUE =
-            new NumberMap<>(OnnxRuntimeLoggingLevel.class);
+    private static final Map<Integer, OnnxRuntimeLoggingLevel> NUMBER_TO_VALUE = new NumberMap<>(OnnxRuntimeLoggingLevel.class);
 
     /**
      * Get a level based off its internal number.
@@ -54,24 +50,21 @@ public enum OnnxRuntimeLoggingLevel implements OnnxRuntimeEnum {
      * @return the level, VERBOSE if not found
      */
     public static final OnnxRuntimeLoggingLevel forNumber(int number) {
-        return NUMBER_TO_VALUE.getOrDefault(number, VERBOSE);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings("unused")
-    private static final void logCallback(
-            MemorySegment parameterAddress,
-            int level,
-            MemorySegment categoryAddress,
-            MemorySegment idAddress,
-            MemorySegment locationAddress,
-            MemorySegment messageAddress) {
-        Level theLevel =
-                switch (OnnxRuntimeLoggingLevel.forNumber(level)) {
-                    case VERBOSE -> Level.DEBUG;
-                    case INFO -> Level.INFO;
-                    case WARNING -> Level.WARNING;
-                    case FATAL, ERROR -> Level.ERROR;
-                };
+    private static final void logCallback(MemorySegment parameterAddress, int level, MemorySegment categoryAddress, MemorySegment idAddress, MemorySegment locationAddress, MemorySegment messageAddress) {
+        Level theLevel = switch(OnnxRuntimeLoggingLevel.forNumber(level)) {
+            case VERBOSE ->
+                Level.DEBUG;
+            case INFO ->
+                Level.INFO;
+            case WARNING ->
+                Level.WARNING;
+            case FATAL, ERROR ->
+                Level.ERROR;
+        };
         if (LOG.isLoggable(theLevel)) {
             String category = categoryAddress.getString(0);
             String id = idAddress.getString(0);
@@ -82,37 +75,13 @@ public enum OnnxRuntimeLoggingLevel implements OnnxRuntimeEnum {
     }
 
     static final OnnxRuntimeLoggingLevel getDefaultLogLevel(Logger log) {
-        if (log.isLoggable(Level.DEBUG)) {
-            return VERBOSE;
-        }
-        if (log.isLoggable(Level.INFO)) {
-            return INFO;
-        }
-        if (log.isLoggable(Level.WARNING)) {
-            return WARNING;
-        }
-        if (log.isLoggable(Level.ERROR)) {
-            return ERROR;
-        }
-        return FATAL;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static final MemorySegment createCallback() {
         try {
-            FunctionDescriptor LOG_CALLBACK_DESCRIPTOR =
-                    FunctionDescriptor.ofVoid(C_POINTER, C_INT, C_POINTER, C_POINTER, C_POINTER, C_POINTER);
-            MethodHandle LOG_CALLBACK_HANDLE = MethodHandles.lookup()
-                    .findStatic(
-                            OnnxRuntimeLoggingLevel.class,
-                            "logCallback",
-                            MethodType.methodType(
-                                    void.class,
-                                    MemorySegment.class,
-                                    int.class,
-                                    MemorySegment.class,
-                                    MemorySegment.class,
-                                    MemorySegment.class,
-                                    MemorySegment.class));
+            FunctionDescriptor LOG_CALLBACK_DESCRIPTOR = FunctionDescriptor.ofVoid(C_POINTER, C_INT, C_POINTER, C_POINTER, C_POINTER, C_POINTER);
+            MethodHandle LOG_CALLBACK_HANDLE = MethodHandles.lookup().findStatic(OnnxRuntimeLoggingLevel.class, "logCallback", MethodType.methodType(void.class, MemorySegment.class, int.class, MemorySegment.class, MemorySegment.class, MemorySegment.class, MemorySegment.class));
             return Linker.nativeLinker().upcallStub(LOG_CALLBACK_HANDLE, LOG_CALLBACK_DESCRIPTOR, Arena.global());
         } catch (IllegalAccessException | NoSuchMethodException e) {
             throw new OnnxRuntimeException("failed to initialize logger", e);

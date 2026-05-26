@@ -13,6 +13,7 @@ import java.util.Map;
 final class NamedCollectionImpl<V> implements NamedCollection<V> {
 
     private final Map<String, V> map;
+
     private final List<V> list;
 
     NamedCollectionImpl(LinkedHashMap<String, V> map) {
@@ -24,31 +25,31 @@ final class NamedCollectionImpl<V> implements NamedCollection<V> {
 
     @Override
     public V get(String name) {
-        return map.get(name);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public V get(int index) {
-        return list.get(index);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Map<String, V> getMap() {
-        return map;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<V> getList() {
-        return list;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return map.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int size() {
-        return list.size();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

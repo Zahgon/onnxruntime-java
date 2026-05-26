@@ -10,6 +10,7 @@ import java.lang.foreign.MemorySegment;
 abstract class ManagedImpl implements AutoCloseable {
 
     protected final ApiImpl api;
+
     protected final Arena arena;
 
     protected ManagedImpl(ApiImpl api, Arena arena) {
@@ -19,13 +20,13 @@ abstract class ManagedImpl implements AutoCloseable {
 
     @Override
     public void close() {
-        arena.close();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     abstract MemorySegment address();
 
     @Override
     public String toString() {
-        return "{" + getClass().getSimpleName() + ": " + address() + "}";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

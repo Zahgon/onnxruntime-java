@@ -6,7 +6,6 @@ package com.jyuzawa.onnxruntime_extern;
 
 import static java.lang.foreign.MemoryLayout.PathElement.*;
 import static java.lang.foreign.ValueLayout.*;
-
 import java.lang.foreign.*;
 import java.lang.invoke.*;
 import java.util.*;
@@ -38,27 +37,13 @@ public class OrtInteropApi {
         // Should not be called directly
     }
 
-    private static final GroupLayout $LAYOUT = MemoryLayout.structLayout(
-                    onnxruntime_all_h.C_POINTER.withName("CreateExternalResourceImporterForDevice"),
-                    onnxruntime_all_h.C_POINTER.withName("ReleaseExternalResourceImporter"),
-                    onnxruntime_all_h.C_POINTER.withName("CanImportMemory"),
-                    onnxruntime_all_h.C_POINTER.withName("ImportMemory"),
-                    onnxruntime_all_h.C_POINTER.withName("ReleaseExternalMemoryHandle"),
-                    onnxruntime_all_h.C_POINTER.withName("CreateTensorFromMemory"),
-                    onnxruntime_all_h.C_POINTER.withName("CanImportSemaphore"),
-                    onnxruntime_all_h.C_POINTER.withName("ImportSemaphore"),
-                    onnxruntime_all_h.C_POINTER.withName("ReleaseExternalSemaphoreHandle"),
-                    onnxruntime_all_h.C_POINTER.withName("WaitSemaphore"),
-                    onnxruntime_all_h.C_POINTER.withName("SignalSemaphore"),
-                    onnxruntime_all_h.C_POINTER.withName("InitGraphicsInteropForEpDevice"),
-                    onnxruntime_all_h.C_POINTER.withName("DeinitGraphicsInteropForEpDevice"))
-            .withName("OrtInteropApi");
+    private static final GroupLayout $LAYOUT = MemoryLayout.structLayout(onnxruntime_all_h.C_POINTER.withName("CreateExternalResourceImporterForDevice"), onnxruntime_all_h.C_POINTER.withName("ReleaseExternalResourceImporter"), onnxruntime_all_h.C_POINTER.withName("CanImportMemory"), onnxruntime_all_h.C_POINTER.withName("ImportMemory"), onnxruntime_all_h.C_POINTER.withName("ReleaseExternalMemoryHandle"), onnxruntime_all_h.C_POINTER.withName("CreateTensorFromMemory"), onnxruntime_all_h.C_POINTER.withName("CanImportSemaphore"), onnxruntime_all_h.C_POINTER.withName("ImportSemaphore"), onnxruntime_all_h.C_POINTER.withName("ReleaseExternalSemaphoreHandle"), onnxruntime_all_h.C_POINTER.withName("WaitSemaphore"), onnxruntime_all_h.C_POINTER.withName("SignalSemaphore"), onnxruntime_all_h.C_POINTER.withName("InitGraphicsInteropForEpDevice"), onnxruntime_all_h.C_POINTER.withName("DeinitGraphicsInteropForEpDevice")).withName("OrtInteropApi");
 
     /**
      * The layout of this struct
      */
     public static final GroupLayout layout() {
-        return $LAYOUT;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -76,28 +61,27 @@ public class OrtInteropApi {
          * The function pointer signature, expressed as a functional interface
          */
         public interface Function {
+
             MemorySegment apply(MemorySegment _x0, MemorySegment _x1);
         }
 
-        private static final FunctionDescriptor $DESC = FunctionDescriptor.of(
-                onnxruntime_all_h.C_POINTER, onnxruntime_all_h.C_POINTER, onnxruntime_all_h.C_POINTER);
+        private static final FunctionDescriptor $DESC = FunctionDescriptor.of(onnxruntime_all_h.C_POINTER, onnxruntime_all_h.C_POINTER, onnxruntime_all_h.C_POINTER);
 
         /**
          * The descriptor of this function pointer
          */
         public static FunctionDescriptor descriptor() {
-            return $DESC;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        private static final MethodHandle UP$MH =
-                onnxruntime_all_h.upcallHandle(CreateExternalResourceImporterForDevice.Function.class, "apply", $DESC);
+        private static final MethodHandle UP$MH = onnxruntime_all_h.upcallHandle(CreateExternalResourceImporterForDevice.Function.class, "apply", $DESC);
 
         /**
          * Allocates a new upcall stub, whose implementation is defined by {@code fi}.
          * The lifetime of the returned segment is managed by {@code arena}
          */
         public static MemorySegment allocate(CreateExternalResourceImporterForDevice.Function fi, Arena arena) {
-            return Linker.nativeLinker().upcallStub(UP$MH.bindTo(fi), $DESC, arena);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         private static final MethodHandle DOWN$MH = Linker.nativeLinker().downcallHandle($DESC);
@@ -106,18 +90,11 @@ public class OrtInteropApi {
          * Invoke the upcall stub {@code funcPtr}, with given parameters
          */
         public static MemorySegment invoke(MemorySegment funcPtr, MemorySegment _x0, MemorySegment _x1) {
-            try {
-                return (MemorySegment) DOWN$MH.invokeExact(funcPtr, _x0, _x1);
-            } catch (Error | RuntimeException ex) {
-                throw ex;
-            } catch (Throwable ex$) {
-                throw new AssertionError("should not reach here", ex$);
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
-    private static final AddressLayout CreateExternalResourceImporterForDevice$LAYOUT =
-            (AddressLayout) $LAYOUT.select(groupElement("CreateExternalResourceImporterForDevice"));
+    private static final AddressLayout CreateExternalResourceImporterForDevice$LAYOUT = (AddressLayout) $LAYOUT.select(groupElement("CreateExternalResourceImporterForDevice"));
 
     /**
      * Layout for field:
@@ -126,11 +103,10 @@ public class OrtInteropApi {
      * }
      */
     public static final AddressLayout CreateExternalResourceImporterForDevice$layout() {
-        return CreateExternalResourceImporterForDevice$LAYOUT;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private static final long CreateExternalResourceImporterForDevice$OFFSET =
-            $LAYOUT.byteOffset(groupElement("CreateExternalResourceImporterForDevice"));
+    private static final long CreateExternalResourceImporterForDevice$OFFSET = $LAYOUT.byteOffset(groupElement("CreateExternalResourceImporterForDevice"));
 
     /**
      * Offset for field:
@@ -139,7 +115,7 @@ public class OrtInteropApi {
      * }
      */
     public static final long CreateExternalResourceImporterForDevice$offset() {
-        return CreateExternalResourceImporterForDevice$OFFSET;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -149,8 +125,7 @@ public class OrtInteropApi {
      * }
      */
     public static MemorySegment CreateExternalResourceImporterForDevice(MemorySegment struct) {
-        return struct.get(
-                CreateExternalResourceImporterForDevice$LAYOUT, CreateExternalResourceImporterForDevice$OFFSET);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -160,10 +135,7 @@ public class OrtInteropApi {
      * }
      */
     public static void CreateExternalResourceImporterForDevice(MemorySegment struct, MemorySegment fieldValue) {
-        struct.set(
-                CreateExternalResourceImporterForDevice$LAYOUT,
-                CreateExternalResourceImporterForDevice$OFFSET,
-                fieldValue);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -181,6 +153,7 @@ public class OrtInteropApi {
          * The function pointer signature, expressed as a functional interface
          */
         public interface Function {
+
             void apply(MemorySegment _x0);
         }
 
@@ -190,18 +163,17 @@ public class OrtInteropApi {
          * The descriptor of this function pointer
          */
         public static FunctionDescriptor descriptor() {
-            return $DESC;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        private static final MethodHandle UP$MH =
-                onnxruntime_all_h.upcallHandle(ReleaseExternalResourceImporter.Function.class, "apply", $DESC);
+        private static final MethodHandle UP$MH = onnxruntime_all_h.upcallHandle(ReleaseExternalResourceImporter.Function.class, "apply", $DESC);
 
         /**
          * Allocates a new upcall stub, whose implementation is defined by {@code fi}.
          * The lifetime of the returned segment is managed by {@code arena}
          */
         public static MemorySegment allocate(ReleaseExternalResourceImporter.Function fi, Arena arena) {
-            return Linker.nativeLinker().upcallStub(UP$MH.bindTo(fi), $DESC, arena);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         private static final MethodHandle DOWN$MH = Linker.nativeLinker().downcallHandle($DESC);
@@ -210,18 +182,11 @@ public class OrtInteropApi {
          * Invoke the upcall stub {@code funcPtr}, with given parameters
          */
         public static void invoke(MemorySegment funcPtr, MemorySegment _x0) {
-            try {
-                DOWN$MH.invokeExact(funcPtr, _x0);
-            } catch (Error | RuntimeException ex) {
-                throw ex;
-            } catch (Throwable ex$) {
-                throw new AssertionError("should not reach here", ex$);
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
-    private static final AddressLayout ReleaseExternalResourceImporter$LAYOUT =
-            (AddressLayout) $LAYOUT.select(groupElement("ReleaseExternalResourceImporter"));
+    private static final AddressLayout ReleaseExternalResourceImporter$LAYOUT = (AddressLayout) $LAYOUT.select(groupElement("ReleaseExternalResourceImporter"));
 
     /**
      * Layout for field:
@@ -230,11 +195,10 @@ public class OrtInteropApi {
      * }
      */
     public static final AddressLayout ReleaseExternalResourceImporter$layout() {
-        return ReleaseExternalResourceImporter$LAYOUT;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private static final long ReleaseExternalResourceImporter$OFFSET =
-            $LAYOUT.byteOffset(groupElement("ReleaseExternalResourceImporter"));
+    private static final long ReleaseExternalResourceImporter$OFFSET = $LAYOUT.byteOffset(groupElement("ReleaseExternalResourceImporter"));
 
     /**
      * Offset for field:
@@ -243,7 +207,7 @@ public class OrtInteropApi {
      * }
      */
     public static final long ReleaseExternalResourceImporter$offset() {
-        return ReleaseExternalResourceImporter$OFFSET;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -253,7 +217,7 @@ public class OrtInteropApi {
      * }
      */
     public static MemorySegment ReleaseExternalResourceImporter(MemorySegment struct) {
-        return struct.get(ReleaseExternalResourceImporter$LAYOUT, ReleaseExternalResourceImporter$OFFSET);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -263,7 +227,7 @@ public class OrtInteropApi {
      * }
      */
     public static void ReleaseExternalResourceImporter(MemorySegment struct, MemorySegment fieldValue) {
-        struct.set(ReleaseExternalResourceImporter$LAYOUT, ReleaseExternalResourceImporter$OFFSET, fieldValue);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -281,31 +245,27 @@ public class OrtInteropApi {
          * The function pointer signature, expressed as a functional interface
          */
         public interface Function {
+
             MemorySegment apply(MemorySegment _x0, int _x1, MemorySegment _x2);
         }
 
-        private static final FunctionDescriptor $DESC = FunctionDescriptor.of(
-                onnxruntime_all_h.C_POINTER,
-                onnxruntime_all_h.C_POINTER,
-                onnxruntime_all_h.C_INT,
-                onnxruntime_all_h.C_POINTER);
+        private static final FunctionDescriptor $DESC = FunctionDescriptor.of(onnxruntime_all_h.C_POINTER, onnxruntime_all_h.C_POINTER, onnxruntime_all_h.C_INT, onnxruntime_all_h.C_POINTER);
 
         /**
          * The descriptor of this function pointer
          */
         public static FunctionDescriptor descriptor() {
-            return $DESC;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        private static final MethodHandle UP$MH =
-                onnxruntime_all_h.upcallHandle(CanImportMemory.Function.class, "apply", $DESC);
+        private static final MethodHandle UP$MH = onnxruntime_all_h.upcallHandle(CanImportMemory.Function.class, "apply", $DESC);
 
         /**
          * Allocates a new upcall stub, whose implementation is defined by {@code fi}.
          * The lifetime of the returned segment is managed by {@code arena}
          */
         public static MemorySegment allocate(CanImportMemory.Function fi, Arena arena) {
-            return Linker.nativeLinker().upcallStub(UP$MH.bindTo(fi), $DESC, arena);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         private static final MethodHandle DOWN$MH = Linker.nativeLinker().downcallHandle($DESC);
@@ -314,18 +274,11 @@ public class OrtInteropApi {
          * Invoke the upcall stub {@code funcPtr}, with given parameters
          */
         public static MemorySegment invoke(MemorySegment funcPtr, MemorySegment _x0, int _x1, MemorySegment _x2) {
-            try {
-                return (MemorySegment) DOWN$MH.invokeExact(funcPtr, _x0, _x1, _x2);
-            } catch (Error | RuntimeException ex) {
-                throw ex;
-            } catch (Throwable ex$) {
-                throw new AssertionError("should not reach here", ex$);
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
-    private static final AddressLayout CanImportMemory$LAYOUT =
-            (AddressLayout) $LAYOUT.select(groupElement("CanImportMemory"));
+    private static final AddressLayout CanImportMemory$LAYOUT = (AddressLayout) $LAYOUT.select(groupElement("CanImportMemory"));
 
     /**
      * Layout for field:
@@ -334,7 +287,7 @@ public class OrtInteropApi {
      * }
      */
     public static final AddressLayout CanImportMemory$layout() {
-        return CanImportMemory$LAYOUT;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static final long CanImportMemory$OFFSET = $LAYOUT.byteOffset(groupElement("CanImportMemory"));
@@ -346,7 +299,7 @@ public class OrtInteropApi {
      * }
      */
     public static final long CanImportMemory$offset() {
-        return CanImportMemory$OFFSET;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -356,7 +309,7 @@ public class OrtInteropApi {
      * }
      */
     public static MemorySegment CanImportMemory(MemorySegment struct) {
-        return struct.get(CanImportMemory$LAYOUT, CanImportMemory$OFFSET);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -366,7 +319,7 @@ public class OrtInteropApi {
      * }
      */
     public static void CanImportMemory(MemorySegment struct, MemorySegment fieldValue) {
-        struct.set(CanImportMemory$LAYOUT, CanImportMemory$OFFSET, fieldValue);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -384,31 +337,27 @@ public class OrtInteropApi {
          * The function pointer signature, expressed as a functional interface
          */
         public interface Function {
+
             MemorySegment apply(MemorySegment _x0, MemorySegment _x1, MemorySegment _x2);
         }
 
-        private static final FunctionDescriptor $DESC = FunctionDescriptor.of(
-                onnxruntime_all_h.C_POINTER,
-                onnxruntime_all_h.C_POINTER,
-                onnxruntime_all_h.C_POINTER,
-                onnxruntime_all_h.C_POINTER);
+        private static final FunctionDescriptor $DESC = FunctionDescriptor.of(onnxruntime_all_h.C_POINTER, onnxruntime_all_h.C_POINTER, onnxruntime_all_h.C_POINTER, onnxruntime_all_h.C_POINTER);
 
         /**
          * The descriptor of this function pointer
          */
         public static FunctionDescriptor descriptor() {
-            return $DESC;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        private static final MethodHandle UP$MH =
-                onnxruntime_all_h.upcallHandle(ImportMemory.Function.class, "apply", $DESC);
+        private static final MethodHandle UP$MH = onnxruntime_all_h.upcallHandle(ImportMemory.Function.class, "apply", $DESC);
 
         /**
          * Allocates a new upcall stub, whose implementation is defined by {@code fi}.
          * The lifetime of the returned segment is managed by {@code arena}
          */
         public static MemorySegment allocate(ImportMemory.Function fi, Arena arena) {
-            return Linker.nativeLinker().upcallStub(UP$MH.bindTo(fi), $DESC, arena);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         private static final MethodHandle DOWN$MH = Linker.nativeLinker().downcallHandle($DESC);
@@ -416,20 +365,12 @@ public class OrtInteropApi {
         /**
          * Invoke the upcall stub {@code funcPtr}, with given parameters
          */
-        public static MemorySegment invoke(
-                MemorySegment funcPtr, MemorySegment _x0, MemorySegment _x1, MemorySegment _x2) {
-            try {
-                return (MemorySegment) DOWN$MH.invokeExact(funcPtr, _x0, _x1, _x2);
-            } catch (Error | RuntimeException ex) {
-                throw ex;
-            } catch (Throwable ex$) {
-                throw new AssertionError("should not reach here", ex$);
-            }
+        public static MemorySegment invoke(MemorySegment funcPtr, MemorySegment _x0, MemorySegment _x1, MemorySegment _x2) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
-    private static final AddressLayout ImportMemory$LAYOUT =
-            (AddressLayout) $LAYOUT.select(groupElement("ImportMemory"));
+    private static final AddressLayout ImportMemory$LAYOUT = (AddressLayout) $LAYOUT.select(groupElement("ImportMemory"));
 
     /**
      * Layout for field:
@@ -438,7 +379,7 @@ public class OrtInteropApi {
      * }
      */
     public static final AddressLayout ImportMemory$layout() {
-        return ImportMemory$LAYOUT;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static final long ImportMemory$OFFSET = $LAYOUT.byteOffset(groupElement("ImportMemory"));
@@ -450,7 +391,7 @@ public class OrtInteropApi {
      * }
      */
     public static final long ImportMemory$offset() {
-        return ImportMemory$OFFSET;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -460,7 +401,7 @@ public class OrtInteropApi {
      * }
      */
     public static MemorySegment ImportMemory(MemorySegment struct) {
-        return struct.get(ImportMemory$LAYOUT, ImportMemory$OFFSET);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -470,7 +411,7 @@ public class OrtInteropApi {
      * }
      */
     public static void ImportMemory(MemorySegment struct, MemorySegment fieldValue) {
-        struct.set(ImportMemory$LAYOUT, ImportMemory$OFFSET, fieldValue);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -488,6 +429,7 @@ public class OrtInteropApi {
          * The function pointer signature, expressed as a functional interface
          */
         public interface Function {
+
             void apply(MemorySegment _x0);
         }
 
@@ -497,18 +439,17 @@ public class OrtInteropApi {
          * The descriptor of this function pointer
          */
         public static FunctionDescriptor descriptor() {
-            return $DESC;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        private static final MethodHandle UP$MH =
-                onnxruntime_all_h.upcallHandle(ReleaseExternalMemoryHandle.Function.class, "apply", $DESC);
+        private static final MethodHandle UP$MH = onnxruntime_all_h.upcallHandle(ReleaseExternalMemoryHandle.Function.class, "apply", $DESC);
 
         /**
          * Allocates a new upcall stub, whose implementation is defined by {@code fi}.
          * The lifetime of the returned segment is managed by {@code arena}
          */
         public static MemorySegment allocate(ReleaseExternalMemoryHandle.Function fi, Arena arena) {
-            return Linker.nativeLinker().upcallStub(UP$MH.bindTo(fi), $DESC, arena);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         private static final MethodHandle DOWN$MH = Linker.nativeLinker().downcallHandle($DESC);
@@ -517,18 +458,11 @@ public class OrtInteropApi {
          * Invoke the upcall stub {@code funcPtr}, with given parameters
          */
         public static void invoke(MemorySegment funcPtr, MemorySegment _x0) {
-            try {
-                DOWN$MH.invokeExact(funcPtr, _x0);
-            } catch (Error | RuntimeException ex) {
-                throw ex;
-            } catch (Throwable ex$) {
-                throw new AssertionError("should not reach here", ex$);
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
-    private static final AddressLayout ReleaseExternalMemoryHandle$LAYOUT =
-            (AddressLayout) $LAYOUT.select(groupElement("ReleaseExternalMemoryHandle"));
+    private static final AddressLayout ReleaseExternalMemoryHandle$LAYOUT = (AddressLayout) $LAYOUT.select(groupElement("ReleaseExternalMemoryHandle"));
 
     /**
      * Layout for field:
@@ -537,11 +471,10 @@ public class OrtInteropApi {
      * }
      */
     public static final AddressLayout ReleaseExternalMemoryHandle$layout() {
-        return ReleaseExternalMemoryHandle$LAYOUT;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private static final long ReleaseExternalMemoryHandle$OFFSET =
-            $LAYOUT.byteOffset(groupElement("ReleaseExternalMemoryHandle"));
+    private static final long ReleaseExternalMemoryHandle$OFFSET = $LAYOUT.byteOffset(groupElement("ReleaseExternalMemoryHandle"));
 
     /**
      * Offset for field:
@@ -550,7 +483,7 @@ public class OrtInteropApi {
      * }
      */
     public static final long ReleaseExternalMemoryHandle$offset() {
-        return ReleaseExternalMemoryHandle$OFFSET;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -560,7 +493,7 @@ public class OrtInteropApi {
      * }
      */
     public static MemorySegment ReleaseExternalMemoryHandle(MemorySegment struct) {
-        return struct.get(ReleaseExternalMemoryHandle$LAYOUT, ReleaseExternalMemoryHandle$OFFSET);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -570,7 +503,7 @@ public class OrtInteropApi {
      * }
      */
     public static void ReleaseExternalMemoryHandle(MemorySegment struct, MemorySegment fieldValue) {
-        struct.set(ReleaseExternalMemoryHandle$LAYOUT, ReleaseExternalMemoryHandle$OFFSET, fieldValue);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -588,32 +521,27 @@ public class OrtInteropApi {
          * The function pointer signature, expressed as a functional interface
          */
         public interface Function {
+
             MemorySegment apply(MemorySegment _x0, MemorySegment _x1, MemorySegment _x2, MemorySegment _x3);
         }
 
-        private static final FunctionDescriptor $DESC = FunctionDescriptor.of(
-                onnxruntime_all_h.C_POINTER,
-                onnxruntime_all_h.C_POINTER,
-                onnxruntime_all_h.C_POINTER,
-                onnxruntime_all_h.C_POINTER,
-                onnxruntime_all_h.C_POINTER);
+        private static final FunctionDescriptor $DESC = FunctionDescriptor.of(onnxruntime_all_h.C_POINTER, onnxruntime_all_h.C_POINTER, onnxruntime_all_h.C_POINTER, onnxruntime_all_h.C_POINTER, onnxruntime_all_h.C_POINTER);
 
         /**
          * The descriptor of this function pointer
          */
         public static FunctionDescriptor descriptor() {
-            return $DESC;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        private static final MethodHandle UP$MH =
-                onnxruntime_all_h.upcallHandle(CreateTensorFromMemory.Function.class, "apply", $DESC);
+        private static final MethodHandle UP$MH = onnxruntime_all_h.upcallHandle(CreateTensorFromMemory.Function.class, "apply", $DESC);
 
         /**
          * Allocates a new upcall stub, whose implementation is defined by {@code fi}.
          * The lifetime of the returned segment is managed by {@code arena}
          */
         public static MemorySegment allocate(CreateTensorFromMemory.Function fi, Arena arena) {
-            return Linker.nativeLinker().upcallStub(UP$MH.bindTo(fi), $DESC, arena);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         private static final MethodHandle DOWN$MH = Linker.nativeLinker().downcallHandle($DESC);
@@ -621,20 +549,12 @@ public class OrtInteropApi {
         /**
          * Invoke the upcall stub {@code funcPtr}, with given parameters
          */
-        public static MemorySegment invoke(
-                MemorySegment funcPtr, MemorySegment _x0, MemorySegment _x1, MemorySegment _x2, MemorySegment _x3) {
-            try {
-                return (MemorySegment) DOWN$MH.invokeExact(funcPtr, _x0, _x1, _x2, _x3);
-            } catch (Error | RuntimeException ex) {
-                throw ex;
-            } catch (Throwable ex$) {
-                throw new AssertionError("should not reach here", ex$);
-            }
+        public static MemorySegment invoke(MemorySegment funcPtr, MemorySegment _x0, MemorySegment _x1, MemorySegment _x2, MemorySegment _x3) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
-    private static final AddressLayout CreateTensorFromMemory$LAYOUT =
-            (AddressLayout) $LAYOUT.select(groupElement("CreateTensorFromMemory"));
+    private static final AddressLayout CreateTensorFromMemory$LAYOUT = (AddressLayout) $LAYOUT.select(groupElement("CreateTensorFromMemory"));
 
     /**
      * Layout for field:
@@ -643,11 +563,10 @@ public class OrtInteropApi {
      * }
      */
     public static final AddressLayout CreateTensorFromMemory$layout() {
-        return CreateTensorFromMemory$LAYOUT;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private static final long CreateTensorFromMemory$OFFSET =
-            $LAYOUT.byteOffset(groupElement("CreateTensorFromMemory"));
+    private static final long CreateTensorFromMemory$OFFSET = $LAYOUT.byteOffset(groupElement("CreateTensorFromMemory"));
 
     /**
      * Offset for field:
@@ -656,7 +575,7 @@ public class OrtInteropApi {
      * }
      */
     public static final long CreateTensorFromMemory$offset() {
-        return CreateTensorFromMemory$OFFSET;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -666,7 +585,7 @@ public class OrtInteropApi {
      * }
      */
     public static MemorySegment CreateTensorFromMemory(MemorySegment struct) {
-        return struct.get(CreateTensorFromMemory$LAYOUT, CreateTensorFromMemory$OFFSET);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -676,7 +595,7 @@ public class OrtInteropApi {
      * }
      */
     public static void CreateTensorFromMemory(MemorySegment struct, MemorySegment fieldValue) {
-        struct.set(CreateTensorFromMemory$LAYOUT, CreateTensorFromMemory$OFFSET, fieldValue);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -694,31 +613,27 @@ public class OrtInteropApi {
          * The function pointer signature, expressed as a functional interface
          */
         public interface Function {
+
             MemorySegment apply(MemorySegment _x0, int _x1, MemorySegment _x2);
         }
 
-        private static final FunctionDescriptor $DESC = FunctionDescriptor.of(
-                onnxruntime_all_h.C_POINTER,
-                onnxruntime_all_h.C_POINTER,
-                onnxruntime_all_h.C_INT,
-                onnxruntime_all_h.C_POINTER);
+        private static final FunctionDescriptor $DESC = FunctionDescriptor.of(onnxruntime_all_h.C_POINTER, onnxruntime_all_h.C_POINTER, onnxruntime_all_h.C_INT, onnxruntime_all_h.C_POINTER);
 
         /**
          * The descriptor of this function pointer
          */
         public static FunctionDescriptor descriptor() {
-            return $DESC;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        private static final MethodHandle UP$MH =
-                onnxruntime_all_h.upcallHandle(CanImportSemaphore.Function.class, "apply", $DESC);
+        private static final MethodHandle UP$MH = onnxruntime_all_h.upcallHandle(CanImportSemaphore.Function.class, "apply", $DESC);
 
         /**
          * Allocates a new upcall stub, whose implementation is defined by {@code fi}.
          * The lifetime of the returned segment is managed by {@code arena}
          */
         public static MemorySegment allocate(CanImportSemaphore.Function fi, Arena arena) {
-            return Linker.nativeLinker().upcallStub(UP$MH.bindTo(fi), $DESC, arena);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         private static final MethodHandle DOWN$MH = Linker.nativeLinker().downcallHandle($DESC);
@@ -727,18 +642,11 @@ public class OrtInteropApi {
          * Invoke the upcall stub {@code funcPtr}, with given parameters
          */
         public static MemorySegment invoke(MemorySegment funcPtr, MemorySegment _x0, int _x1, MemorySegment _x2) {
-            try {
-                return (MemorySegment) DOWN$MH.invokeExact(funcPtr, _x0, _x1, _x2);
-            } catch (Error | RuntimeException ex) {
-                throw ex;
-            } catch (Throwable ex$) {
-                throw new AssertionError("should not reach here", ex$);
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
-    private static final AddressLayout CanImportSemaphore$LAYOUT =
-            (AddressLayout) $LAYOUT.select(groupElement("CanImportSemaphore"));
+    private static final AddressLayout CanImportSemaphore$LAYOUT = (AddressLayout) $LAYOUT.select(groupElement("CanImportSemaphore"));
 
     /**
      * Layout for field:
@@ -747,7 +655,7 @@ public class OrtInteropApi {
      * }
      */
     public static final AddressLayout CanImportSemaphore$layout() {
-        return CanImportSemaphore$LAYOUT;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static final long CanImportSemaphore$OFFSET = $LAYOUT.byteOffset(groupElement("CanImportSemaphore"));
@@ -759,7 +667,7 @@ public class OrtInteropApi {
      * }
      */
     public static final long CanImportSemaphore$offset() {
-        return CanImportSemaphore$OFFSET;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -769,7 +677,7 @@ public class OrtInteropApi {
      * }
      */
     public static MemorySegment CanImportSemaphore(MemorySegment struct) {
-        return struct.get(CanImportSemaphore$LAYOUT, CanImportSemaphore$OFFSET);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -779,7 +687,7 @@ public class OrtInteropApi {
      * }
      */
     public static void CanImportSemaphore(MemorySegment struct, MemorySegment fieldValue) {
-        struct.set(CanImportSemaphore$LAYOUT, CanImportSemaphore$OFFSET, fieldValue);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -797,31 +705,27 @@ public class OrtInteropApi {
          * The function pointer signature, expressed as a functional interface
          */
         public interface Function {
+
             MemorySegment apply(MemorySegment _x0, MemorySegment _x1, MemorySegment _x2);
         }
 
-        private static final FunctionDescriptor $DESC = FunctionDescriptor.of(
-                onnxruntime_all_h.C_POINTER,
-                onnxruntime_all_h.C_POINTER,
-                onnxruntime_all_h.C_POINTER,
-                onnxruntime_all_h.C_POINTER);
+        private static final FunctionDescriptor $DESC = FunctionDescriptor.of(onnxruntime_all_h.C_POINTER, onnxruntime_all_h.C_POINTER, onnxruntime_all_h.C_POINTER, onnxruntime_all_h.C_POINTER);
 
         /**
          * The descriptor of this function pointer
          */
         public static FunctionDescriptor descriptor() {
-            return $DESC;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        private static final MethodHandle UP$MH =
-                onnxruntime_all_h.upcallHandle(ImportSemaphore.Function.class, "apply", $DESC);
+        private static final MethodHandle UP$MH = onnxruntime_all_h.upcallHandle(ImportSemaphore.Function.class, "apply", $DESC);
 
         /**
          * Allocates a new upcall stub, whose implementation is defined by {@code fi}.
          * The lifetime of the returned segment is managed by {@code arena}
          */
         public static MemorySegment allocate(ImportSemaphore.Function fi, Arena arena) {
-            return Linker.nativeLinker().upcallStub(UP$MH.bindTo(fi), $DESC, arena);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         private static final MethodHandle DOWN$MH = Linker.nativeLinker().downcallHandle($DESC);
@@ -829,20 +733,12 @@ public class OrtInteropApi {
         /**
          * Invoke the upcall stub {@code funcPtr}, with given parameters
          */
-        public static MemorySegment invoke(
-                MemorySegment funcPtr, MemorySegment _x0, MemorySegment _x1, MemorySegment _x2) {
-            try {
-                return (MemorySegment) DOWN$MH.invokeExact(funcPtr, _x0, _x1, _x2);
-            } catch (Error | RuntimeException ex) {
-                throw ex;
-            } catch (Throwable ex$) {
-                throw new AssertionError("should not reach here", ex$);
-            }
+        public static MemorySegment invoke(MemorySegment funcPtr, MemorySegment _x0, MemorySegment _x1, MemorySegment _x2) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
-    private static final AddressLayout ImportSemaphore$LAYOUT =
-            (AddressLayout) $LAYOUT.select(groupElement("ImportSemaphore"));
+    private static final AddressLayout ImportSemaphore$LAYOUT = (AddressLayout) $LAYOUT.select(groupElement("ImportSemaphore"));
 
     /**
      * Layout for field:
@@ -851,7 +747,7 @@ public class OrtInteropApi {
      * }
      */
     public static final AddressLayout ImportSemaphore$layout() {
-        return ImportSemaphore$LAYOUT;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static final long ImportSemaphore$OFFSET = $LAYOUT.byteOffset(groupElement("ImportSemaphore"));
@@ -863,7 +759,7 @@ public class OrtInteropApi {
      * }
      */
     public static final long ImportSemaphore$offset() {
-        return ImportSemaphore$OFFSET;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -873,7 +769,7 @@ public class OrtInteropApi {
      * }
      */
     public static MemorySegment ImportSemaphore(MemorySegment struct) {
-        return struct.get(ImportSemaphore$LAYOUT, ImportSemaphore$OFFSET);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -883,7 +779,7 @@ public class OrtInteropApi {
      * }
      */
     public static void ImportSemaphore(MemorySegment struct, MemorySegment fieldValue) {
-        struct.set(ImportSemaphore$LAYOUT, ImportSemaphore$OFFSET, fieldValue);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -901,6 +797,7 @@ public class OrtInteropApi {
          * The function pointer signature, expressed as a functional interface
          */
         public interface Function {
+
             void apply(MemorySegment _x0);
         }
 
@@ -910,18 +807,17 @@ public class OrtInteropApi {
          * The descriptor of this function pointer
          */
         public static FunctionDescriptor descriptor() {
-            return $DESC;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        private static final MethodHandle UP$MH =
-                onnxruntime_all_h.upcallHandle(ReleaseExternalSemaphoreHandle.Function.class, "apply", $DESC);
+        private static final MethodHandle UP$MH = onnxruntime_all_h.upcallHandle(ReleaseExternalSemaphoreHandle.Function.class, "apply", $DESC);
 
         /**
          * Allocates a new upcall stub, whose implementation is defined by {@code fi}.
          * The lifetime of the returned segment is managed by {@code arena}
          */
         public static MemorySegment allocate(ReleaseExternalSemaphoreHandle.Function fi, Arena arena) {
-            return Linker.nativeLinker().upcallStub(UP$MH.bindTo(fi), $DESC, arena);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         private static final MethodHandle DOWN$MH = Linker.nativeLinker().downcallHandle($DESC);
@@ -930,18 +826,11 @@ public class OrtInteropApi {
          * Invoke the upcall stub {@code funcPtr}, with given parameters
          */
         public static void invoke(MemorySegment funcPtr, MemorySegment _x0) {
-            try {
-                DOWN$MH.invokeExact(funcPtr, _x0);
-            } catch (Error | RuntimeException ex) {
-                throw ex;
-            } catch (Throwable ex$) {
-                throw new AssertionError("should not reach here", ex$);
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
-    private static final AddressLayout ReleaseExternalSemaphoreHandle$LAYOUT =
-            (AddressLayout) $LAYOUT.select(groupElement("ReleaseExternalSemaphoreHandle"));
+    private static final AddressLayout ReleaseExternalSemaphoreHandle$LAYOUT = (AddressLayout) $LAYOUT.select(groupElement("ReleaseExternalSemaphoreHandle"));
 
     /**
      * Layout for field:
@@ -950,11 +839,10 @@ public class OrtInteropApi {
      * }
      */
     public static final AddressLayout ReleaseExternalSemaphoreHandle$layout() {
-        return ReleaseExternalSemaphoreHandle$LAYOUT;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private static final long ReleaseExternalSemaphoreHandle$OFFSET =
-            $LAYOUT.byteOffset(groupElement("ReleaseExternalSemaphoreHandle"));
+    private static final long ReleaseExternalSemaphoreHandle$OFFSET = $LAYOUT.byteOffset(groupElement("ReleaseExternalSemaphoreHandle"));
 
     /**
      * Offset for field:
@@ -963,7 +851,7 @@ public class OrtInteropApi {
      * }
      */
     public static final long ReleaseExternalSemaphoreHandle$offset() {
-        return ReleaseExternalSemaphoreHandle$OFFSET;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -973,7 +861,7 @@ public class OrtInteropApi {
      * }
      */
     public static MemorySegment ReleaseExternalSemaphoreHandle(MemorySegment struct) {
-        return struct.get(ReleaseExternalSemaphoreHandle$LAYOUT, ReleaseExternalSemaphoreHandle$OFFSET);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -983,7 +871,7 @@ public class OrtInteropApi {
      * }
      */
     public static void ReleaseExternalSemaphoreHandle(MemorySegment struct, MemorySegment fieldValue) {
-        struct.set(ReleaseExternalSemaphoreHandle$LAYOUT, ReleaseExternalSemaphoreHandle$OFFSET, fieldValue);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1001,32 +889,27 @@ public class OrtInteropApi {
          * The function pointer signature, expressed as a functional interface
          */
         public interface Function {
+
             MemorySegment apply(MemorySegment _x0, MemorySegment _x1, MemorySegment _x2, long _x3);
         }
 
-        private static final FunctionDescriptor $DESC = FunctionDescriptor.of(
-                onnxruntime_all_h.C_POINTER,
-                onnxruntime_all_h.C_POINTER,
-                onnxruntime_all_h.C_POINTER,
-                onnxruntime_all_h.C_POINTER,
-                onnxruntime_all_h.C_LONG);
+        private static final FunctionDescriptor $DESC = FunctionDescriptor.of(onnxruntime_all_h.C_POINTER, onnxruntime_all_h.C_POINTER, onnxruntime_all_h.C_POINTER, onnxruntime_all_h.C_POINTER, onnxruntime_all_h.C_LONG);
 
         /**
          * The descriptor of this function pointer
          */
         public static FunctionDescriptor descriptor() {
-            return $DESC;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        private static final MethodHandle UP$MH =
-                onnxruntime_all_h.upcallHandle(WaitSemaphore.Function.class, "apply", $DESC);
+        private static final MethodHandle UP$MH = onnxruntime_all_h.upcallHandle(WaitSemaphore.Function.class, "apply", $DESC);
 
         /**
          * Allocates a new upcall stub, whose implementation is defined by {@code fi}.
          * The lifetime of the returned segment is managed by {@code arena}
          */
         public static MemorySegment allocate(WaitSemaphore.Function fi, Arena arena) {
-            return Linker.nativeLinker().upcallStub(UP$MH.bindTo(fi), $DESC, arena);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         private static final MethodHandle DOWN$MH = Linker.nativeLinker().downcallHandle($DESC);
@@ -1034,20 +917,12 @@ public class OrtInteropApi {
         /**
          * Invoke the upcall stub {@code funcPtr}, with given parameters
          */
-        public static MemorySegment invoke(
-                MemorySegment funcPtr, MemorySegment _x0, MemorySegment _x1, MemorySegment _x2, long _x3) {
-            try {
-                return (MemorySegment) DOWN$MH.invokeExact(funcPtr, _x0, _x1, _x2, _x3);
-            } catch (Error | RuntimeException ex) {
-                throw ex;
-            } catch (Throwable ex$) {
-                throw new AssertionError("should not reach here", ex$);
-            }
+        public static MemorySegment invoke(MemorySegment funcPtr, MemorySegment _x0, MemorySegment _x1, MemorySegment _x2, long _x3) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
-    private static final AddressLayout WaitSemaphore$LAYOUT =
-            (AddressLayout) $LAYOUT.select(groupElement("WaitSemaphore"));
+    private static final AddressLayout WaitSemaphore$LAYOUT = (AddressLayout) $LAYOUT.select(groupElement("WaitSemaphore"));
 
     /**
      * Layout for field:
@@ -1056,7 +931,7 @@ public class OrtInteropApi {
      * }
      */
     public static final AddressLayout WaitSemaphore$layout() {
-        return WaitSemaphore$LAYOUT;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static final long WaitSemaphore$OFFSET = $LAYOUT.byteOffset(groupElement("WaitSemaphore"));
@@ -1068,7 +943,7 @@ public class OrtInteropApi {
      * }
      */
     public static final long WaitSemaphore$offset() {
-        return WaitSemaphore$OFFSET;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1078,7 +953,7 @@ public class OrtInteropApi {
      * }
      */
     public static MemorySegment WaitSemaphore(MemorySegment struct) {
-        return struct.get(WaitSemaphore$LAYOUT, WaitSemaphore$OFFSET);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1088,7 +963,7 @@ public class OrtInteropApi {
      * }
      */
     public static void WaitSemaphore(MemorySegment struct, MemorySegment fieldValue) {
-        struct.set(WaitSemaphore$LAYOUT, WaitSemaphore$OFFSET, fieldValue);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1106,32 +981,27 @@ public class OrtInteropApi {
          * The function pointer signature, expressed as a functional interface
          */
         public interface Function {
+
             MemorySegment apply(MemorySegment _x0, MemorySegment _x1, MemorySegment _x2, long _x3);
         }
 
-        private static final FunctionDescriptor $DESC = FunctionDescriptor.of(
-                onnxruntime_all_h.C_POINTER,
-                onnxruntime_all_h.C_POINTER,
-                onnxruntime_all_h.C_POINTER,
-                onnxruntime_all_h.C_POINTER,
-                onnxruntime_all_h.C_LONG);
+        private static final FunctionDescriptor $DESC = FunctionDescriptor.of(onnxruntime_all_h.C_POINTER, onnxruntime_all_h.C_POINTER, onnxruntime_all_h.C_POINTER, onnxruntime_all_h.C_POINTER, onnxruntime_all_h.C_LONG);
 
         /**
          * The descriptor of this function pointer
          */
         public static FunctionDescriptor descriptor() {
-            return $DESC;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        private static final MethodHandle UP$MH =
-                onnxruntime_all_h.upcallHandle(SignalSemaphore.Function.class, "apply", $DESC);
+        private static final MethodHandle UP$MH = onnxruntime_all_h.upcallHandle(SignalSemaphore.Function.class, "apply", $DESC);
 
         /**
          * Allocates a new upcall stub, whose implementation is defined by {@code fi}.
          * The lifetime of the returned segment is managed by {@code arena}
          */
         public static MemorySegment allocate(SignalSemaphore.Function fi, Arena arena) {
-            return Linker.nativeLinker().upcallStub(UP$MH.bindTo(fi), $DESC, arena);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         private static final MethodHandle DOWN$MH = Linker.nativeLinker().downcallHandle($DESC);
@@ -1139,20 +1009,12 @@ public class OrtInteropApi {
         /**
          * Invoke the upcall stub {@code funcPtr}, with given parameters
          */
-        public static MemorySegment invoke(
-                MemorySegment funcPtr, MemorySegment _x0, MemorySegment _x1, MemorySegment _x2, long _x3) {
-            try {
-                return (MemorySegment) DOWN$MH.invokeExact(funcPtr, _x0, _x1, _x2, _x3);
-            } catch (Error | RuntimeException ex) {
-                throw ex;
-            } catch (Throwable ex$) {
-                throw new AssertionError("should not reach here", ex$);
-            }
+        public static MemorySegment invoke(MemorySegment funcPtr, MemorySegment _x0, MemorySegment _x1, MemorySegment _x2, long _x3) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
-    private static final AddressLayout SignalSemaphore$LAYOUT =
-            (AddressLayout) $LAYOUT.select(groupElement("SignalSemaphore"));
+    private static final AddressLayout SignalSemaphore$LAYOUT = (AddressLayout) $LAYOUT.select(groupElement("SignalSemaphore"));
 
     /**
      * Layout for field:
@@ -1161,7 +1023,7 @@ public class OrtInteropApi {
      * }
      */
     public static final AddressLayout SignalSemaphore$layout() {
-        return SignalSemaphore$LAYOUT;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static final long SignalSemaphore$OFFSET = $LAYOUT.byteOffset(groupElement("SignalSemaphore"));
@@ -1173,7 +1035,7 @@ public class OrtInteropApi {
      * }
      */
     public static final long SignalSemaphore$offset() {
-        return SignalSemaphore$OFFSET;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1183,7 +1045,7 @@ public class OrtInteropApi {
      * }
      */
     public static MemorySegment SignalSemaphore(MemorySegment struct) {
-        return struct.get(SignalSemaphore$LAYOUT, SignalSemaphore$OFFSET);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1193,7 +1055,7 @@ public class OrtInteropApi {
      * }
      */
     public static void SignalSemaphore(MemorySegment struct, MemorySegment fieldValue) {
-        struct.set(SignalSemaphore$LAYOUT, SignalSemaphore$OFFSET, fieldValue);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1211,28 +1073,27 @@ public class OrtInteropApi {
          * The function pointer signature, expressed as a functional interface
          */
         public interface Function {
+
             MemorySegment apply(MemorySegment _x0, MemorySegment _x1);
         }
 
-        private static final FunctionDescriptor $DESC = FunctionDescriptor.of(
-                onnxruntime_all_h.C_POINTER, onnxruntime_all_h.C_POINTER, onnxruntime_all_h.C_POINTER);
+        private static final FunctionDescriptor $DESC = FunctionDescriptor.of(onnxruntime_all_h.C_POINTER, onnxruntime_all_h.C_POINTER, onnxruntime_all_h.C_POINTER);
 
         /**
          * The descriptor of this function pointer
          */
         public static FunctionDescriptor descriptor() {
-            return $DESC;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        private static final MethodHandle UP$MH =
-                onnxruntime_all_h.upcallHandle(InitGraphicsInteropForEpDevice.Function.class, "apply", $DESC);
+        private static final MethodHandle UP$MH = onnxruntime_all_h.upcallHandle(InitGraphicsInteropForEpDevice.Function.class, "apply", $DESC);
 
         /**
          * Allocates a new upcall stub, whose implementation is defined by {@code fi}.
          * The lifetime of the returned segment is managed by {@code arena}
          */
         public static MemorySegment allocate(InitGraphicsInteropForEpDevice.Function fi, Arena arena) {
-            return Linker.nativeLinker().upcallStub(UP$MH.bindTo(fi), $DESC, arena);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         private static final MethodHandle DOWN$MH = Linker.nativeLinker().downcallHandle($DESC);
@@ -1241,18 +1102,11 @@ public class OrtInteropApi {
          * Invoke the upcall stub {@code funcPtr}, with given parameters
          */
         public static MemorySegment invoke(MemorySegment funcPtr, MemorySegment _x0, MemorySegment _x1) {
-            try {
-                return (MemorySegment) DOWN$MH.invokeExact(funcPtr, _x0, _x1);
-            } catch (Error | RuntimeException ex) {
-                throw ex;
-            } catch (Throwable ex$) {
-                throw new AssertionError("should not reach here", ex$);
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
-    private static final AddressLayout InitGraphicsInteropForEpDevice$LAYOUT =
-            (AddressLayout) $LAYOUT.select(groupElement("InitGraphicsInteropForEpDevice"));
+    private static final AddressLayout InitGraphicsInteropForEpDevice$LAYOUT = (AddressLayout) $LAYOUT.select(groupElement("InitGraphicsInteropForEpDevice"));
 
     /**
      * Layout for field:
@@ -1261,11 +1115,10 @@ public class OrtInteropApi {
      * }
      */
     public static final AddressLayout InitGraphicsInteropForEpDevice$layout() {
-        return InitGraphicsInteropForEpDevice$LAYOUT;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private static final long InitGraphicsInteropForEpDevice$OFFSET =
-            $LAYOUT.byteOffset(groupElement("InitGraphicsInteropForEpDevice"));
+    private static final long InitGraphicsInteropForEpDevice$OFFSET = $LAYOUT.byteOffset(groupElement("InitGraphicsInteropForEpDevice"));
 
     /**
      * Offset for field:
@@ -1274,7 +1127,7 @@ public class OrtInteropApi {
      * }
      */
     public static final long InitGraphicsInteropForEpDevice$offset() {
-        return InitGraphicsInteropForEpDevice$OFFSET;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1284,7 +1137,7 @@ public class OrtInteropApi {
      * }
      */
     public static MemorySegment InitGraphicsInteropForEpDevice(MemorySegment struct) {
-        return struct.get(InitGraphicsInteropForEpDevice$LAYOUT, InitGraphicsInteropForEpDevice$OFFSET);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1294,7 +1147,7 @@ public class OrtInteropApi {
      * }
      */
     public static void InitGraphicsInteropForEpDevice(MemorySegment struct, MemorySegment fieldValue) {
-        struct.set(InitGraphicsInteropForEpDevice$LAYOUT, InitGraphicsInteropForEpDevice$OFFSET, fieldValue);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1312,28 +1165,27 @@ public class OrtInteropApi {
          * The function pointer signature, expressed as a functional interface
          */
         public interface Function {
+
             MemorySegment apply(MemorySegment _x0);
         }
 
-        private static final FunctionDescriptor $DESC =
-                FunctionDescriptor.of(onnxruntime_all_h.C_POINTER, onnxruntime_all_h.C_POINTER);
+        private static final FunctionDescriptor $DESC = FunctionDescriptor.of(onnxruntime_all_h.C_POINTER, onnxruntime_all_h.C_POINTER);
 
         /**
          * The descriptor of this function pointer
          */
         public static FunctionDescriptor descriptor() {
-            return $DESC;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        private static final MethodHandle UP$MH =
-                onnxruntime_all_h.upcallHandle(DeinitGraphicsInteropForEpDevice.Function.class, "apply", $DESC);
+        private static final MethodHandle UP$MH = onnxruntime_all_h.upcallHandle(DeinitGraphicsInteropForEpDevice.Function.class, "apply", $DESC);
 
         /**
          * Allocates a new upcall stub, whose implementation is defined by {@code fi}.
          * The lifetime of the returned segment is managed by {@code arena}
          */
         public static MemorySegment allocate(DeinitGraphicsInteropForEpDevice.Function fi, Arena arena) {
-            return Linker.nativeLinker().upcallStub(UP$MH.bindTo(fi), $DESC, arena);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         private static final MethodHandle DOWN$MH = Linker.nativeLinker().downcallHandle($DESC);
@@ -1342,18 +1194,11 @@ public class OrtInteropApi {
          * Invoke the upcall stub {@code funcPtr}, with given parameters
          */
         public static MemorySegment invoke(MemorySegment funcPtr, MemorySegment _x0) {
-            try {
-                return (MemorySegment) DOWN$MH.invokeExact(funcPtr, _x0);
-            } catch (Error | RuntimeException ex) {
-                throw ex;
-            } catch (Throwable ex$) {
-                throw new AssertionError("should not reach here", ex$);
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
-    private static final AddressLayout DeinitGraphicsInteropForEpDevice$LAYOUT =
-            (AddressLayout) $LAYOUT.select(groupElement("DeinitGraphicsInteropForEpDevice"));
+    private static final AddressLayout DeinitGraphicsInteropForEpDevice$LAYOUT = (AddressLayout) $LAYOUT.select(groupElement("DeinitGraphicsInteropForEpDevice"));
 
     /**
      * Layout for field:
@@ -1362,11 +1207,10 @@ public class OrtInteropApi {
      * }
      */
     public static final AddressLayout DeinitGraphicsInteropForEpDevice$layout() {
-        return DeinitGraphicsInteropForEpDevice$LAYOUT;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private static final long DeinitGraphicsInteropForEpDevice$OFFSET =
-            $LAYOUT.byteOffset(groupElement("DeinitGraphicsInteropForEpDevice"));
+    private static final long DeinitGraphicsInteropForEpDevice$OFFSET = $LAYOUT.byteOffset(groupElement("DeinitGraphicsInteropForEpDevice"));
 
     /**
      * Offset for field:
@@ -1375,7 +1219,7 @@ public class OrtInteropApi {
      * }
      */
     public static final long DeinitGraphicsInteropForEpDevice$offset() {
-        return DeinitGraphicsInteropForEpDevice$OFFSET;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1385,7 +1229,7 @@ public class OrtInteropApi {
      * }
      */
     public static MemorySegment DeinitGraphicsInteropForEpDevice(MemorySegment struct) {
-        return struct.get(DeinitGraphicsInteropForEpDevice$LAYOUT, DeinitGraphicsInteropForEpDevice$OFFSET);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1395,7 +1239,7 @@ public class OrtInteropApi {
      * }
      */
     public static void DeinitGraphicsInteropForEpDevice(MemorySegment struct, MemorySegment fieldValue) {
-        struct.set(DeinitGraphicsInteropForEpDevice$LAYOUT, DeinitGraphicsInteropForEpDevice$OFFSET, fieldValue);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1403,21 +1247,21 @@ public class OrtInteropApi {
      * The returned segment has address {@code arrayParam.address() + index * layout().byteSize()}
      */
     public static MemorySegment asSlice(MemorySegment array, long index) {
-        return array.asSlice(layout().byteSize() * index);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * The size (in bytes) of this struct
      */
     public static long sizeof() {
-        return layout().byteSize();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Allocate a segment of size {@code layout().byteSize()} using {@code allocator}
      */
     public static MemorySegment allocate(SegmentAllocator allocator) {
-        return allocator.allocate(layout());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1425,7 +1269,7 @@ public class OrtInteropApi {
      * The returned segment has size {@code elementCount * layout().byteSize()}.
      */
     public static MemorySegment allocateArray(long elementCount, SegmentAllocator allocator) {
-        return allocator.allocate(MemoryLayout.sequenceLayout(elementCount, layout()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1433,15 +1277,14 @@ public class OrtInteropApi {
      * The returned segment has size {@code layout().byteSize()}
      */
     public static MemorySegment reinterpret(MemorySegment addr, Arena arena, Consumer<MemorySegment> cleanup) {
-        return reinterpret(addr, 1, arena, cleanup);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Reinterprets {@code addr} using target {@code arena} and {@code cleanupAction} (if any).
      * The returned segment has size {@code elementCount * layout().byteSize()}
      */
-    public static MemorySegment reinterpret(
-            MemorySegment addr, long elementCount, Arena arena, Consumer<MemorySegment> cleanup) {
-        return addr.reinterpret(layout().byteSize() * elementCount, arena, cleanup);
+    public static MemorySegment reinterpret(MemorySegment addr, long elementCount, Arena arena, Consumer<MemorySegment> cleanup) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

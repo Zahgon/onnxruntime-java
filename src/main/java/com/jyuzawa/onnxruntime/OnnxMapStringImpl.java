@@ -17,25 +17,21 @@ final class OnnxMapStringImpl extends OnnxMapImpl<String, OnnxTensorStringImpl> 
 
     @Override
     protected OnnxTensorStringImpl newKeyVector(TensorInfoImpl tensorInfo, MemorySegment keyAddress) {
-        return new OnnxTensorStringImpl(tensorInfo, valueContext, keyAddress);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public OnnxTypedMap<String> asStringMap() {
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected void implodeKeyVector(OnnxTensorStringImpl keyVector, Set<String> keys) {
-        String[] buffer = keyVector.getStringBuffer();
-        int i = 0;
-        for (String key : keys) {
-            buffer[i++] = key;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected Stream<String> explodeKeyVector(OnnxTensorStringImpl keyVector) {
-        return Arrays.stream(keyVector.getStringBuffer());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

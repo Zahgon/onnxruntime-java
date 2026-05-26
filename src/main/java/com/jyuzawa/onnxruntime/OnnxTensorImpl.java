@@ -5,7 +5,6 @@
 package com.jyuzawa.onnxruntime;
 
 import static com.jyuzawa.onnxruntime_extern.onnxruntime_all_h$shared.C_LONG;
-
 import java.lang.foreign.MemorySegment;
 import java.nio.ByteBuffer;
 import java.nio.DoubleBuffer;
@@ -27,12 +26,8 @@ abstract class OnnxTensorImpl extends OnnxValueImpl implements OnnxTensor {
         // handle dynamic shaped tensor outputs: we will need to read the shape
         if (ortValueAddress != null && tensorInfo.isDynamicShape()) {
             ApiImpl api = valueContext.api();
-            MemorySegment ortTensorInfo = api.create(
-                    arena,
-                    out -> api.GetTensorTypeAndShape.apply(ortValueAddress, out),
-                    api.ReleaseTensorTypeAndShapeInfo::apply);
-            OnnxTensorElementDataType dataType = OnnxTensorElementDataType.forNumber(
-                    api.extractInt(arena, out -> api.GetTensorElementType.apply(ortTensorInfo, out)));
+            MemorySegment ortTensorInfo = api.create(arena, out -> api.GetTensorTypeAndShape.apply(ortValueAddress, out), api.ReleaseTensorTypeAndShapeInfo::apply);
+            OnnxTensorElementDataType dataType = OnnxTensorElementDataType.forNumber(api.extractInt(arena, out -> api.GetTensorElementType.apply(ortTensorInfo, out)));
             int dimCount = api.extractInt(arena, out -> api.GetDimensionsCount.apply(ortTensorInfo, out));
             MemorySegment dims = arena.allocate(C_LONG, dimCount);
             api.checkStatus(api.GetDimensions.apply(ortTensorInfo, dims, dimCount));
@@ -47,28 +42,17 @@ abstract class OnnxTensorImpl extends OnnxValueImpl implements OnnxTensor {
 
     @Override
     public final OnnxTensor asTensor() {
-        if (tensorInfo.isDynamicShape()) {
-            throw new IllegalArgumentException("Dynamic shaped tensor info must specify static shape");
-        }
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final OnnxTensor asTensor(List<Long> shape) {
-        if (isInitialized()) {
-            throw new IllegalArgumentException("Tensor buffer already initialized");
-        }
-        if (!tensorInfo.isDynamicShape()) {
-            throw new IllegalArgumentException("Static shaped tensor info must not specify alternative shape");
-        }
-
-        this.tensorInfo = new TensorInfoImpl(tensorInfo.getType(), shape);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final TensorInfo getInfo() {
-        return tensorInfo;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private final NoSuchElementException fail() {
@@ -77,37 +61,37 @@ abstract class OnnxTensorImpl extends OnnxValueImpl implements OnnxTensor {
 
     @Override
     public ByteBuffer getByteBuffer() {
-        throw fail();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ShortBuffer getShortBuffer() {
-        throw fail();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public IntBuffer getIntBuffer() {
-        throw fail();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public LongBuffer getLongBuffer() {
-        throw fail();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public FloatBuffer getFloatBuffer() {
-        throw fail();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public DoubleBuffer getDoubleBuffer() {
-        throw fail();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String[] getStringBuffer() {
-        throw fail();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     abstract void putScalars(Collection<OnnxTensorImpl> scalars);

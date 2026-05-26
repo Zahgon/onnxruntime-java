@@ -5,7 +5,6 @@
 package com.jyuzawa.onnxruntime;
 
 import static com.jyuzawa.onnxruntime_extern.onnxruntime_all_h.*;
-
 import java.util.Map;
 
 /**
@@ -14,8 +13,8 @@ import java.util.Map;
  * @since 1.0.0
  */
 public enum OnnxRuntimeExecutionMode implements OnnxRuntimeEnum {
-    SEQUENTIAL(ORT_SEQUENTIAL()),
-    PARALLEL(ORT_PARALLEL());
+
+    SEQUENTIAL(ORT_SEQUENTIAL()), PARALLEL(ORT_PARALLEL());
 
     private final int number;
 
@@ -25,13 +24,12 @@ public enum OnnxRuntimeExecutionMode implements OnnxRuntimeEnum {
 
     @Override
     public int getNumber() {
-        return number;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private static final Map<Integer, OnnxRuntimeExecutionMode> NUMBER_TO_VALUE =
-            new NumberMap<>(OnnxRuntimeExecutionMode.class);
+    private static final Map<Integer, OnnxRuntimeExecutionMode> NUMBER_TO_VALUE = new NumberMap<>(OnnxRuntimeExecutionMode.class);
 
     public static final OnnxRuntimeExecutionMode forNumber(int number) {
-        return NUMBER_TO_VALUE.getOrDefault(number, SEQUENTIAL);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

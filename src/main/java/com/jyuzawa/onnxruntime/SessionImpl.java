@@ -6,7 +6,6 @@ package com.jyuzawa.onnxruntime;
 
 import static com.jyuzawa.onnxruntime_extern.onnxruntime_all_h.C_CHAR;
 import static com.jyuzawa.onnxruntime_extern.onnxruntime_all_h.C_POINTER;
-
 import java.io.IOException;
 import java.lang.System.Logger;
 import java.lang.System.Logger.Level;
@@ -23,15 +22,21 @@ import java.util.Map;
 final class SessionImpl extends ManagedImpl implements Session {
 
     private static final Logger LOG = System.getLogger(SessionImpl.class.getName());
-    private static final boolean IS_WINDOWS =
-            System.getProperty("os.name").toLowerCase().contains("windows");
+
+    private static final boolean IS_WINDOWS = System.getProperty("os.name").toLowerCase().contains("windows");
 
     private final MemorySegment address;
+
     private final NamedCollection<NodeInfoImpl> overridableInitializers;
+
     final NamedCollection<NodeInfoImpl> inputs;
+
     final NamedCollection<NodeInfoImpl> outputs;
+
     final EnvironmentImpl environment;
+
     private final ModelMetadata modelMetadata;
+
     private final MemorySegment ortAllocator;
 
     SessionImpl(Builder builder) throws IOException {
@@ -46,17 +51,11 @@ final class SessionImpl extends ManagedImpl implements Session {
             Path path = builder.path;
             if (path != null) {
                 LOG.log(Level.DEBUG, "Loading session from " + path);
-                this.address = api.create(
-                        arena,
-                        out -> api.CreateSession.apply(
-                                environment.address(), createPath(tempArena, path), sessionOptions, out),
-                        api.ReleaseSession::apply);
-
+                this.address = api.create(arena, out -> api.CreateSession.apply(environment.address(), createPath(tempArena, path), sessionOptions, out), api.ReleaseSession::apply);
             } else {
                 if (buffer != null) {
                     if (buffer.isDirect()) {
                         mappedBuf = MemorySegment.ofBuffer(buffer);
-
                     } else {
                         mappedBuf = tempArena.allocate(C_CHAR, buffer.remaining());
                         mappedBuf.copyFrom(MemorySegment.ofBuffer(buffer));
@@ -66,42 +65,12 @@ final class SessionImpl extends ManagedImpl implements Session {
                 } else {
                     throw new IllegalArgumentException("missing model source");
                 }
-                this.address = api.create(
-                        arena,
-                        out -> api.CreateSessionFromArray.apply(
-                                environment.address(), mappedBuf, mappedBuf.byteSize(), sessionOptions, out),
-                        api.ReleaseSession::apply);
+                this.address = api.create(arena, out -> api.CreateSessionFromArray.apply(environment.address(), mappedBuf, mappedBuf.byteSize(), sessionOptions, out), api.ReleaseSession::apply);
             }
-
-            this.overridableInitializers = createMap(
-                    api,
-                    tempArena,
-                    arena,
-                    ortAllocator,
-                    address,
-                    api.SessionGetOverridableInitializerCount::apply,
-                    api.SessionGetOverridableInitializerName::apply,
-                    api.SessionGetOverridableInitializerTypeInfo::apply);
-            this.inputs = createMap(
-                    api,
-                    tempArena,
-                    arena,
-                    ortAllocator,
-                    address,
-                    api.SessionGetInputCount::apply,
-                    api.SessionGetInputName::apply,
-                    api.SessionGetInputTypeInfo::apply);
-            this.outputs = createMap(
-                    api,
-                    tempArena,
-                    arena,
-                    ortAllocator,
-                    address,
-                    api.SessionGetOutputCount::apply,
-                    api.SessionGetOutputName::apply,
-                    api.SessionGetOutputTypeInfo::apply);
-            MemorySegment metadataAddress = api.create(
-                    arena, out -> api.SessionGetModelMetadata.apply(address, out), api.ReleaseModelMetadata::apply);
+            this.overridableInitializers = createMap(api, tempArena, arena, ortAllocator, address, api.SessionGetOverridableInitializerCount::apply, api.SessionGetOverridableInitializerName::apply, api.SessionGetOverridableInitializerTypeInfo::apply);
+            this.inputs = createMap(api, tempArena, arena, ortAllocator, address, api.SessionGetInputCount::apply, api.SessionGetInputName::apply, api.SessionGetInputTypeInfo::apply);
+            this.outputs = createMap(api, tempArena, arena, ortAllocator, address, api.SessionGetOutputCount::apply, api.SessionGetOutputName::apply, api.SessionGetOutputTypeInfo::apply);
+            MemorySegment metadataAddress = api.create(arena, out -> api.SessionGetModelMetadata.apply(address, out), api.ReleaseModelMetadata::apply);
             this.modelMetadata = new ModelMetadataImpl(api, tempArena, metadataAddress, ortAllocator);
         }
     }
@@ -117,30 +86,25 @@ final class SessionImpl extends ManagedImpl implements Session {
 
     @Override
     MemorySegment address() {
-        return address;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private interface GetCount {
+
         MemorySegment apply(MemorySegment session, MemorySegment out);
     }
 
     private interface GetName {
+
         MemorySegment apply(MemorySegment session, long idx, MemorySegment ortAllocator, MemorySegment out);
     }
 
     private interface GetTypeInfo {
+
         MemorySegment apply(MemorySegment session, long idx, MemorySegment out);
     }
 
-    private static NamedCollection<NodeInfoImpl> createMap(
-            ApiImpl api,
-            Arena arena,
-            Arena sessionArena,
-            MemorySegment ortAllocator,
-            MemorySegment session,
-            GetCount getCount,
-            GetName getName,
-            GetTypeInfo getTypeInfo) {
+    private static NamedCollection<NodeInfoImpl> createMap(ApiImpl api, Arena arena, Arena sessionArena, MemorySegment ortAllocator, MemorySegment session, GetCount getCount, GetName getName, GetTypeInfo getTypeInfo) {
         long numInputs = api.extractLong(sessionArena, numInputsSegment -> getCount.apply(session, numInputsSegment));
         LinkedHashMap<String, NodeInfoImpl> inputs = new LinkedHashMap<>();
         for (long i = 0; i < numInputs; i++) {
@@ -148,8 +112,7 @@ final class SessionImpl extends ManagedImpl implements Session {
             MemorySegment nameSegment = api.create(arena, out -> getName.apply(session, j, ortAllocator, out));
             String name = nameSegment.getString(0);
             api.checkStatus(api.AllocatorFree.apply(ortAllocator, nameSegment));
-            MemorySegment typeInfoAddress =
-                    api.create(arena, out -> getTypeInfo.apply(session, j, out), api.ReleaseTypeInfo::apply);
+            MemorySegment typeInfoAddress = api.create(arena, out -> getTypeInfo.apply(session, j, out), api.ReleaseTypeInfo::apply);
             TypeInfoImpl typeInfo = new TypeInfoImpl(api, typeInfoAddress, arena, sessionArena, ortAllocator);
             inputs.put(name, new NodeInfoImpl(name, sessionArena.allocateFrom(name), typeInfo));
         }
@@ -158,90 +121,96 @@ final class SessionImpl extends ManagedImpl implements Session {
 
     @Override
     public long getProfilingStartTimeInNs() {
-        try (Arena session = Arena.ofConfined()) {
-            return api.extractLong(session, out -> api.SessionGetProfilingStartTimeNs.apply(address, out));
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Path endProfiling() {
-        try (Arena session = Arena.ofConfined()) {
-            MemorySegment path = api.create(session, out -> api.SessionEndProfiling.apply(address, ortAllocator, out));
-            return Path.of(path.getString(0));
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings("unchecked")
     @Override
     public NamedCollection<NodeInfo> getOverridableInitializers() {
-        return (NamedCollection<NodeInfo>) (NamedCollection<?>) overridableInitializers;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings("unchecked")
     @Override
     public NamedCollection<NodeInfo> getInputs() {
-        return (NamedCollection<NodeInfo>) (NamedCollection<?>) inputs;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ModelMetadata getModelMetadata() {
-        return modelMetadata;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings("unchecked")
     @Override
     public NamedCollection<NodeInfo> getOutputs() {
-        return (NamedCollection<NodeInfo>) (NamedCollection<?>) outputs;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Transaction.Builder newTransaction() {
-        return new TransactionImpl.Builder(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public IoBinding.Builder newIoBinding() {
-        return new IoBindingImpl.Builder(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setEpDynamicOptions(Map<String, String> epDynamicOptions) {
-        try (Arena tmpArena = Arena.ofConfined()) {
-            int size = epDynamicOptions.size();
-            MemorySegment keyArray = tmpArena.allocate(C_POINTER, size);
-            MemorySegment valueArray = tmpArena.allocate(C_POINTER, size);
-            int i = 0;
-            for (Map.Entry<String, String> entry : epDynamicOptions.entrySet()) {
-                keyArray.setAtIndex(C_POINTER, i, tmpArena.allocateFrom(entry.getKey()));
-                valueArray.setAtIndex(C_POINTER, i, tmpArena.allocateFrom(entry.getValue()));
-                i++;
-            }
-            api.checkStatus(api.SetEpDynamicOptions.apply(address, keyArray, valueArray, size));
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static final class Builder implements Session.Builder {
+
         private final ApiImpl api;
+
         private final EnvironmentImpl environment;
+
         private Path path;
+
         private byte[] bytes;
+
         private ByteBuffer buffer;
+
         private OnnxRuntimeLoggingLevel logSeverityLevel;
+
         private Integer logVerbosityLevel;
+
         private String loggerId;
+
         private Boolean memoryPatternOptimization;
+
         private Map<String, String> config;
+
         private Integer interOpNumThreads;
+
         private Integer intraOpNumThreads;
+
         private Path optimizedFilePath;
+
         private Path profilingOutput;
+
         private boolean disablePerSessionThreads;
+
         private OnnxRuntimeExecutionMode executionMode;
+
         private OnnxRuntimeOptimizationLevel optimizationLevel;
+
         private Map<ExecutionProvider, ExecutionProviderConfig> executionProviderAppenders;
+
         private List<Path> customOpsLibraries;
+
         private boolean deterministicCompute;
+
         private Map<String, Integer> symbolicDimensionsMap;
+
         private Map<String, Integer> denotationsMap;
 
         Builder(EnvironmentImpl environment) {
@@ -253,130 +222,106 @@ final class SessionImpl extends ManagedImpl implements Session {
 
         @Override
         public Builder setByteArray(byte[] bytes) {
-            this.bytes = bytes;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Builder setPath(Path path) {
-            this.path = path;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Builder setByteBuffer(ByteBuffer buffer) {
-            this.buffer = buffer;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Builder setProfilingOutputPath(Path outputPathPrefix) {
-            this.profilingOutput = outputPathPrefix;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Builder setOptimizationOutputPath(Path outputPath) {
-            this.optimizedFilePath = outputPath;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Builder disablePerSessionThreads() {
-            this.disablePerSessionThreads = true;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Builder setExecutionMode(OnnxRuntimeExecutionMode mode) {
-            this.executionMode = mode;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Builder setOptimizationLevel(OnnxRuntimeOptimizationLevel level) {
-            this.optimizationLevel = level;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Builder setLogSeverityLevel(OnnxRuntimeLoggingLevel level) {
-            this.logSeverityLevel = level;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Builder setLogVerbosityLevel(int level) {
-            this.logVerbosityLevel = level;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Builder setLogId(String loggerId) {
-            this.loggerId = loggerId;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Builder setMemoryPatternOptimization(boolean memoryPatternOptimization) {
-            this.memoryPatternOptimization = memoryPatternOptimization;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Builder setConfigMap(Map<String, String> config) {
-            this.config = config;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Builder setInterOpNumThreads(int numThreads) {
-            this.interOpNumThreads = numThreads;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Builder setIntraOpNumThreads(int numThreads) {
-            this.intraOpNumThreads = numThreads;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Builder setDeterministicCompute(boolean value) {
-            this.deterministicCompute = value;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Builder addProvider(ExecutionProvider provider, Map<String, String> properties) {
-            if (!provider.isSupported()) {
-                throw new UnsupportedOperationException("Provider " + provider + " not implemented.");
-            }
-            this.executionProviderAppenders.put(provider, provider.factory.apply(properties));
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Builder addCustomOpsLibrary(Path path) {
-            this.customOpsLibraries.add(path);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Builder setFreeDimensionOverrideByName(Map<String, Integer> symbolicDimensionsMap) {
-            this.symbolicDimensionsMap = symbolicDimensionsMap;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Builder setFreeDimensionOverride(Map<String, Integer> denotationsMap) {
-            this.denotationsMap = denotationsMap;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         private MemorySegment newSessionOptions(Arena arena) {
-            MemorySegment sessionOptions =
-                    api.create(arena, out -> api.CreateSessionOptions.apply(out), api.ReleaseSessionOptions::apply);
+            MemorySegment sessionOptions = api.create(arena, out -> api.CreateSessionOptions.apply(out), api.ReleaseSessionOptions::apply);
             if (logSeverityLevel != null) {
                 api.checkStatus(api.SetSessionLogSeverityLevel.apply(sessionOptions, logSeverityLevel.getNumber()));
             }
@@ -406,53 +351,46 @@ final class SessionImpl extends ManagedImpl implements Session {
                 api.checkStatus(api.SetSessionExecutionMode.apply(sessionOptions, executionMode.getNumber()));
             }
             if (optimizationLevel != null) {
-                api.checkStatus(
-                        api.SetSessionGraphOptimizationLevel.apply(sessionOptions, optimizationLevel.getNumber()));
+                api.checkStatus(api.SetSessionGraphOptimizationLevel.apply(sessionOptions, optimizationLevel.getNumber()));
             }
             if (deterministicCompute) {
                 api.checkStatus(api.SetDeterministicCompute.apply(sessionOptions, deterministicCompute));
             }
             if (optimizedFilePath != null) {
-                api.checkStatus(
-                        api.SetOptimizedModelFilePath.apply(sessionOptions, createPath(arena, optimizedFilePath)));
+                api.checkStatus(api.SetOptimizedModelFilePath.apply(sessionOptions, createPath(arena, optimizedFilePath)));
             }
             if (profilingOutput != null) {
                 api.checkStatus(api.EnableProfiling.apply(sessionOptions, createPath(arena, profilingOutput)));
             }
             if (config != null && !config.isEmpty()) {
                 for (Map.Entry<String, String> entry : config.entrySet()) {
-                    api.checkStatus(api.AddSessionConfigEntry.apply(
-                            sessionOptions, arena.allocateFrom(entry.getKey()), arena.allocateFrom(entry.getValue())));
+                    api.checkStatus(api.AddSessionConfigEntry.apply(sessionOptions, arena.allocateFrom(entry.getKey()), arena.allocateFrom(entry.getValue())));
                 }
             }
             if (symbolicDimensionsMap != null) {
                 for (Map.Entry<String, Integer> entry : symbolicDimensionsMap.entrySet()) {
-                    api.checkStatus(api.AddFreeDimensionOverrideByName.apply(
-                            sessionOptions, arena.allocateFrom(entry.getKey()), entry.getValue()));
+                    api.checkStatus(api.AddFreeDimensionOverrideByName.apply(sessionOptions, arena.allocateFrom(entry.getKey()), entry.getValue()));
                 }
             }
             if (denotationsMap != null) {
                 for (Map.Entry<String, Integer> entry : denotationsMap.entrySet()) {
-                    api.checkStatus(api.AddFreeDimensionOverride.apply(
-                            sessionOptions, arena.allocateFrom(entry.getKey()), entry.getValue()));
+                    api.checkStatus(api.AddFreeDimensionOverride.apply(sessionOptions, arena.allocateFrom(entry.getKey()), entry.getValue()));
                 }
             }
-
             LOG.log(Level.DEBUG, "Execution Providers: " + executionProviderAppenders);
             for (ExecutionProviderConfig executionProviderAppender : executionProviderAppenders.values()) {
                 executionProviderAppender.appendToSessionOptions(arena, api, sessionOptions);
             }
             for (Path customOpsLibrary : customOpsLibraries) {
                 LOG.log(Level.DEBUG, "Adding custom op library: " + customOpsLibrary);
-                api.checkStatus(
-                        api.RegisterCustomOpsLibrary_V2.apply(sessionOptions, createPath(arena, customOpsLibrary)));
+                api.checkStatus(api.RegisterCustomOpsLibrary_V2.apply(sessionOptions, createPath(arena, customOpsLibrary)));
             }
             return sessionOptions;
         }
 
         @Override
         public Session build() throws IOException {
-            return new SessionImpl(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

@@ -18,13 +18,6 @@ final class ExecutionProviderCPUConfig extends ExecutionProviderConfig {
 
     @Override
     void appendToSessionOptions(Arena arena, ApiImpl api, MemorySegment sessionOptions) {
-        // default is true
-        // https://github.com/microsoft/onnxruntime/blob/fb85b31facb9fb3fc99c76f99c93ea8f06ada39b/onnxruntime/core/providers/cpu/cpu_execution_provider.h#L14
-        String useArena = properties.getOrDefault(USE_ARENA, "1");
-        if ("1".equals(useArena) || "true".equals(useArena)) {
-            api.checkStatus(api.EnableCpuMemArena.apply(sessionOptions));
-        } else {
-            api.checkStatus(api.DisableCpuMemArena.apply(sessionOptions));
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

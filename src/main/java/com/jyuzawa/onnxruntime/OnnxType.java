@@ -5,7 +5,6 @@
 package com.jyuzawa.onnxruntime;
 
 import static com.jyuzawa.onnxruntime_extern.onnxruntime_all_h.*;
-
 import java.util.Map;
 
 /**
@@ -14,6 +13,7 @@ import java.util.Map;
  * @since 1.0.0
  */
 public enum OnnxType implements OnnxRuntimeEnum {
+
     UNKNOWN(ONNX_TYPE_UNKNOWN()),
     TENSOR(ONNX_TYPE_TENSOR()),
     SEQUENCE(ONNX_TYPE_SEQUENCE()),
@@ -30,7 +30,7 @@ public enum OnnxType implements OnnxRuntimeEnum {
 
     @Override
     public int getNumber() {
-        return number;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static final Map<Integer, OnnxType> NUMBER_TO_VALUE = new NumberMap<>(OnnxType.class);
@@ -41,6 +41,6 @@ public enum OnnxType implements OnnxRuntimeEnum {
      * @return the level, UNKNOWN if not found
      */
     public static final OnnxType forNumber(int number) {
-        return NUMBER_TO_VALUE.getOrDefault(number, UNKNOWN);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

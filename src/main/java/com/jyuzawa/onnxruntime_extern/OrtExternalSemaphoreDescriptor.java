@@ -6,7 +6,6 @@ package com.jyuzawa.onnxruntime_extern;
 
 import static java.lang.foreign.MemoryLayout.PathElement.*;
 import static java.lang.foreign.ValueLayout.*;
-
 import java.lang.foreign.*;
 import java.lang.invoke.*;
 import java.util.*;
@@ -28,17 +27,13 @@ public class OrtExternalSemaphoreDescriptor {
         // Should not be called directly
     }
 
-    private static final GroupLayout $LAYOUT = MemoryLayout.structLayout(
-                    onnxruntime_all_h.C_INT.withName("version"),
-                    onnxruntime_all_h.C_INT.withName("type"),
-                    onnxruntime_all_h.C_POINTER.withName("native_handle"))
-            .withName("OrtExternalSemaphoreDescriptor");
+    private static final GroupLayout $LAYOUT = MemoryLayout.structLayout(onnxruntime_all_h.C_INT.withName("version"), onnxruntime_all_h.C_INT.withName("type"), onnxruntime_all_h.C_POINTER.withName("native_handle")).withName("OrtExternalSemaphoreDescriptor");
 
     /**
      * The layout of this struct
      */
     public static final GroupLayout layout() {
-        return $LAYOUT;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static final OfInt version$LAYOUT = (OfInt) $LAYOUT.select(groupElement("version"));
@@ -50,7 +45,7 @@ public class OrtExternalSemaphoreDescriptor {
      * }
      */
     public static final OfInt version$layout() {
-        return version$LAYOUT;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static final long version$OFFSET = $LAYOUT.byteOffset(groupElement("version"));
@@ -62,7 +57,7 @@ public class OrtExternalSemaphoreDescriptor {
      * }
      */
     public static final long version$offset() {
-        return version$OFFSET;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -72,7 +67,7 @@ public class OrtExternalSemaphoreDescriptor {
      * }
      */
     public static int version(MemorySegment struct) {
-        return struct.get(version$LAYOUT, version$OFFSET);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -82,7 +77,7 @@ public class OrtExternalSemaphoreDescriptor {
      * }
      */
     public static void version(MemorySegment struct, int fieldValue) {
-        struct.set(version$LAYOUT, version$OFFSET, fieldValue);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static final OfInt type$LAYOUT = (OfInt) $LAYOUT.select(groupElement("type"));
@@ -94,7 +89,7 @@ public class OrtExternalSemaphoreDescriptor {
      * }
      */
     public static final OfInt type$layout() {
-        return type$LAYOUT;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static final long type$OFFSET = $LAYOUT.byteOffset(groupElement("type"));
@@ -106,7 +101,7 @@ public class OrtExternalSemaphoreDescriptor {
      * }
      */
     public static final long type$offset() {
-        return type$OFFSET;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -116,7 +111,7 @@ public class OrtExternalSemaphoreDescriptor {
      * }
      */
     public static int type(MemorySegment struct) {
-        return struct.get(type$LAYOUT, type$OFFSET);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -126,11 +121,10 @@ public class OrtExternalSemaphoreDescriptor {
      * }
      */
     public static void type(MemorySegment struct, int fieldValue) {
-        struct.set(type$LAYOUT, type$OFFSET, fieldValue);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private static final AddressLayout native_handle$LAYOUT =
-            (AddressLayout) $LAYOUT.select(groupElement("native_handle"));
+    private static final AddressLayout native_handle$LAYOUT = (AddressLayout) $LAYOUT.select(groupElement("native_handle"));
 
     /**
      * Layout for field:
@@ -139,7 +133,7 @@ public class OrtExternalSemaphoreDescriptor {
      * }
      */
     public static final AddressLayout native_handle$layout() {
-        return native_handle$LAYOUT;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static final long native_handle$OFFSET = $LAYOUT.byteOffset(groupElement("native_handle"));
@@ -151,7 +145,7 @@ public class OrtExternalSemaphoreDescriptor {
      * }
      */
     public static final long native_handle$offset() {
-        return native_handle$OFFSET;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -161,7 +155,7 @@ public class OrtExternalSemaphoreDescriptor {
      * }
      */
     public static MemorySegment native_handle(MemorySegment struct) {
-        return struct.get(native_handle$LAYOUT, native_handle$OFFSET);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -171,7 +165,7 @@ public class OrtExternalSemaphoreDescriptor {
      * }
      */
     public static void native_handle(MemorySegment struct, MemorySegment fieldValue) {
-        struct.set(native_handle$LAYOUT, native_handle$OFFSET, fieldValue);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -179,21 +173,21 @@ public class OrtExternalSemaphoreDescriptor {
      * The returned segment has address {@code arrayParam.address() + index * layout().byteSize()}
      */
     public static MemorySegment asSlice(MemorySegment array, long index) {
-        return array.asSlice(layout().byteSize() * index);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * The size (in bytes) of this struct
      */
     public static long sizeof() {
-        return layout().byteSize();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Allocate a segment of size {@code layout().byteSize()} using {@code allocator}
      */
     public static MemorySegment allocate(SegmentAllocator allocator) {
-        return allocator.allocate(layout());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -201,7 +195,7 @@ public class OrtExternalSemaphoreDescriptor {
      * The returned segment has size {@code elementCount * layout().byteSize()}.
      */
     public static MemorySegment allocateArray(long elementCount, SegmentAllocator allocator) {
-        return allocator.allocate(MemoryLayout.sequenceLayout(elementCount, layout()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -209,15 +203,14 @@ public class OrtExternalSemaphoreDescriptor {
      * The returned segment has size {@code layout().byteSize()}
      */
     public static MemorySegment reinterpret(MemorySegment addr, Arena arena, Consumer<MemorySegment> cleanup) {
-        return reinterpret(addr, 1, arena, cleanup);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Reinterprets {@code addr} using target {@code arena} and {@code cleanupAction} (if any).
      * The returned segment has size {@code elementCount * layout().byteSize()}
      */
-    public static MemorySegment reinterpret(
-            MemorySegment addr, long elementCount, Arena arena, Consumer<MemorySegment> cleanup) {
-        return addr.reinterpret(layout().byteSize() * elementCount, arena, cleanup);
+    public static MemorySegment reinterpret(MemorySegment addr, long elementCount, Arena arena, Consumer<MemorySegment> cleanup) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

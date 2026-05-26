@@ -6,7 +6,6 @@ package com.jyuzawa.onnxruntime_extern;
 
 import static java.lang.foreign.MemoryLayout.PathElement.*;
 import static java.lang.foreign.ValueLayout.*;
-
 import java.lang.foreign.*;
 import java.lang.invoke.*;
 import java.util.*;
@@ -27,21 +26,16 @@ public class OrtNodeFusionOptions {
         // Should not be called directly
     }
 
-    private static final GroupLayout $LAYOUT = MemoryLayout.structLayout(
-                    onnxruntime_all_h.C_INT.withName("ort_version_supported"),
-                    onnxruntime_all_h.C_BOOL.withName("drop_constant_initializers"),
-                    MemoryLayout.paddingLayout(3))
-            .withName("OrtNodeFusionOptions");
+    private static final GroupLayout $LAYOUT = MemoryLayout.structLayout(onnxruntime_all_h.C_INT.withName("ort_version_supported"), onnxruntime_all_h.C_BOOL.withName("drop_constant_initializers"), MemoryLayout.paddingLayout(3)).withName("OrtNodeFusionOptions");
 
     /**
      * The layout of this struct
      */
     public static final GroupLayout layout() {
-        return $LAYOUT;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private static final OfInt ort_version_supported$LAYOUT =
-            (OfInt) $LAYOUT.select(groupElement("ort_version_supported"));
+    private static final OfInt ort_version_supported$LAYOUT = (OfInt) $LAYOUT.select(groupElement("ort_version_supported"));
 
     /**
      * Layout for field:
@@ -50,7 +44,7 @@ public class OrtNodeFusionOptions {
      * }
      */
     public static final OfInt ort_version_supported$layout() {
-        return ort_version_supported$LAYOUT;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static final long ort_version_supported$OFFSET = $LAYOUT.byteOffset(groupElement("ort_version_supported"));
@@ -62,7 +56,7 @@ public class OrtNodeFusionOptions {
      * }
      */
     public static final long ort_version_supported$offset() {
-        return ort_version_supported$OFFSET;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -72,7 +66,7 @@ public class OrtNodeFusionOptions {
      * }
      */
     public static int ort_version_supported(MemorySegment struct) {
-        return struct.get(ort_version_supported$LAYOUT, ort_version_supported$OFFSET);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -82,11 +76,10 @@ public class OrtNodeFusionOptions {
      * }
      */
     public static void ort_version_supported(MemorySegment struct, int fieldValue) {
-        struct.set(ort_version_supported$LAYOUT, ort_version_supported$OFFSET, fieldValue);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private static final OfBoolean drop_constant_initializers$LAYOUT =
-            (OfBoolean) $LAYOUT.select(groupElement("drop_constant_initializers"));
+    private static final OfBoolean drop_constant_initializers$LAYOUT = (OfBoolean) $LAYOUT.select(groupElement("drop_constant_initializers"));
 
     /**
      * Layout for field:
@@ -95,11 +88,10 @@ public class OrtNodeFusionOptions {
      * }
      */
     public static final OfBoolean drop_constant_initializers$layout() {
-        return drop_constant_initializers$LAYOUT;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private static final long drop_constant_initializers$OFFSET =
-            $LAYOUT.byteOffset(groupElement("drop_constant_initializers"));
+    private static final long drop_constant_initializers$OFFSET = $LAYOUT.byteOffset(groupElement("drop_constant_initializers"));
 
     /**
      * Offset for field:
@@ -108,7 +100,7 @@ public class OrtNodeFusionOptions {
      * }
      */
     public static final long drop_constant_initializers$offset() {
-        return drop_constant_initializers$OFFSET;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -118,7 +110,7 @@ public class OrtNodeFusionOptions {
      * }
      */
     public static boolean drop_constant_initializers(MemorySegment struct) {
-        return struct.get(drop_constant_initializers$LAYOUT, drop_constant_initializers$OFFSET);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -128,7 +120,7 @@ public class OrtNodeFusionOptions {
      * }
      */
     public static void drop_constant_initializers(MemorySegment struct, boolean fieldValue) {
-        struct.set(drop_constant_initializers$LAYOUT, drop_constant_initializers$OFFSET, fieldValue);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -136,21 +128,21 @@ public class OrtNodeFusionOptions {
      * The returned segment has address {@code arrayParam.address() + index * layout().byteSize()}
      */
     public static MemorySegment asSlice(MemorySegment array, long index) {
-        return array.asSlice(layout().byteSize() * index);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * The size (in bytes) of this struct
      */
     public static long sizeof() {
-        return layout().byteSize();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Allocate a segment of size {@code layout().byteSize()} using {@code allocator}
      */
     public static MemorySegment allocate(SegmentAllocator allocator) {
-        return allocator.allocate(layout());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -158,7 +150,7 @@ public class OrtNodeFusionOptions {
      * The returned segment has size {@code elementCount * layout().byteSize()}.
      */
     public static MemorySegment allocateArray(long elementCount, SegmentAllocator allocator) {
-        return allocator.allocate(MemoryLayout.sequenceLayout(elementCount, layout()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -166,15 +158,14 @@ public class OrtNodeFusionOptions {
      * The returned segment has size {@code layout().byteSize()}
      */
     public static MemorySegment reinterpret(MemorySegment addr, Arena arena, Consumer<MemorySegment> cleanup) {
-        return reinterpret(addr, 1, arena, cleanup);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Reinterprets {@code addr} using target {@code arena} and {@code cleanupAction} (if any).
      * The returned segment has size {@code elementCount * layout().byteSize()}
      */
-    public static MemorySegment reinterpret(
-            MemorySegment addr, long elementCount, Arena arena, Consumer<MemorySegment> cleanup) {
-        return addr.reinterpret(layout().byteSize() * elementCount, arena, cleanup);
+    public static MemorySegment reinterpret(MemorySegment addr, long elementCount, Arena arena, Consumer<MemorySegment> cleanup) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

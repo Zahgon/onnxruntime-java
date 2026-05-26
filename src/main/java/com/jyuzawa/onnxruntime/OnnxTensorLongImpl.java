@@ -21,20 +21,16 @@ final class OnnxTensorLongImpl extends OnnxTensorBufferImpl<LongBuffer> {
 
     @Override
     public LongBuffer getLongBuffer() {
-        return getBuffer();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     void putScalars(Collection<OnnxTensorImpl> scalars) {
-        LongBuffer buffer = getBuffer();
-        for (OnnxTensorImpl scalar : scalars) {
-            buffer.put(scalar.getLongBuffer().flip().get());
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     void getScalars(Stream<OnnxTensorImpl> scalars) {
-        LongBuffer buffer = getBuffer();
-        scalars.forEach(scalar -> scalar.getLongBuffer().put(buffer.get()).flip());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

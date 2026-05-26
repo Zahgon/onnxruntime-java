@@ -10,7 +10,9 @@ package com.jyuzawa.onnxruntime;
  * @since 1.0.0
  */
 public class OnnxRuntimeException extends RuntimeException {
+
     private static final int UNKNOWN_CODE = -1;
+
     private final int code;
 
     private static final long serialVersionUID = 1322802709564007780L;
@@ -39,6 +41,6 @@ public class OnnxRuntimeException extends RuntimeException {
     }
 
     public int getCode() {
-        return code;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

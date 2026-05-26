@@ -9,7 +9,6 @@ import static com.jyuzawa.onnxruntime_extern.onnxruntime_all_h.C_LONG;
 import static com.jyuzawa.onnxruntime_extern.onnxruntime_all_h.ORT_PROJECTION_JAVA;
 import static com.jyuzawa.onnxruntime_extern.onnxruntime_all_h.OrtArenaAllocator;
 import static com.jyuzawa.onnxruntime_extern.onnxruntime_all_h.OrtMemTypeDefault;
-
 import com.jyuzawa.onnxruntime_extern.OrtEnvCreationOptions;
 import com.jyuzawa.onnxruntime_extern.onnxruntime_all_h;
 import java.lang.foreign.Arena;
@@ -21,8 +20,11 @@ import java.util.Map;
 final class EnvironmentImpl extends ManagedImpl implements Environment {
 
     private final MemorySegment address;
+
     final MemorySegment memoryInfo;
+
     final MemorySegment ortAllocator;
+
     private final ValueContext valueContext;
 
     EnvironmentImpl(Builder builder) {
@@ -36,8 +38,7 @@ final class EnvironmentImpl extends ManagedImpl implements Environment {
             }
             OrtEnvCreationOptions.custom_logging_function(options, OnnxRuntimeLoggingLevel.LOG_CALLBACK);
             if (builder.logParameter != null) {
-                OrtEnvCreationOptions.custom_logging_param(
-                        options, temporarySession.allocateFrom(builder.logParameter));
+                OrtEnvCreationOptions.custom_logging_param(options, temporarySession.allocateFrom(builder.logParameter));
             }
             if (builder.useThreadingOptions) {
                 MemorySegment threadingOptionsAddress = builder.newThreadingOptions(temporarySession);
@@ -46,29 +47,19 @@ final class EnvironmentImpl extends ManagedImpl implements Environment {
             if (builder.config != null) {
                 MemorySegment configKeyValuesPointer = temporarySession.allocate(C_POINTER);
                 api.CreateKeyValuePairs.apply(configKeyValuesPointer);
-                MemorySegment configKeyValues = configKeyValuesPointer
-                        .getAtIndex(C_POINTER, 0)
-                        .reinterpret(C_POINTER.byteSize(), temporarySession, api.ReleaseKeyValuePairs::apply);
+                MemorySegment configKeyValues = configKeyValuesPointer.getAtIndex(C_POINTER, 0).reinterpret(C_POINTER.byteSize(), temporarySession, api.ReleaseKeyValuePairs::apply);
                 for (Map.Entry<String, String> entry : builder.config.entrySet()) {
-                    api.AddKeyValuePair.apply(
-                            configKeyValues,
-                            temporarySession.allocateFrom(entry.getKey()),
-                            temporarySession.allocateFrom(entry.getValue()));
+                    api.AddKeyValuePair.apply(configKeyValues, temporarySession.allocateFrom(entry.getKey()), temporarySession.allocateFrom(entry.getValue()));
                 }
                 OrtEnvCreationOptions.config_entries(options, configKeyValues);
             }
-            this.address =
-                    api.create(arena, out -> api.CreateEnvWithOptions.apply(options, out), api.ReleaseEnv::apply);
+            this.address = api.create(arena, out -> api.CreateEnvWithOptions.apply(options, out), api.ReleaseEnv::apply);
             api.checkStatus(api.SetLanguageProjection.apply(address, ORT_PROJECTION_JAVA()));
-            this.memoryInfo = api.create(
-                    arena,
-                    out -> api.CreateCpuMemoryInfo.apply(OrtArenaAllocator(), OrtMemTypeDefault(), out),
-                    api.ReleaseMemoryInfo::apply);
+            this.memoryInfo = api.create(arena, out -> api.CreateCpuMemoryInfo.apply(OrtArenaAllocator(), OrtMemTypeDefault(), out), api.ReleaseMemoryInfo::apply);
             Map<String, Long> arenaConfig = builder.arenaConfig;
             if (arenaConfig == null) {
                 // docs say this should NOT be freed
-                MemorySegment defaultAllocator =
-                        api.create(arena, out -> api.GetAllocatorWithDefaultOptions.apply(out));
+                MemorySegment defaultAllocator = api.create(arena, out -> api.GetAllocatorWithDefaultOptions.apply(out));
                 api.RegisterAllocator.apply(address, defaultAllocator);
             } else {
                 int size = arenaConfig.size();
@@ -80,8 +71,7 @@ final class EnvironmentImpl extends ManagedImpl implements Environment {
                     valueArray.setAtIndex(C_LONG, i, entry.getValue());
                     i++;
                 }
-                MemorySegment arenaConfigAddress = api.create(
-                        temporarySession, out -> api.CreateArenaCfgV2.apply(keyArray, valueArray, size, out));
+                MemorySegment arenaConfigAddress = api.create(temporarySession, out -> api.CreateArenaCfgV2.apply(keyArray, valueArray, size, out));
                 api.checkStatus(api.CreateAndRegisterAllocator.apply(address, memoryInfo, arenaConfigAddress));
             }
             this.ortAllocator = api.create(arena, out -> api.GetSharedAllocator.apply(address, memoryInfo, out));
@@ -91,57 +81,46 @@ final class EnvironmentImpl extends ManagedImpl implements Environment {
 
     // TODO: expose this once it actually returns something
     public Map<String, String> getAllocatorStats() {
-        try (Arena localArena = Arena.ofConfined()) {
-            MemorySegment keyValuePairs = api.create(
-                    localArena, out -> api.AllocatorGetStats.apply(ortAllocator, out), api.ReleaseKeyValuePairs::apply);
-            MemorySegment keys = localArena.allocate(C_POINTER);
-            MemorySegment values = localArena.allocate(C_POINTER);
-            MemorySegment count = localArena.allocate(C_LONG);
-            api.GetKeyValuePairs.apply(keyValuePairs, keys, values, count);
-            int size = Math.toIntExact(count.get(C_LONG, 0));
-            Map<String, String> out = new HashMap<>(size);
-            MemorySegment theKeys = keys.getAtIndex(C_POINTER, 0);
-            MemorySegment theValues = keys.getAtIndex(C_POINTER, 0);
-            for (int i = 0; i < size; i++) {
-                out.put(
-                        theKeys.getAtIndex(C_POINTER, i).getString(0),
-                        theValues.getAtIndex(C_POINTER, i).getString(0));
-            }
-            return out;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     MemorySegment address() {
-        return address;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Session.Builder newSession() {
-        return new SessionImpl.Builder(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setTelemetryEvents(boolean enabled) {
-        if (enabled) {
-            api.checkStatus(api.EnableTelemetryEvents.apply(address));
-        } else {
-            api.checkStatus(api.DisableTelemetryEvents.apply(address));
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static final class Builder implements Environment.Builder {
 
         private final ApiImpl api;
+
         private OnnxRuntimeLoggingLevel severityLevel;
+
         private String logId;
+
         private String logParameter;
+
         private boolean useThreadingOptions;
+
         private Boolean globalDenormalAsZero;
+
         private Integer globalInterOpNumThreads;
+
         private Integer globalIntraOpNumThreads;
+
         private Boolean globalSpinControl;
+
         private Map<String, Long> arenaConfig;
+
         private Map<String, String> config;
 
         Builder(ApiImpl api) {
@@ -152,65 +131,51 @@ final class EnvironmentImpl extends ManagedImpl implements Environment {
 
         @Override
         public Builder setLogSeverityLevel(OnnxRuntimeLoggingLevel severityLevel) {
-            this.severityLevel = severityLevel;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Builder setLogId(String id) {
-            this.logId = id;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Builder setLogParameter(String logParameter) {
-            this.logParameter = logParameter;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Builder setConfigMap(Map<String, String> config) {
-            this.config = config;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Builder setGlobalDenormalAsZero(boolean globalDenormalAsZero) {
-            this.useThreadingOptions = true;
-            this.globalDenormalAsZero = globalDenormalAsZero;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Builder setGlobalInterOpNumThreads(int numThreads) {
-            this.useThreadingOptions = true;
-            this.globalInterOpNumThreads = numThreads;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Builder setGlobalIntraOpNumThreads(int numThreads) {
-            this.useThreadingOptions = true;
-            this.globalIntraOpNumThreads = numThreads;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Builder setGlobalSpinControl(boolean globalSpinControl) {
-            this.useThreadingOptions = true;
-            this.globalSpinControl = globalSpinControl;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Builder setArenaConfig(Map<String, Long> config) {
-            this.arenaConfig = config;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         private MemorySegment newThreadingOptions(Arena arena) {
-            MemorySegment threadingOptions =
-                    api.create(arena, out -> api.CreateThreadingOptions.apply(out), api.ReleaseThreadingOptions::apply);
+            MemorySegment threadingOptions = api.create(arena, out -> api.CreateThreadingOptions.apply(out), api.ReleaseThreadingOptions::apply);
             if (globalDenormalAsZero != null && Boolean.TRUE.equals(globalSpinControl)) {
                 api.checkStatus(api.SetGlobalDenormalAsZero.apply(threadingOptions));
             }
@@ -228,19 +193,17 @@ final class EnvironmentImpl extends ManagedImpl implements Environment {
 
         @Override
         public Environment build() {
-            return new EnvironmentImpl(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
     @Override
     public OnnxTensor newTensor(OnnxTensorElementDataType type, List<Long> shape, MemorySegment memorySegment) {
-        TensorInfoImpl tensorInfo = new TensorInfoImpl(type, shape);
-        return new OnnxTensorWrappedImpl(tensorInfo, valueContext, memorySegment);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public OnnxTensor newTensor(OnnxTensorElementDataType type, List<Long> shape) {
-        TensorInfoImpl tensorInfo = new TensorInfoImpl(type, shape);
-        return tensorInfo.newValue(valueContext, null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

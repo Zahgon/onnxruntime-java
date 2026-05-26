@@ -14,6 +14,7 @@ package com.jyuzawa.onnxruntime;
  * @since 1.0.0
  */
 public enum ExecutionProvider {
+
     /**
      * CPU: The default, added implicitly always.
      */
@@ -108,6 +109,7 @@ public enum ExecutionProvider {
     AZURE_EXECUTION_PROVIDER("AzureExecutionProvider");
 
     private final String identifier;
+
     final ExecutionProviderConfigFactory factory;
 
     private ExecutionProvider(String identifier) {
@@ -120,7 +122,7 @@ public enum ExecutionProvider {
     }
 
     boolean isSupported() {
-        return factory != null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -129,11 +131,6 @@ public enum ExecutionProvider {
      * @return an enum value
      */
     public static final ExecutionProvider of(String identifier) {
-        for (ExecutionProvider executionProvider : ExecutionProvider.values()) {
-            if (executionProvider.identifier.equals(identifier)) {
-                return executionProvider;
-            }
-        }
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

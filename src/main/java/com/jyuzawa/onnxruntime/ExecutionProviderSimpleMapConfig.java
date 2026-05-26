@@ -18,18 +18,11 @@ final class ExecutionProviderSimpleMapConfig extends ExecutionProviderMapConfig 
     }
 
     static final ExecutionProviderConfigFactory of(String name) {
-        return properties -> new ExecutionProviderSimpleMapConfig(properties, name);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    protected void appendToSessionOptions(
-            Arena arena,
-            ApiImpl api,
-            MemorySegment sessionOptions,
-            MemorySegment keys,
-            MemorySegment values,
-            int numProperties) {
-        api.checkStatus(api.SessionOptionsAppendExecutionProvider.apply(
-                sessionOptions, arena.allocateFrom(name), keys, values, numProperties));
+    protected void appendToSessionOptions(Arena arena, ApiImpl api, MemorySegment sessionOptions, MemorySegment keys, MemorySegment values, int numProperties) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

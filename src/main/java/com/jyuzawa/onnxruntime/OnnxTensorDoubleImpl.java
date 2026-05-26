@@ -21,20 +21,16 @@ final class OnnxTensorDoubleImpl extends OnnxTensorBufferImpl<DoubleBuffer> {
 
     @Override
     public DoubleBuffer getDoubleBuffer() {
-        return getBuffer();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     void putScalars(Collection<OnnxTensorImpl> scalars) {
-        DoubleBuffer buffer = getBuffer();
-        for (OnnxTensorImpl scalar : scalars) {
-            buffer.put(scalar.getDoubleBuffer().flip().get());
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     void getScalars(Stream<OnnxTensorImpl> scalars) {
-        DoubleBuffer buffer = getBuffer();
-        scalars.forEach(scalar -> scalar.getDoubleBuffer().put(buffer.get()).flip());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

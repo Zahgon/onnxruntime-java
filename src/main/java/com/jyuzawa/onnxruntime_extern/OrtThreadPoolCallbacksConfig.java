@@ -6,7 +6,6 @@ package com.jyuzawa.onnxruntime_extern;
 
 import static java.lang.foreign.MemoryLayout.PathElement.*;
 import static java.lang.foreign.ValueLayout.*;
-
 import java.lang.foreign.*;
 import java.lang.invoke.*;
 import java.util.*;
@@ -31,21 +30,13 @@ public class OrtThreadPoolCallbacksConfig {
         // Should not be called directly
     }
 
-    private static final GroupLayout $LAYOUT = MemoryLayout.structLayout(
-                    onnxruntime_all_h.C_INT.withName("version"),
-                    MemoryLayout.paddingLayout(4),
-                    onnxruntime_all_h.C_POINTER.withName("on_enqueue"),
-                    onnxruntime_all_h.C_POINTER.withName("on_start_work"),
-                    onnxruntime_all_h.C_POINTER.withName("on_stop_work"),
-                    onnxruntime_all_h.C_POINTER.withName("on_abandon"),
-                    onnxruntime_all_h.C_POINTER.withName("user_context"))
-            .withName("OrtThreadPoolCallbacksConfig");
+    private static final GroupLayout $LAYOUT = MemoryLayout.structLayout(onnxruntime_all_h.C_INT.withName("version"), MemoryLayout.paddingLayout(4), onnxruntime_all_h.C_POINTER.withName("on_enqueue"), onnxruntime_all_h.C_POINTER.withName("on_start_work"), onnxruntime_all_h.C_POINTER.withName("on_stop_work"), onnxruntime_all_h.C_POINTER.withName("on_abandon"), onnxruntime_all_h.C_POINTER.withName("user_context")).withName("OrtThreadPoolCallbacksConfig");
 
     /**
      * The layout of this struct
      */
     public static final GroupLayout layout() {
-        return $LAYOUT;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static final OfInt version$LAYOUT = (OfInt) $LAYOUT.select(groupElement("version"));
@@ -57,7 +48,7 @@ public class OrtThreadPoolCallbacksConfig {
      * }
      */
     public static final OfInt version$layout() {
-        return version$LAYOUT;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static final long version$OFFSET = $LAYOUT.byteOffset(groupElement("version"));
@@ -69,7 +60,7 @@ public class OrtThreadPoolCallbacksConfig {
      * }
      */
     public static final long version$offset() {
-        return version$OFFSET;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -79,7 +70,7 @@ public class OrtThreadPoolCallbacksConfig {
      * }
      */
     public static int version(MemorySegment struct) {
-        return struct.get(version$LAYOUT, version$OFFSET);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -89,7 +80,7 @@ public class OrtThreadPoolCallbacksConfig {
      * }
      */
     public static void version(MemorySegment struct, int fieldValue) {
-        struct.set(version$LAYOUT, version$OFFSET, fieldValue);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static final AddressLayout on_enqueue$LAYOUT = (AddressLayout) $LAYOUT.select(groupElement("on_enqueue"));
@@ -101,7 +92,7 @@ public class OrtThreadPoolCallbacksConfig {
      * }
      */
     public static final AddressLayout on_enqueue$layout() {
-        return on_enqueue$LAYOUT;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static final long on_enqueue$OFFSET = $LAYOUT.byteOffset(groupElement("on_enqueue"));
@@ -113,7 +104,7 @@ public class OrtThreadPoolCallbacksConfig {
      * }
      */
     public static final long on_enqueue$offset() {
-        return on_enqueue$OFFSET;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -123,7 +114,7 @@ public class OrtThreadPoolCallbacksConfig {
      * }
      */
     public static MemorySegment on_enqueue(MemorySegment struct) {
-        return struct.get(on_enqueue$LAYOUT, on_enqueue$OFFSET);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -133,11 +124,10 @@ public class OrtThreadPoolCallbacksConfig {
      * }
      */
     public static void on_enqueue(MemorySegment struct, MemorySegment fieldValue) {
-        struct.set(on_enqueue$LAYOUT, on_enqueue$OFFSET, fieldValue);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private static final AddressLayout on_start_work$LAYOUT =
-            (AddressLayout) $LAYOUT.select(groupElement("on_start_work"));
+    private static final AddressLayout on_start_work$LAYOUT = (AddressLayout) $LAYOUT.select(groupElement("on_start_work"));
 
     /**
      * Layout for field:
@@ -146,7 +136,7 @@ public class OrtThreadPoolCallbacksConfig {
      * }
      */
     public static final AddressLayout on_start_work$layout() {
-        return on_start_work$LAYOUT;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static final long on_start_work$OFFSET = $LAYOUT.byteOffset(groupElement("on_start_work"));
@@ -158,7 +148,7 @@ public class OrtThreadPoolCallbacksConfig {
      * }
      */
     public static final long on_start_work$offset() {
-        return on_start_work$OFFSET;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -168,7 +158,7 @@ public class OrtThreadPoolCallbacksConfig {
      * }
      */
     public static MemorySegment on_start_work(MemorySegment struct) {
-        return struct.get(on_start_work$LAYOUT, on_start_work$OFFSET);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -178,11 +168,10 @@ public class OrtThreadPoolCallbacksConfig {
      * }
      */
     public static void on_start_work(MemorySegment struct, MemorySegment fieldValue) {
-        struct.set(on_start_work$LAYOUT, on_start_work$OFFSET, fieldValue);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private static final AddressLayout on_stop_work$LAYOUT =
-            (AddressLayout) $LAYOUT.select(groupElement("on_stop_work"));
+    private static final AddressLayout on_stop_work$LAYOUT = (AddressLayout) $LAYOUT.select(groupElement("on_stop_work"));
 
     /**
      * Layout for field:
@@ -191,7 +180,7 @@ public class OrtThreadPoolCallbacksConfig {
      * }
      */
     public static final AddressLayout on_stop_work$layout() {
-        return on_stop_work$LAYOUT;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static final long on_stop_work$OFFSET = $LAYOUT.byteOffset(groupElement("on_stop_work"));
@@ -203,7 +192,7 @@ public class OrtThreadPoolCallbacksConfig {
      * }
      */
     public static final long on_stop_work$offset() {
-        return on_stop_work$OFFSET;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -213,7 +202,7 @@ public class OrtThreadPoolCallbacksConfig {
      * }
      */
     public static MemorySegment on_stop_work(MemorySegment struct) {
-        return struct.get(on_stop_work$LAYOUT, on_stop_work$OFFSET);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -223,7 +212,7 @@ public class OrtThreadPoolCallbacksConfig {
      * }
      */
     public static void on_stop_work(MemorySegment struct, MemorySegment fieldValue) {
-        struct.set(on_stop_work$LAYOUT, on_stop_work$OFFSET, fieldValue);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static final AddressLayout on_abandon$LAYOUT = (AddressLayout) $LAYOUT.select(groupElement("on_abandon"));
@@ -235,7 +224,7 @@ public class OrtThreadPoolCallbacksConfig {
      * }
      */
     public static final AddressLayout on_abandon$layout() {
-        return on_abandon$LAYOUT;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static final long on_abandon$OFFSET = $LAYOUT.byteOffset(groupElement("on_abandon"));
@@ -247,7 +236,7 @@ public class OrtThreadPoolCallbacksConfig {
      * }
      */
     public static final long on_abandon$offset() {
-        return on_abandon$OFFSET;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -257,7 +246,7 @@ public class OrtThreadPoolCallbacksConfig {
      * }
      */
     public static MemorySegment on_abandon(MemorySegment struct) {
-        return struct.get(on_abandon$LAYOUT, on_abandon$OFFSET);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -267,11 +256,10 @@ public class OrtThreadPoolCallbacksConfig {
      * }
      */
     public static void on_abandon(MemorySegment struct, MemorySegment fieldValue) {
-        struct.set(on_abandon$LAYOUT, on_abandon$OFFSET, fieldValue);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private static final AddressLayout user_context$LAYOUT =
-            (AddressLayout) $LAYOUT.select(groupElement("user_context"));
+    private static final AddressLayout user_context$LAYOUT = (AddressLayout) $LAYOUT.select(groupElement("user_context"));
 
     /**
      * Layout for field:
@@ -280,7 +268,7 @@ public class OrtThreadPoolCallbacksConfig {
      * }
      */
     public static final AddressLayout user_context$layout() {
-        return user_context$LAYOUT;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static final long user_context$OFFSET = $LAYOUT.byteOffset(groupElement("user_context"));
@@ -292,7 +280,7 @@ public class OrtThreadPoolCallbacksConfig {
      * }
      */
     public static final long user_context$offset() {
-        return user_context$OFFSET;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -302,7 +290,7 @@ public class OrtThreadPoolCallbacksConfig {
      * }
      */
     public static MemorySegment user_context(MemorySegment struct) {
-        return struct.get(user_context$LAYOUT, user_context$OFFSET);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -312,7 +300,7 @@ public class OrtThreadPoolCallbacksConfig {
      * }
      */
     public static void user_context(MemorySegment struct, MemorySegment fieldValue) {
-        struct.set(user_context$LAYOUT, user_context$OFFSET, fieldValue);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -320,21 +308,21 @@ public class OrtThreadPoolCallbacksConfig {
      * The returned segment has address {@code arrayParam.address() + index * layout().byteSize()}
      */
     public static MemorySegment asSlice(MemorySegment array, long index) {
-        return array.asSlice(layout().byteSize() * index);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * The size (in bytes) of this struct
      */
     public static long sizeof() {
-        return layout().byteSize();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Allocate a segment of size {@code layout().byteSize()} using {@code allocator}
      */
     public static MemorySegment allocate(SegmentAllocator allocator) {
-        return allocator.allocate(layout());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -342,7 +330,7 @@ public class OrtThreadPoolCallbacksConfig {
      * The returned segment has size {@code elementCount * layout().byteSize()}.
      */
     public static MemorySegment allocateArray(long elementCount, SegmentAllocator allocator) {
-        return allocator.allocate(MemoryLayout.sequenceLayout(elementCount, layout()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -350,15 +338,14 @@ public class OrtThreadPoolCallbacksConfig {
      * The returned segment has size {@code layout().byteSize()}
      */
     public static MemorySegment reinterpret(MemorySegment addr, Arena arena, Consumer<MemorySegment> cleanup) {
-        return reinterpret(addr, 1, arena, cleanup);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Reinterprets {@code addr} using target {@code arena} and {@code cleanupAction} (if any).
      * The returned segment has size {@code elementCount * layout().byteSize()}
      */
-    public static MemorySegment reinterpret(
-            MemorySegment addr, long elementCount, Arena arena, Consumer<MemorySegment> cleanup) {
-        return addr.reinterpret(layout().byteSize() * elementCount, arena, cleanup);
+    public static MemorySegment reinterpret(MemorySegment addr, long elementCount, Arena arena, Consumer<MemorySegment> cleanup) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

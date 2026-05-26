@@ -85,6 +85,7 @@ public interface Session extends AutoCloseable {
      * @since 1.0.0
      */
     public interface Builder {
+
         /**
          * Load the session from a file.
          * @param path
@@ -209,7 +210,7 @@ public interface Session extends AutoCloseable {
         Builder addProvider(ExecutionProvider provider, Map<String, String> properties);
 
         default Builder addProvider(ExecutionProvider provider) {
-            return addProvider(provider, Collections.emptyMap());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**

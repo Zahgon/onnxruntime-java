@@ -35,6 +35,6 @@ public interface OnnxRuntime {
      * @return a singleton loaded instance
      */
     static OnnxRuntime get() {
-        return OnnxRuntimeImpl.INSTANCE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

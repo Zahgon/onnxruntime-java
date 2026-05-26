@@ -6,7 +6,6 @@ package com.jyuzawa.onnxruntime_extern;
 
 import static java.lang.foreign.MemoryLayout.PathElement.*;
 import static java.lang.foreign.ValueLayout.*;
-
 import java.lang.foreign.*;
 import java.lang.invoke.*;
 import java.util.*;
@@ -33,24 +32,13 @@ public class OrtOpenVINOProviderOptions {
         // Should not be called directly
     }
 
-    private static final GroupLayout $LAYOUT = MemoryLayout.structLayout(
-                    onnxruntime_all_h.C_POINTER.withName("device_type"),
-                    onnxruntime_all_h.C_CHAR.withName("enable_npu_fast_compile"),
-                    MemoryLayout.paddingLayout(7),
-                    onnxruntime_all_h.C_POINTER.withName("device_id"),
-                    onnxruntime_all_h.C_LONG.withName("num_of_threads"),
-                    onnxruntime_all_h.C_POINTER.withName("cache_dir"),
-                    onnxruntime_all_h.C_POINTER.withName("context"),
-                    onnxruntime_all_h.C_CHAR.withName("enable_opencl_throttling"),
-                    onnxruntime_all_h.C_CHAR.withName("enable_dynamic_shapes"),
-                    MemoryLayout.paddingLayout(6))
-            .withName("OrtOpenVINOProviderOptions");
+    private static final GroupLayout $LAYOUT = MemoryLayout.structLayout(onnxruntime_all_h.C_POINTER.withName("device_type"), onnxruntime_all_h.C_CHAR.withName("enable_npu_fast_compile"), MemoryLayout.paddingLayout(7), onnxruntime_all_h.C_POINTER.withName("device_id"), onnxruntime_all_h.C_LONG.withName("num_of_threads"), onnxruntime_all_h.C_POINTER.withName("cache_dir"), onnxruntime_all_h.C_POINTER.withName("context"), onnxruntime_all_h.C_CHAR.withName("enable_opencl_throttling"), onnxruntime_all_h.C_CHAR.withName("enable_dynamic_shapes"), MemoryLayout.paddingLayout(6)).withName("OrtOpenVINOProviderOptions");
 
     /**
      * The layout of this struct
      */
     public static final GroupLayout layout() {
-        return $LAYOUT;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static final AddressLayout device_type$LAYOUT = (AddressLayout) $LAYOUT.select(groupElement("device_type"));
@@ -62,7 +50,7 @@ public class OrtOpenVINOProviderOptions {
      * }
      */
     public static final AddressLayout device_type$layout() {
-        return device_type$LAYOUT;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static final long device_type$OFFSET = $LAYOUT.byteOffset(groupElement("device_type"));
@@ -74,7 +62,7 @@ public class OrtOpenVINOProviderOptions {
      * }
      */
     public static final long device_type$offset() {
-        return device_type$OFFSET;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -84,7 +72,7 @@ public class OrtOpenVINOProviderOptions {
      * }
      */
     public static MemorySegment device_type(MemorySegment struct) {
-        return struct.get(device_type$LAYOUT, device_type$OFFSET);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -94,11 +82,10 @@ public class OrtOpenVINOProviderOptions {
      * }
      */
     public static void device_type(MemorySegment struct, MemorySegment fieldValue) {
-        struct.set(device_type$LAYOUT, device_type$OFFSET, fieldValue);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private static final OfByte enable_npu_fast_compile$LAYOUT =
-            (OfByte) $LAYOUT.select(groupElement("enable_npu_fast_compile"));
+    private static final OfByte enable_npu_fast_compile$LAYOUT = (OfByte) $LAYOUT.select(groupElement("enable_npu_fast_compile"));
 
     /**
      * Layout for field:
@@ -107,11 +94,10 @@ public class OrtOpenVINOProviderOptions {
      * }
      */
     public static final OfByte enable_npu_fast_compile$layout() {
-        return enable_npu_fast_compile$LAYOUT;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private static final long enable_npu_fast_compile$OFFSET =
-            $LAYOUT.byteOffset(groupElement("enable_npu_fast_compile"));
+    private static final long enable_npu_fast_compile$OFFSET = $LAYOUT.byteOffset(groupElement("enable_npu_fast_compile"));
 
     /**
      * Offset for field:
@@ -120,7 +106,7 @@ public class OrtOpenVINOProviderOptions {
      * }
      */
     public static final long enable_npu_fast_compile$offset() {
-        return enable_npu_fast_compile$OFFSET;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -130,7 +116,7 @@ public class OrtOpenVINOProviderOptions {
      * }
      */
     public static byte enable_npu_fast_compile(MemorySegment struct) {
-        return struct.get(enable_npu_fast_compile$LAYOUT, enable_npu_fast_compile$OFFSET);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -140,7 +126,7 @@ public class OrtOpenVINOProviderOptions {
      * }
      */
     public static void enable_npu_fast_compile(MemorySegment struct, byte fieldValue) {
-        struct.set(enable_npu_fast_compile$LAYOUT, enable_npu_fast_compile$OFFSET, fieldValue);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static final AddressLayout device_id$LAYOUT = (AddressLayout) $LAYOUT.select(groupElement("device_id"));
@@ -152,7 +138,7 @@ public class OrtOpenVINOProviderOptions {
      * }
      */
     public static final AddressLayout device_id$layout() {
-        return device_id$LAYOUT;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static final long device_id$OFFSET = $LAYOUT.byteOffset(groupElement("device_id"));
@@ -164,7 +150,7 @@ public class OrtOpenVINOProviderOptions {
      * }
      */
     public static final long device_id$offset() {
-        return device_id$OFFSET;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -174,7 +160,7 @@ public class OrtOpenVINOProviderOptions {
      * }
      */
     public static MemorySegment device_id(MemorySegment struct) {
-        return struct.get(device_id$LAYOUT, device_id$OFFSET);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -184,7 +170,7 @@ public class OrtOpenVINOProviderOptions {
      * }
      */
     public static void device_id(MemorySegment struct, MemorySegment fieldValue) {
-        struct.set(device_id$LAYOUT, device_id$OFFSET, fieldValue);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static final OfLong num_of_threads$LAYOUT = (OfLong) $LAYOUT.select(groupElement("num_of_threads"));
@@ -196,7 +182,7 @@ public class OrtOpenVINOProviderOptions {
      * }
      */
     public static final OfLong num_of_threads$layout() {
-        return num_of_threads$LAYOUT;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static final long num_of_threads$OFFSET = $LAYOUT.byteOffset(groupElement("num_of_threads"));
@@ -208,7 +194,7 @@ public class OrtOpenVINOProviderOptions {
      * }
      */
     public static final long num_of_threads$offset() {
-        return num_of_threads$OFFSET;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -218,7 +204,7 @@ public class OrtOpenVINOProviderOptions {
      * }
      */
     public static long num_of_threads(MemorySegment struct) {
-        return struct.get(num_of_threads$LAYOUT, num_of_threads$OFFSET);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -228,7 +214,7 @@ public class OrtOpenVINOProviderOptions {
      * }
      */
     public static void num_of_threads(MemorySegment struct, long fieldValue) {
-        struct.set(num_of_threads$LAYOUT, num_of_threads$OFFSET, fieldValue);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static final AddressLayout cache_dir$LAYOUT = (AddressLayout) $LAYOUT.select(groupElement("cache_dir"));
@@ -240,7 +226,7 @@ public class OrtOpenVINOProviderOptions {
      * }
      */
     public static final AddressLayout cache_dir$layout() {
-        return cache_dir$LAYOUT;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static final long cache_dir$OFFSET = $LAYOUT.byteOffset(groupElement("cache_dir"));
@@ -252,7 +238,7 @@ public class OrtOpenVINOProviderOptions {
      * }
      */
     public static final long cache_dir$offset() {
-        return cache_dir$OFFSET;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -262,7 +248,7 @@ public class OrtOpenVINOProviderOptions {
      * }
      */
     public static MemorySegment cache_dir(MemorySegment struct) {
-        return struct.get(cache_dir$LAYOUT, cache_dir$OFFSET);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -272,7 +258,7 @@ public class OrtOpenVINOProviderOptions {
      * }
      */
     public static void cache_dir(MemorySegment struct, MemorySegment fieldValue) {
-        struct.set(cache_dir$LAYOUT, cache_dir$OFFSET, fieldValue);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static final AddressLayout context$LAYOUT = (AddressLayout) $LAYOUT.select(groupElement("context"));
@@ -284,7 +270,7 @@ public class OrtOpenVINOProviderOptions {
      * }
      */
     public static final AddressLayout context$layout() {
-        return context$LAYOUT;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static final long context$OFFSET = $LAYOUT.byteOffset(groupElement("context"));
@@ -296,7 +282,7 @@ public class OrtOpenVINOProviderOptions {
      * }
      */
     public static final long context$offset() {
-        return context$OFFSET;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -306,7 +292,7 @@ public class OrtOpenVINOProviderOptions {
      * }
      */
     public static MemorySegment context(MemorySegment struct) {
-        return struct.get(context$LAYOUT, context$OFFSET);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -316,11 +302,10 @@ public class OrtOpenVINOProviderOptions {
      * }
      */
     public static void context(MemorySegment struct, MemorySegment fieldValue) {
-        struct.set(context$LAYOUT, context$OFFSET, fieldValue);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private static final OfByte enable_opencl_throttling$LAYOUT =
-            (OfByte) $LAYOUT.select(groupElement("enable_opencl_throttling"));
+    private static final OfByte enable_opencl_throttling$LAYOUT = (OfByte) $LAYOUT.select(groupElement("enable_opencl_throttling"));
 
     /**
      * Layout for field:
@@ -329,11 +314,10 @@ public class OrtOpenVINOProviderOptions {
      * }
      */
     public static final OfByte enable_opencl_throttling$layout() {
-        return enable_opencl_throttling$LAYOUT;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private static final long enable_opencl_throttling$OFFSET =
-            $LAYOUT.byteOffset(groupElement("enable_opencl_throttling"));
+    private static final long enable_opencl_throttling$OFFSET = $LAYOUT.byteOffset(groupElement("enable_opencl_throttling"));
 
     /**
      * Offset for field:
@@ -342,7 +326,7 @@ public class OrtOpenVINOProviderOptions {
      * }
      */
     public static final long enable_opencl_throttling$offset() {
-        return enable_opencl_throttling$OFFSET;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -352,7 +336,7 @@ public class OrtOpenVINOProviderOptions {
      * }
      */
     public static byte enable_opencl_throttling(MemorySegment struct) {
-        return struct.get(enable_opencl_throttling$LAYOUT, enable_opencl_throttling$OFFSET);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -362,11 +346,10 @@ public class OrtOpenVINOProviderOptions {
      * }
      */
     public static void enable_opencl_throttling(MemorySegment struct, byte fieldValue) {
-        struct.set(enable_opencl_throttling$LAYOUT, enable_opencl_throttling$OFFSET, fieldValue);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private static final OfByte enable_dynamic_shapes$LAYOUT =
-            (OfByte) $LAYOUT.select(groupElement("enable_dynamic_shapes"));
+    private static final OfByte enable_dynamic_shapes$LAYOUT = (OfByte) $LAYOUT.select(groupElement("enable_dynamic_shapes"));
 
     /**
      * Layout for field:
@@ -375,7 +358,7 @@ public class OrtOpenVINOProviderOptions {
      * }
      */
     public static final OfByte enable_dynamic_shapes$layout() {
-        return enable_dynamic_shapes$LAYOUT;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static final long enable_dynamic_shapes$OFFSET = $LAYOUT.byteOffset(groupElement("enable_dynamic_shapes"));
@@ -387,7 +370,7 @@ public class OrtOpenVINOProviderOptions {
      * }
      */
     public static final long enable_dynamic_shapes$offset() {
-        return enable_dynamic_shapes$OFFSET;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -397,7 +380,7 @@ public class OrtOpenVINOProviderOptions {
      * }
      */
     public static byte enable_dynamic_shapes(MemorySegment struct) {
-        return struct.get(enable_dynamic_shapes$LAYOUT, enable_dynamic_shapes$OFFSET);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -407,7 +390,7 @@ public class OrtOpenVINOProviderOptions {
      * }
      */
     public static void enable_dynamic_shapes(MemorySegment struct, byte fieldValue) {
-        struct.set(enable_dynamic_shapes$LAYOUT, enable_dynamic_shapes$OFFSET, fieldValue);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -415,21 +398,21 @@ public class OrtOpenVINOProviderOptions {
      * The returned segment has address {@code arrayParam.address() + index * layout().byteSize()}
      */
     public static MemorySegment asSlice(MemorySegment array, long index) {
-        return array.asSlice(layout().byteSize() * index);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * The size (in bytes) of this struct
      */
     public static long sizeof() {
-        return layout().byteSize();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Allocate a segment of size {@code layout().byteSize()} using {@code allocator}
      */
     public static MemorySegment allocate(SegmentAllocator allocator) {
-        return allocator.allocate(layout());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -437,7 +420,7 @@ public class OrtOpenVINOProviderOptions {
      * The returned segment has size {@code elementCount * layout().byteSize()}.
      */
     public static MemorySegment allocateArray(long elementCount, SegmentAllocator allocator) {
-        return allocator.allocate(MemoryLayout.sequenceLayout(elementCount, layout()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -445,15 +428,14 @@ public class OrtOpenVINOProviderOptions {
      * The returned segment has size {@code layout().byteSize()}
      */
     public static MemorySegment reinterpret(MemorySegment addr, Arena arena, Consumer<MemorySegment> cleanup) {
-        return reinterpret(addr, 1, arena, cleanup);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Reinterprets {@code addr} using target {@code arena} and {@code cleanupAction} (if any).
      * The returned segment has size {@code elementCount * layout().byteSize()}
      */
-    public static MemorySegment reinterpret(
-            MemorySegment addr, long elementCount, Arena arena, Consumer<MemorySegment> cleanup) {
-        return addr.reinterpret(layout().byteSize() * elementCount, arena, cleanup);
+    public static MemorySegment reinterpret(MemorySegment addr, long elementCount, Arena arena, Consumer<MemorySegment> cleanup) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

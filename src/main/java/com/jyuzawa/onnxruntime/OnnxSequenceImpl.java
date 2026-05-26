@@ -5,7 +5,6 @@
 package com.jyuzawa.onnxruntime;
 
 import static com.jyuzawa.onnxruntime_extern.onnxruntime_all_h.C_POINTER;
-
 import java.lang.foreign.MemorySegment;
 import java.util.ArrayList;
 import java.util.Collection;
@@ -17,7 +16,9 @@ import java.util.ListIterator;
 final class OnnxSequenceImpl extends OnnxValueImpl implements OnnxSequence {
 
     private final List<OnnxValueImpl> data;
+
     private final List<OnnxValue> unmodifiableData;
+
     private final TypeInfoImpl typeInfo;
 
     OnnxSequenceImpl(TypeInfoImpl typeInfo, ValueContext valueContext, MemorySegment ortValueAddress) {
@@ -30,9 +31,7 @@ final class OnnxSequenceImpl extends OnnxValueImpl implements OnnxSequence {
             this.data = new ArrayList<>(outputs);
             for (int i = 0; i < outputs; i++) {
                 final int index = i;
-                MemorySegment valueAddress = api.create(
-                        arena,
-                        out -> api.GetValue.apply(ortValueAddress, index, valueContext.ortAllocatorAddress(), out));
+                MemorySegment valueAddress = api.create(arena, out -> api.GetValue.apply(ortValueAddress, index, valueContext.ortAllocatorAddress(), out));
                 OnnxValueImpl value = typeInfo.newValue(valueContext, valueAddress);
                 data.add(value);
             }
@@ -43,26 +42,22 @@ final class OnnxSequenceImpl extends OnnxValueImpl implements OnnxSequence {
 
     @Override
     void dispose() {
-        super.dispose();
-        int size = data.size();
-        for (int i = 0; i < size; i++) {
-            data.get(i).dispose();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "{OnnxSequence: info=" + typeInfo + ", data=" + data + "}";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public OnnxSequence asSequence() {
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public TypeInfo getInfo() {
-        return typeInfo;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private OnnxValueImpl newItem() {
@@ -71,135 +66,126 @@ final class OnnxSequenceImpl extends OnnxValueImpl implements OnnxSequence {
 
     @Override
     public OnnxValue add() {
-        OnnxValueImpl item = newItem();
-        data.add(item);
-        return item;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public MemorySegment toNative() {
-        ApiImpl api = valueContext.api();
-        int size = data.size();
-        MemorySegment valuesArray = arena.allocate(C_POINTER, size);
-        for (int i = 0; i < size; i++) {
-            OnnxValueImpl value = data.get(i);
-            valuesArray.setAtIndex(C_POINTER, i, value.getNative());
-        }
-        return api.create(arena, out -> api.CreateValue.apply(valuesArray, size, OnnxType.SEQUENCE.getNumber(), out));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean add(OnnxValue e) {
-        return unmodifiableData.add(e);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean addAll(Collection<? extends OnnxValue> c) {
-        return unmodifiableData.addAll(c);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean addAll(int index, Collection<? extends OnnxValue> c) {
-        return unmodifiableData.addAll(index, c);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public OnnxValue set(int index, OnnxValue element) {
-        return unmodifiableData.set(index, element);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void add(int index, OnnxValue element) {
-        unmodifiableData.add(index, element);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int size() {
-        return unmodifiableData.size();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isEmpty() {
-        return unmodifiableData.isEmpty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean contains(Object o) {
-        return unmodifiableData.contains(o);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Iterator<OnnxValue> iterator() {
-        return unmodifiableData.iterator();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Object[] toArray() {
-        return unmodifiableData.toArray();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <T> T[] toArray(T[] a) {
-        return unmodifiableData.toArray(a);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean remove(Object o) {
-        return unmodifiableData.remove(o);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean containsAll(Collection<?> c) {
-        return unmodifiableData.containsAll(c);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean removeAll(Collection<?> c) {
-        return unmodifiableData.removeAll(c);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean retainAll(Collection<?> c) {
-        return unmodifiableData.retainAll(c);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void clear() {
-        unmodifiableData.clear();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public OnnxValue get(int index) {
-        return unmodifiableData.get(index);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public OnnxValue remove(int index) {
-        return unmodifiableData.remove(index);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int indexOf(Object o) {
-        return unmodifiableData.indexOf(o);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int lastIndexOf(Object o) {
-        return unmodifiableData.lastIndexOf(o);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ListIterator<OnnxValue> listIterator() {
-        return unmodifiableData.listIterator();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ListIterator<OnnxValue> listIterator(int index) {
-        return unmodifiableData.listIterator(index);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<OnnxValue> subList(int fromIndex, int toIndex) {
-        return unmodifiableData.subList(fromIndex, toIndex);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

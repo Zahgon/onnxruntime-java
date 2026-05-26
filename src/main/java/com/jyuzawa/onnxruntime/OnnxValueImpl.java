@@ -12,8 +12,11 @@ import java.util.NoSuchElementException;
 abstract class OnnxValueImpl implements OnnxValue {
 
     protected final Arena arena;
+
     protected final OnnxType type;
+
     protected final ValueContext valueContext;
+
     protected MemorySegment ortValueAddress;
 
     protected OnnxValueImpl(OnnxType type, ValueContext valueContext, MemorySegment ortValueAddress) {
@@ -28,27 +31,27 @@ abstract class OnnxValueImpl implements OnnxValue {
 
     @Override
     public final OnnxType getType() {
-        return type;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public OnnxTensor asTensor() {
-        throw new NoSuchElementException("OnnxValue is not a tensor");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public OnnxTensor asTensor(List<Long> shape) {
-        throw new NoSuchElementException("OnnxValue is not a tensor");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public OnnxSequence asSequence() {
-        throw new NoSuchElementException("OnnxValue is not a sequence");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public OnnxMap asMap() {
-        throw new NoSuchElementException("OnnxValue is not a map");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // @Override
@@ -65,22 +68,13 @@ abstract class OnnxValueImpl implements OnnxValue {
     // public OnnxOptional asOptional() {
     // throw new NoSuchElementException("OnnxValue is not an optional");
     // }
-
     protected abstract MemorySegment toNative();
 
     final MemorySegment getNative() {
-        if (!arena.scope().isAlive()) {
-            throw new IllegalStateException("value has already been disposed");
-        }
-        if (ortValueAddress == null) {
-            ortValueAddress = toNative();
-        }
-        return ortValueAddress;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     void dispose() {
-        if (!valueContext.autoRelease()) {
-            arena.close();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

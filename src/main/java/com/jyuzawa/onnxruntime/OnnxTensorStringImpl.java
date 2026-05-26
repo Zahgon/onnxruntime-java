@@ -6,7 +6,6 @@ package com.jyuzawa.onnxruntime;
 
 import static com.jyuzawa.onnxruntime_extern.onnxruntime_all_h.C_CHAR;
 import static com.jyuzawa.onnxruntime_extern.onnxruntime_all_h.C_POINTER;
-
 import java.lang.foreign.MemorySegment;
 import java.util.Arrays;
 import java.util.Collection;
@@ -23,75 +22,31 @@ final class OnnxTensorStringImpl extends OnnxTensorImpl {
 
     @Override
     public String toString() {
-        return "{OnnxTensor: info=" + tensorInfo + ", buffer=" + Arrays.toString(getStringBuffer()) + "}";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected boolean isInitialized() {
-        return buffer != null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String[] getStringBuffer() {
-        if (buffer != null) {
-            return buffer;
-        }
-        this.buffer = new String[Math.toIntExact(tensorInfo.getElementCount())];
-        if (ortValueAddress != null) {
-            ApiImpl api = valueContext.api();
-            int numOutputs = buffer.length;
-            for (int i = 0; i < numOutputs; i++) {
-                final long index = i;
-                long length = api.extractLong(
-                        arena, out -> api.GetStringTensorElementLength.apply(ortValueAddress, index, out));
-                // add a byte for the null termination
-                MemorySegment output = arena.allocate(C_CHAR, length + 1);
-                api.checkStatus(api.GetStringTensorElement.apply(ortValueAddress, length, index, output));
-                buffer[i] = output.getString(0);
-            }
-        }
-        return this.buffer;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public MemorySegment toNative() {
-        String[] buffer = getStringBuffer();
-        int numOutputs = buffer.length;
-        ApiImpl api = valueContext.api();
-        MemorySegment stringArray = arena.allocate(C_POINTER, numOutputs);
-        for (int i = 0; i < numOutputs; i++) {
-            stringArray.setAtIndex(C_POINTER, i, arena.allocateFrom(buffer[i]));
-        }
-        MemorySegment tensor = api.create(
-                arena,
-                out -> api.CreateTensorAsOrtValue.apply(
-                        valueContext.ortAllocatorAddress(),
-                        tensorInfo.getShapeData(arena),
-                        tensorInfo.getShape().size(),
-                        tensorInfo.getType().getNumber(),
-                        out),
-                api.ReleaseValue::apply);
-        api.checkStatus(api.FillStringTensor.apply(tensor, stringArray, numOutputs));
-        return tensor;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     void putScalars(Collection<OnnxTensorImpl> scalars) {
-        int i = 0;
-        String[] buffer = getStringBuffer();
-        for (OnnxTensorImpl scalar : scalars) {
-            buffer[i++] = scalar.getStringBuffer()[0];
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     void getScalars(Stream<OnnxTensorImpl> scalars) {
-        int i = 0;
-        String[] buffer = getStringBuffer();
-        Iterator<OnnxTensorImpl> iter = scalars.iterator();
-        while (iter.hasNext()) {
-            OnnxTensorImpl scalar = iter.next();
-            scalar.getStringBuffer()[0] = buffer[i++];
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

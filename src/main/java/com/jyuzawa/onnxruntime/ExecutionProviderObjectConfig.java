@@ -15,28 +15,15 @@ abstract class ExecutionProviderObjectConfig extends ExecutionProviderMapConfig 
     }
 
     @Override
-    protected final void appendToSessionOptions(
-            Arena arena,
-            ApiImpl api,
-            MemorySegment sessionOptions,
-            MemorySegment keys,
-            MemorySegment values,
-            int numProperties) {
-        MemorySegment config = api.create(arena, out -> create(api, out));
-        try {
-            api.checkStatus(update(api, config, keys, values, numProperties));
-            api.checkStatus(append(api, sessionOptions, config));
-        } finally {
-            release(api, config);
-        }
+    protected final void appendToSessionOptions(Arena arena, ApiImpl api, MemorySegment sessionOptions, MemorySegment keys, MemorySegment values, int numProperties) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected abstract MemorySegment create(ApiImpl api, MemorySegment out);
 
     protected abstract void release(ApiImpl api, MemorySegment config);
 
-    protected abstract MemorySegment update(
-            ApiImpl api, MemorySegment config, MemorySegment keys, MemorySegment values, int numProperties);
+    protected abstract MemorySegment update(ApiImpl api, MemorySegment config, MemorySegment keys, MemorySegment values, int numProperties);
 
     protected abstract MemorySegment append(ApiImpl api, MemorySegment sessionOptions, MemorySegment config);
 }

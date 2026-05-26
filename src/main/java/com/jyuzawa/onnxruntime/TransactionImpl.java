@@ -5,7 +5,6 @@
 package com.jyuzawa.onnxruntime;
 
 import static com.jyuzawa.onnxruntime_extern.onnxruntime_all_h.C_POINTER;
-
 import java.lang.foreign.Arena;
 import java.lang.foreign.MemorySegment;
 import java.util.ArrayList;
@@ -15,10 +14,15 @@ import java.util.List;
 import java.util.Map;
 
 final class TransactionImpl implements Transaction {
+
     private final Builder builder;
+
     private final List<InputTuple> inputs;
+
     private final List<NodeInfoImpl> outputs;
+
     private final ValueContext valueContext;
+
     private final List<OnnxValueImpl> references;
 
     TransactionImpl(Builder builder) {
@@ -26,15 +30,12 @@ final class TransactionImpl implements Transaction {
         this.inputs = new ArrayList<>(builder.session.inputs.size());
         this.outputs = new ArrayList<>(builder.session.outputs.size());
         this.references = new LinkedList<>();
-        this.valueContext = new ValueContext(
-                builder.api, builder.session.environment.ortAllocator, builder.session.environment.memoryInfo, false);
+        this.valueContext = new ValueContext(builder.api, builder.session.environment.ortAllocator, builder.session.environment.memoryInfo, false);
     }
 
     @Override
     public void close() {
-        for (OnnxValueImpl reference : references) {
-            reference.dispose();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private OnnxValue addInput(NodeInfoImpl node) {
@@ -46,22 +47,22 @@ final class TransactionImpl implements Transaction {
 
     @Override
     public OnnxValue addInput(String name) {
-        return addInput(builder.session.inputs.get(name));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public OnnxValue addInput(int index) {
-        return addInput(builder.session.inputs.get(index));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void addOutput(String name) {
-        outputs.add(builder.session.outputs.get(name));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void addOutput(int index) {
-        outputs.add(builder.session.outputs.get(index));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // @Override
@@ -73,19 +74,12 @@ final class TransactionImpl implements Transaction {
     // }
     // }
     // }
-
     @Override
     public NamedCollection<OnnxValue> run() {
-        NamedCollection<OnnxValue> out = run(builder, inputs, outputs, valueContext);
-        int numOutputs = out.size();
-        for (int i = 0; i < numOutputs; i++) {
-            references.add((OnnxValueImpl) out.get(i));
-        }
-        return out;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private static NamedCollection<OnnxValue> run(
-            Builder builder, List<InputTuple> inputs, List<NodeInfoImpl> outputs, ValueContext valueContext) {
+    private static NamedCollection<OnnxValue> run(Builder builder, List<InputTuple> inputs, List<NodeInfoImpl> outputs, ValueContext valueContext) {
         if (inputs.isEmpty()) {
             throw new IllegalArgumentException("No inputs specified");
         }
@@ -107,21 +101,11 @@ final class TransactionImpl implements Transaction {
                 MemorySegment valueAddress = inputTuple.value().getNative();
                 inputValues.setAtIndex(C_POINTER, i, valueAddress);
             }
-
             for (int i = 0; i < numOutputs; i++) {
                 outputNames.setAtIndex(C_POINTER, i, outputs.get(i).nameSegment);
             }
-
             MemorySegment runOptionsAddress = builder.newRunOptions(arena);
-            api.checkStatus(api.Run.apply(
-                    sessionImpl.address(),
-                    runOptionsAddress,
-                    inputNames,
-                    inputValues,
-                    numInputs,
-                    outputNames,
-                    numOutputs,
-                    outputValues));
+            api.checkStatus(api.Run.apply(sessionImpl.address(), runOptionsAddress, inputNames, inputValues, numInputs, outputNames, numOutputs, outputValues));
             LinkedHashMap<String, OnnxValue> out = new LinkedHashMap<>(outputs.size());
             for (int i = 0; i < outputs.size(); i++) {
                 MemorySegment outputAddress = outputValues.getAtIndex(C_POINTER, i);
@@ -129,7 +113,6 @@ final class TransactionImpl implements Transaction {
                 OnnxValueImpl outputValue = nodeInfo.getTypeInfo().newValue(valueContext, outputAddress);
                 out.put(nodeInfo.getName(), outputValue);
             }
-
             return new NamedCollectionImpl<>(out);
         }
     }
@@ -137,10 +120,15 @@ final class TransactionImpl implements Transaction {
     static final class Builder implements Transaction.Builder {
 
         final ApiImpl api;
+
         final SessionImpl session;
+
         private OnnxRuntimeLoggingLevel logSeverityLevel;
+
         private Integer logVerbosityLevel;
+
         private String runTag;
+
         private Map<String, String> config;
 
         public Builder(SessionImpl session) {
@@ -150,36 +138,31 @@ final class TransactionImpl implements Transaction {
 
         @Override
         public Transaction build() {
-            return new TransactionImpl(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Builder setLogSeverityLevel(OnnxRuntimeLoggingLevel level) {
-            this.logSeverityLevel = level;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Builder setLogVerbosityLevel(int level) {
-            this.logVerbosityLevel = level;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Builder setRunTag(String runTag) {
-            this.runTag = runTag;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Builder setConfigMap(Map<String, String> config) {
-            this.config = config;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         private MemorySegment newRunOptions(Arena arena) {
-            MemorySegment runOptions =
-                    api.create(arena, out -> api.CreateRunOptions.apply(out), api.ReleaseRunOptions::apply);
+            MemorySegment runOptions = api.create(arena, out -> api.CreateRunOptions.apply(out), api.ReleaseRunOptions::apply);
             if (logSeverityLevel != null) {
                 api.checkStatus(api.RunOptionsSetRunLogSeverityLevel.apply(runOptions, logSeverityLevel.getNumber()));
             }
@@ -191,8 +174,7 @@ final class TransactionImpl implements Transaction {
             }
             if (config != null && !config.isEmpty()) {
                 for (Map.Entry<String, String> entry : config.entrySet()) {
-                    api.checkStatus(api.AddRunConfigEntry.apply(
-                            runOptions, arena.allocateFrom(entry.getKey()), arena.allocateFrom(entry.getValue())));
+                    api.checkStatus(api.AddRunConfigEntry.apply(runOptions, arena.allocateFrom(entry.getKey()), arena.allocateFrom(entry.getValue())));
                 }
             }
             return runOptions;
@@ -200,19 +182,10 @@ final class TransactionImpl implements Transaction {
 
         @Override
         public NamedCollection<OnnxValue> run(Map<String, ? super OnnxValue> inputs, List<String> outputs) {
-            List<InputTuple> inputTuples = new ArrayList<>(inputs.size());
-            inputs.forEach(
-                    (key, value) -> inputTuples.add(new InputTuple(session.inputs.get(key), (OnnxValueImpl) value)));
-            int numOutputs = outputs.size();
-            List<NodeInfoImpl> outputNodes = new ArrayList<>(numOutputs);
-            for (int i = 0; i < numOutputs; i++) {
-                outputNodes.add(session.outputs.get(outputs.get(i)));
-            }
-            ValueContext valueContext =
-                    new ValueContext(api, session.environment.ortAllocator, session.environment.memoryInfo, true);
-            return TransactionImpl.run(this, inputTuples, outputNodes, valueContext);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
-    private record InputTuple(NodeInfoImpl nodeInfo, OnnxValueImpl value) {}
+    private record InputTuple(NodeInfoImpl nodeInfo, OnnxValueImpl value) {
+    }
 }

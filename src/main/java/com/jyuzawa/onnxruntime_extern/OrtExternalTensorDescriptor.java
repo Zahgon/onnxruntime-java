@@ -6,7 +6,6 @@ package com.jyuzawa.onnxruntime_extern;
 
 import static java.lang.foreign.MemoryLayout.PathElement.*;
 import static java.lang.foreign.ValueLayout.*;
-
 import java.lang.foreign.*;
 import java.lang.invoke.*;
 import java.util.*;
@@ -30,19 +29,13 @@ public class OrtExternalTensorDescriptor {
         // Should not be called directly
     }
 
-    private static final GroupLayout $LAYOUT = MemoryLayout.structLayout(
-                    onnxruntime_all_h.C_INT.withName("version"),
-                    onnxruntime_all_h.C_INT.withName("element_type"),
-                    onnxruntime_all_h.C_POINTER.withName("shape"),
-                    onnxruntime_all_h.C_LONG.withName("rank"),
-                    onnxruntime_all_h.C_LONG.withName("offset_bytes"))
-            .withName("OrtExternalTensorDescriptor");
+    private static final GroupLayout $LAYOUT = MemoryLayout.structLayout(onnxruntime_all_h.C_INT.withName("version"), onnxruntime_all_h.C_INT.withName("element_type"), onnxruntime_all_h.C_POINTER.withName("shape"), onnxruntime_all_h.C_LONG.withName("rank"), onnxruntime_all_h.C_LONG.withName("offset_bytes")).withName("OrtExternalTensorDescriptor");
 
     /**
      * The layout of this struct
      */
     public static final GroupLayout layout() {
-        return $LAYOUT;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static final OfInt version$LAYOUT = (OfInt) $LAYOUT.select(groupElement("version"));
@@ -54,7 +47,7 @@ public class OrtExternalTensorDescriptor {
      * }
      */
     public static final OfInt version$layout() {
-        return version$LAYOUT;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static final long version$OFFSET = $LAYOUT.byteOffset(groupElement("version"));
@@ -66,7 +59,7 @@ public class OrtExternalTensorDescriptor {
      * }
      */
     public static final long version$offset() {
-        return version$OFFSET;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -76,7 +69,7 @@ public class OrtExternalTensorDescriptor {
      * }
      */
     public static int version(MemorySegment struct) {
-        return struct.get(version$LAYOUT, version$OFFSET);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -86,7 +79,7 @@ public class OrtExternalTensorDescriptor {
      * }
      */
     public static void version(MemorySegment struct, int fieldValue) {
-        struct.set(version$LAYOUT, version$OFFSET, fieldValue);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static final OfInt element_type$LAYOUT = (OfInt) $LAYOUT.select(groupElement("element_type"));
@@ -98,7 +91,7 @@ public class OrtExternalTensorDescriptor {
      * }
      */
     public static final OfInt element_type$layout() {
-        return element_type$LAYOUT;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static final long element_type$OFFSET = $LAYOUT.byteOffset(groupElement("element_type"));
@@ -110,7 +103,7 @@ public class OrtExternalTensorDescriptor {
      * }
      */
     public static final long element_type$offset() {
-        return element_type$OFFSET;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -120,7 +113,7 @@ public class OrtExternalTensorDescriptor {
      * }
      */
     public static int element_type(MemorySegment struct) {
-        return struct.get(element_type$LAYOUT, element_type$OFFSET);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -130,7 +123,7 @@ public class OrtExternalTensorDescriptor {
      * }
      */
     public static void element_type(MemorySegment struct, int fieldValue) {
-        struct.set(element_type$LAYOUT, element_type$OFFSET, fieldValue);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static final AddressLayout shape$LAYOUT = (AddressLayout) $LAYOUT.select(groupElement("shape"));
@@ -142,7 +135,7 @@ public class OrtExternalTensorDescriptor {
      * }
      */
     public static final AddressLayout shape$layout() {
-        return shape$LAYOUT;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static final long shape$OFFSET = $LAYOUT.byteOffset(groupElement("shape"));
@@ -154,7 +147,7 @@ public class OrtExternalTensorDescriptor {
      * }
      */
     public static final long shape$offset() {
-        return shape$OFFSET;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -164,7 +157,7 @@ public class OrtExternalTensorDescriptor {
      * }
      */
     public static MemorySegment shape(MemorySegment struct) {
-        return struct.get(shape$LAYOUT, shape$OFFSET);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -174,7 +167,7 @@ public class OrtExternalTensorDescriptor {
      * }
      */
     public static void shape(MemorySegment struct, MemorySegment fieldValue) {
-        struct.set(shape$LAYOUT, shape$OFFSET, fieldValue);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static final OfLong rank$LAYOUT = (OfLong) $LAYOUT.select(groupElement("rank"));
@@ -186,7 +179,7 @@ public class OrtExternalTensorDescriptor {
      * }
      */
     public static final OfLong rank$layout() {
-        return rank$LAYOUT;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static final long rank$OFFSET = $LAYOUT.byteOffset(groupElement("rank"));
@@ -198,7 +191,7 @@ public class OrtExternalTensorDescriptor {
      * }
      */
     public static final long rank$offset() {
-        return rank$OFFSET;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -208,7 +201,7 @@ public class OrtExternalTensorDescriptor {
      * }
      */
     public static long rank(MemorySegment struct) {
-        return struct.get(rank$LAYOUT, rank$OFFSET);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -218,7 +211,7 @@ public class OrtExternalTensorDescriptor {
      * }
      */
     public static void rank(MemorySegment struct, long fieldValue) {
-        struct.set(rank$LAYOUT, rank$OFFSET, fieldValue);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static final OfLong offset_bytes$LAYOUT = (OfLong) $LAYOUT.select(groupElement("offset_bytes"));
@@ -230,7 +223,7 @@ public class OrtExternalTensorDescriptor {
      * }
      */
     public static final OfLong offset_bytes$layout() {
-        return offset_bytes$LAYOUT;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static final long offset_bytes$OFFSET = $LAYOUT.byteOffset(groupElement("offset_bytes"));
@@ -242,7 +235,7 @@ public class OrtExternalTensorDescriptor {
      * }
      */
     public static final long offset_bytes$offset() {
-        return offset_bytes$OFFSET;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -252,7 +245,7 @@ public class OrtExternalTensorDescriptor {
      * }
      */
     public static long offset_bytes(MemorySegment struct) {
-        return struct.get(offset_bytes$LAYOUT, offset_bytes$OFFSET);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -262,7 +255,7 @@ public class OrtExternalTensorDescriptor {
      * }
      */
     public static void offset_bytes(MemorySegment struct, long fieldValue) {
-        struct.set(offset_bytes$LAYOUT, offset_bytes$OFFSET, fieldValue);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -270,21 +263,21 @@ public class OrtExternalTensorDescriptor {
      * The returned segment has address {@code arrayParam.address() + index * layout().byteSize()}
      */
     public static MemorySegment asSlice(MemorySegment array, long index) {
-        return array.asSlice(layout().byteSize() * index);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * The size (in bytes) of this struct
      */
     public static long sizeof() {
-        return layout().byteSize();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Allocate a segment of size {@code layout().byteSize()} using {@code allocator}
      */
     public static MemorySegment allocate(SegmentAllocator allocator) {
-        return allocator.allocate(layout());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -292,7 +285,7 @@ public class OrtExternalTensorDescriptor {
      * The returned segment has size {@code elementCount * layout().byteSize()}.
      */
     public static MemorySegment allocateArray(long elementCount, SegmentAllocator allocator) {
-        return allocator.allocate(MemoryLayout.sequenceLayout(elementCount, layout()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -300,15 +293,14 @@ public class OrtExternalTensorDescriptor {
      * The returned segment has size {@code layout().byteSize()}
      */
     public static MemorySegment reinterpret(MemorySegment addr, Arena arena, Consumer<MemorySegment> cleanup) {
-        return reinterpret(addr, 1, arena, cleanup);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Reinterprets {@code addr} using target {@code arena} and {@code cleanupAction} (if any).
      * The returned segment has size {@code elementCount * layout().byteSize()}
      */
-    public static MemorySegment reinterpret(
-            MemorySegment addr, long elementCount, Arena arena, Consumer<MemorySegment> cleanup) {
-        return addr.reinterpret(layout().byteSize() * elementCount, arena, cleanup);
+    public static MemorySegment reinterpret(MemorySegment addr, long elementCount, Arena arena, Consumer<MemorySegment> cleanup) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

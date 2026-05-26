@@ -19,3 +19,7 @@ cmake-build-*/
 bin/
 
 cache/
+.aider*
+logs/
+.commit0_scripts/
+.github/workflows/

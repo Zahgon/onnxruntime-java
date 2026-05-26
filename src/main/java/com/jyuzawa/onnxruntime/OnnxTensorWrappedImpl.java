@@ -23,32 +23,21 @@ final class OnnxTensorWrappedImpl extends OnnxTensorImpl {
 
     @Override
     protected boolean isInitialized() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     void putScalars(Collection<OnnxTensorImpl> scalars) {
-        throw new UnsupportedOperationException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     void getScalars(Stream<OnnxTensorImpl> scalars) {
-        throw new UnsupportedOperationException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected MemorySegment toNative() {
-        ApiImpl api = valueContext.api();
-        return api.create(
-                arena,
-                out -> api.CreateTensorWithDataAsOrtValue.apply(
-                        valueContext.memoryInfoAddress(),
-                        tensorData,
-                        tensorData.byteSize(),
-                        tensorInfo.getShapeData(arena),
-                        tensorInfo.getShape().size(),
-                        tensorInfo.getType().getNumber(),
-                        out),
-                api.ReleaseValue::apply);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

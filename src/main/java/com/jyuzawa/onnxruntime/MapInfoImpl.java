@@ -9,6 +9,7 @@ import java.lang.foreign.MemorySegment;
 final class MapInfoImpl implements MapInfo {
 
     private final OnnxTensorElementDataType keyType;
+
     private final TypeInfoImpl valueType;
 
     MapInfoImpl(OnnxTensorElementDataType keyType, TypeInfoImpl valueType) {
@@ -18,30 +19,20 @@ final class MapInfoImpl implements MapInfo {
 
     @Override
     public OnnxTensorElementDataType getKeyType() {
-        return keyType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public TypeInfoImpl getValueType() {
-        return valueType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "map(" + keyType + "," + valueType + ")";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     final OnnxValueImpl newValue(ValueContext valueContext, MemorySegment ortValueAddress) {
-        if (valueType.getType() != OnnxType.TENSOR || valueType.getTensorInfo().getElementCount() != 1) {
-            throw new UnsupportedOperationException("OnnxMap only supports scalar values");
-        }
-        switch (keyType) {
-            case INT64:
-                return new OnnxMapLongImpl(this, valueContext, ortValueAddress);
-            case STRING:
-                return new OnnxMapStringImpl(this, valueContext, ortValueAddress);
-            default:
-                throw new UnsupportedOperationException("OnnxMap does not support keys of type " + keyType);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

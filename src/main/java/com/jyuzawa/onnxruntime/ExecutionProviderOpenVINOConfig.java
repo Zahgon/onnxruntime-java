@@ -15,14 +15,7 @@ final class ExecutionProviderOpenVINOConfig extends ExecutionProviderMapConfig {
     }
 
     @Override
-    protected void appendToSessionOptions(
-            Arena arena,
-            ApiImpl api,
-            MemorySegment sessionOptions,
-            MemorySegment keys,
-            MemorySegment values,
-            int numProperties) {
-        api.checkStatus(api.SessionOptionsAppendExecutionProvider_OpenVINO_V2.apply(
-                sessionOptions, keys, values, numProperties));
+    protected void appendToSessionOptions(Arena arena, ApiImpl api, MemorySegment sessionOptions, MemorySegment keys, MemorySegment values, int numProperties) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

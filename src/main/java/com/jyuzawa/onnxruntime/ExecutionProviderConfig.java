@@ -22,7 +22,7 @@ abstract class ExecutionProviderConfig {
 
     @Override
     public final String toString() {
-        return properties.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private Optional<String> get(String key) {
@@ -30,20 +30,19 @@ abstract class ExecutionProviderConfig {
     }
 
     protected void copyInteger(String key, MemorySegment config, BiConsumer<MemorySegment, Integer> consumer) {
-        get(key).ifPresent(val -> consumer.accept(config, Integer.parseInt(val)));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void copyBoolean(String key, MemorySegment config, BiConsumer<MemorySegment, Boolean> consumer) {
-        get(key).ifPresent(val -> consumer.accept(config, TRUE_VALUE.equals(val) || Boolean.valueOf(val)));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void copyLong(String key, MemorySegment config, BiConsumer<MemorySegment, Long> consumer) {
-        get(key).ifPresent(val -> consumer.accept(config, Long.parseLong(val)));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    protected void copyString(
-            String key, MemorySegment config, Arena arena, BiConsumer<MemorySegment, MemorySegment> consumer) {
-        get(key).ifPresent(val -> consumer.accept(config, arena.allocateFrom(val)));
+    protected void copyString(String key, MemorySegment config, Arena arena, BiConsumer<MemorySegment, MemorySegment> consumer) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     abstract void appendToSessionOptions(Arena arena, ApiImpl api, MemorySegment sessionOptions);

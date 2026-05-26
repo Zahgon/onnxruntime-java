@@ -6,7 +6,6 @@ package com.jyuzawa.onnxruntime_extern;
 
 import static java.lang.foreign.MemoryLayout.PathElement.*;
 import static java.lang.foreign.ValueLayout.*;
-
 import java.lang.foreign.*;
 import java.lang.invoke.*;
 import java.util.*;
@@ -32,21 +31,13 @@ public class OrtEnvCreationOptions {
         // Should not be called directly
     }
 
-    private static final GroupLayout $LAYOUT = MemoryLayout.structLayout(
-                    onnxruntime_all_h.C_INT.withName("version"),
-                    onnxruntime_all_h.C_INT.withName("logging_severity_level"),
-                    onnxruntime_all_h.C_POINTER.withName("log_id"),
-                    onnxruntime_all_h.C_POINTER.withName("custom_logging_function"),
-                    onnxruntime_all_h.C_POINTER.withName("custom_logging_param"),
-                    onnxruntime_all_h.C_POINTER.withName("threading_options"),
-                    onnxruntime_all_h.C_POINTER.withName("config_entries"))
-            .withName("OrtEnvCreationOptions");
+    private static final GroupLayout $LAYOUT = MemoryLayout.structLayout(onnxruntime_all_h.C_INT.withName("version"), onnxruntime_all_h.C_INT.withName("logging_severity_level"), onnxruntime_all_h.C_POINTER.withName("log_id"), onnxruntime_all_h.C_POINTER.withName("custom_logging_function"), onnxruntime_all_h.C_POINTER.withName("custom_logging_param"), onnxruntime_all_h.C_POINTER.withName("threading_options"), onnxruntime_all_h.C_POINTER.withName("config_entries")).withName("OrtEnvCreationOptions");
 
     /**
      * The layout of this struct
      */
     public static final GroupLayout layout() {
-        return $LAYOUT;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static final OfInt version$LAYOUT = (OfInt) $LAYOUT.select(groupElement("version"));
@@ -58,7 +49,7 @@ public class OrtEnvCreationOptions {
      * }
      */
     public static final OfInt version$layout() {
-        return version$LAYOUT;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static final long version$OFFSET = $LAYOUT.byteOffset(groupElement("version"));
@@ -70,7 +61,7 @@ public class OrtEnvCreationOptions {
      * }
      */
     public static final long version$offset() {
-        return version$OFFSET;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -80,7 +71,7 @@ public class OrtEnvCreationOptions {
      * }
      */
     public static int version(MemorySegment struct) {
-        return struct.get(version$LAYOUT, version$OFFSET);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -90,11 +81,10 @@ public class OrtEnvCreationOptions {
      * }
      */
     public static void version(MemorySegment struct, int fieldValue) {
-        struct.set(version$LAYOUT, version$OFFSET, fieldValue);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private static final OfInt logging_severity_level$LAYOUT =
-            (OfInt) $LAYOUT.select(groupElement("logging_severity_level"));
+    private static final OfInt logging_severity_level$LAYOUT = (OfInt) $LAYOUT.select(groupElement("logging_severity_level"));
 
     /**
      * Layout for field:
@@ -103,11 +93,10 @@ public class OrtEnvCreationOptions {
      * }
      */
     public static final OfInt logging_severity_level$layout() {
-        return logging_severity_level$LAYOUT;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private static final long logging_severity_level$OFFSET =
-            $LAYOUT.byteOffset(groupElement("logging_severity_level"));
+    private static final long logging_severity_level$OFFSET = $LAYOUT.byteOffset(groupElement("logging_severity_level"));
 
     /**
      * Offset for field:
@@ -116,7 +105,7 @@ public class OrtEnvCreationOptions {
      * }
      */
     public static final long logging_severity_level$offset() {
-        return logging_severity_level$OFFSET;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -126,7 +115,7 @@ public class OrtEnvCreationOptions {
      * }
      */
     public static int logging_severity_level(MemorySegment struct) {
-        return struct.get(logging_severity_level$LAYOUT, logging_severity_level$OFFSET);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -136,7 +125,7 @@ public class OrtEnvCreationOptions {
      * }
      */
     public static void logging_severity_level(MemorySegment struct, int fieldValue) {
-        struct.set(logging_severity_level$LAYOUT, logging_severity_level$OFFSET, fieldValue);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static final AddressLayout log_id$LAYOUT = (AddressLayout) $LAYOUT.select(groupElement("log_id"));
@@ -148,7 +137,7 @@ public class OrtEnvCreationOptions {
      * }
      */
     public static final AddressLayout log_id$layout() {
-        return log_id$LAYOUT;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static final long log_id$OFFSET = $LAYOUT.byteOffset(groupElement("log_id"));
@@ -160,7 +149,7 @@ public class OrtEnvCreationOptions {
      * }
      */
     public static final long log_id$offset() {
-        return log_id$OFFSET;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -170,7 +159,7 @@ public class OrtEnvCreationOptions {
      * }
      */
     public static MemorySegment log_id(MemorySegment struct) {
-        return struct.get(log_id$LAYOUT, log_id$OFFSET);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -180,11 +169,10 @@ public class OrtEnvCreationOptions {
      * }
      */
     public static void log_id(MemorySegment struct, MemorySegment fieldValue) {
-        struct.set(log_id$LAYOUT, log_id$OFFSET, fieldValue);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private static final AddressLayout custom_logging_function$LAYOUT =
-            (AddressLayout) $LAYOUT.select(groupElement("custom_logging_function"));
+    private static final AddressLayout custom_logging_function$LAYOUT = (AddressLayout) $LAYOUT.select(groupElement("custom_logging_function"));
 
     /**
      * Layout for field:
@@ -193,11 +181,10 @@ public class OrtEnvCreationOptions {
      * }
      */
     public static final AddressLayout custom_logging_function$layout() {
-        return custom_logging_function$LAYOUT;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private static final long custom_logging_function$OFFSET =
-            $LAYOUT.byteOffset(groupElement("custom_logging_function"));
+    private static final long custom_logging_function$OFFSET = $LAYOUT.byteOffset(groupElement("custom_logging_function"));
 
     /**
      * Offset for field:
@@ -206,7 +193,7 @@ public class OrtEnvCreationOptions {
      * }
      */
     public static final long custom_logging_function$offset() {
-        return custom_logging_function$OFFSET;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -216,7 +203,7 @@ public class OrtEnvCreationOptions {
      * }
      */
     public static MemorySegment custom_logging_function(MemorySegment struct) {
-        return struct.get(custom_logging_function$LAYOUT, custom_logging_function$OFFSET);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -226,11 +213,10 @@ public class OrtEnvCreationOptions {
      * }
      */
     public static void custom_logging_function(MemorySegment struct, MemorySegment fieldValue) {
-        struct.set(custom_logging_function$LAYOUT, custom_logging_function$OFFSET, fieldValue);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private static final AddressLayout custom_logging_param$LAYOUT =
-            (AddressLayout) $LAYOUT.select(groupElement("custom_logging_param"));
+    private static final AddressLayout custom_logging_param$LAYOUT = (AddressLayout) $LAYOUT.select(groupElement("custom_logging_param"));
 
     /**
      * Layout for field:
@@ -239,7 +225,7 @@ public class OrtEnvCreationOptions {
      * }
      */
     public static final AddressLayout custom_logging_param$layout() {
-        return custom_logging_param$LAYOUT;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static final long custom_logging_param$OFFSET = $LAYOUT.byteOffset(groupElement("custom_logging_param"));
@@ -251,7 +237,7 @@ public class OrtEnvCreationOptions {
      * }
      */
     public static final long custom_logging_param$offset() {
-        return custom_logging_param$OFFSET;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -261,7 +247,7 @@ public class OrtEnvCreationOptions {
      * }
      */
     public static MemorySegment custom_logging_param(MemorySegment struct) {
-        return struct.get(custom_logging_param$LAYOUT, custom_logging_param$OFFSET);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -271,11 +257,10 @@ public class OrtEnvCreationOptions {
      * }
      */
     public static void custom_logging_param(MemorySegment struct, MemorySegment fieldValue) {
-        struct.set(custom_logging_param$LAYOUT, custom_logging_param$OFFSET, fieldValue);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private static final AddressLayout threading_options$LAYOUT =
-            (AddressLayout) $LAYOUT.select(groupElement("threading_options"));
+    private static final AddressLayout threading_options$LAYOUT = (AddressLayout) $LAYOUT.select(groupElement("threading_options"));
 
     /**
      * Layout for field:
@@ -284,7 +269,7 @@ public class OrtEnvCreationOptions {
      * }
      */
     public static final AddressLayout threading_options$layout() {
-        return threading_options$LAYOUT;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static final long threading_options$OFFSET = $LAYOUT.byteOffset(groupElement("threading_options"));
@@ -296,7 +281,7 @@ public class OrtEnvCreationOptions {
      * }
      */
     public static final long threading_options$offset() {
-        return threading_options$OFFSET;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -306,7 +291,7 @@ public class OrtEnvCreationOptions {
      * }
      */
     public static MemorySegment threading_options(MemorySegment struct) {
-        return struct.get(threading_options$LAYOUT, threading_options$OFFSET);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -316,11 +301,10 @@ public class OrtEnvCreationOptions {
      * }
      */
     public static void threading_options(MemorySegment struct, MemorySegment fieldValue) {
-        struct.set(threading_options$LAYOUT, threading_options$OFFSET, fieldValue);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private static final AddressLayout config_entries$LAYOUT =
-            (AddressLayout) $LAYOUT.select(groupElement("config_entries"));
+    private static final AddressLayout config_entries$LAYOUT = (AddressLayout) $LAYOUT.select(groupElement("config_entries"));
 
     /**
      * Layout for field:
@@ -329,7 +313,7 @@ public class OrtEnvCreationOptions {
      * }
      */
     public static final AddressLayout config_entries$layout() {
-        return config_entries$LAYOUT;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static final long config_entries$OFFSET = $LAYOUT.byteOffset(groupElement("config_entries"));
@@ -341,7 +325,7 @@ public class OrtEnvCreationOptions {
      * }
      */
     public static final long config_entries$offset() {
-        return config_entries$OFFSET;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -351,7 +335,7 @@ public class OrtEnvCreationOptions {
      * }
      */
     public static MemorySegment config_entries(MemorySegment struct) {
-        return struct.get(config_entries$LAYOUT, config_entries$OFFSET);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -361,7 +345,7 @@ public class OrtEnvCreationOptions {
      * }
      */
     public static void config_entries(MemorySegment struct, MemorySegment fieldValue) {
-        struct.set(config_entries$LAYOUT, config_entries$OFFSET, fieldValue);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -369,21 +353,21 @@ public class OrtEnvCreationOptions {
      * The returned segment has address {@code arrayParam.address() + index * layout().byteSize()}
      */
     public static MemorySegment asSlice(MemorySegment array, long index) {
-        return array.asSlice(layout().byteSize() * index);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * The size (in bytes) of this struct
      */
     public static long sizeof() {
-        return layout().byteSize();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Allocate a segment of size {@code layout().byteSize()} using {@code allocator}
      */
     public static MemorySegment allocate(SegmentAllocator allocator) {
-        return allocator.allocate(layout());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -391,7 +375,7 @@ public class OrtEnvCreationOptions {
      * The returned segment has size {@code elementCount * layout().byteSize()}.
      */
     public static MemorySegment allocateArray(long elementCount, SegmentAllocator allocator) {
-        return allocator.allocate(MemoryLayout.sequenceLayout(elementCount, layout()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -399,15 +383,14 @@ public class OrtEnvCreationOptions {
      * The returned segment has size {@code layout().byteSize()}
      */
     public static MemorySegment reinterpret(MemorySegment addr, Arena arena, Consumer<MemorySegment> cleanup) {
-        return reinterpret(addr, 1, arena, cleanup);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Reinterprets {@code addr} using target {@code arena} and {@code cleanupAction} (if any).
      * The returned segment has size {@code elementCount * layout().byteSize()}
      */
-    public static MemorySegment reinterpret(
-            MemorySegment addr, long elementCount, Arena arena, Consumer<MemorySegment> cleanup) {
-        return addr.reinterpret(layout().byteSize() * elementCount, arena, cleanup);
+    public static MemorySegment reinterpret(MemorySegment addr, long elementCount, Arena arena, Consumer<MemorySegment> cleanup) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

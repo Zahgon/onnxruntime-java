@@ -6,7 +6,6 @@ package com.jyuzawa.onnxruntime_extern;
 
 import static java.lang.foreign.MemoryLayout.PathElement.*;
 import static java.lang.foreign.ValueLayout.*;
-
 import java.lang.foreign.*;
 import java.lang.invoke.*;
 import java.util.*;
@@ -38,32 +37,13 @@ public class OrtMIGraphXProviderOptions {
         // Should not be called directly
     }
 
-    private static final GroupLayout $LAYOUT = MemoryLayout.structLayout(
-                    onnxruntime_all_h.C_INT.withName("device_id"),
-                    onnxruntime_all_h.C_INT.withName("migraphx_fp16_enable"),
-                    onnxruntime_all_h.C_INT.withName("migraphx_fp8_enable"),
-                    onnxruntime_all_h.C_INT.withName("migraphx_int8_enable"),
-                    onnxruntime_all_h.C_INT.withName("migraphx_use_native_calibration_table"),
-                    MemoryLayout.paddingLayout(4),
-                    onnxruntime_all_h.C_POINTER.withName("migraphx_int8_calibration_table_name"),
-                    onnxruntime_all_h.C_INT.withName("migraphx_save_compiled_model"),
-                    MemoryLayout.paddingLayout(4),
-                    onnxruntime_all_h.C_POINTER.withName("migraphx_save_model_path"),
-                    onnxruntime_all_h.C_INT.withName("migraphx_load_compiled_model"),
-                    MemoryLayout.paddingLayout(4),
-                    onnxruntime_all_h.C_POINTER.withName("migraphx_load_model_path"),
-                    onnxruntime_all_h.C_BOOL.withName("migraphx_exhaustive_tune"),
-                    MemoryLayout.paddingLayout(7),
-                    onnxruntime_all_h.C_LONG.withName("migraphx_mem_limit"),
-                    onnxruntime_all_h.C_INT.withName("migraphx_arena_extend_strategy"),
-                    MemoryLayout.paddingLayout(4))
-            .withName("OrtMIGraphXProviderOptions");
+    private static final GroupLayout $LAYOUT = MemoryLayout.structLayout(onnxruntime_all_h.C_INT.withName("device_id"), onnxruntime_all_h.C_INT.withName("migraphx_fp16_enable"), onnxruntime_all_h.C_INT.withName("migraphx_fp8_enable"), onnxruntime_all_h.C_INT.withName("migraphx_int8_enable"), onnxruntime_all_h.C_INT.withName("migraphx_use_native_calibration_table"), MemoryLayout.paddingLayout(4), onnxruntime_all_h.C_POINTER.withName("migraphx_int8_calibration_table_name"), onnxruntime_all_h.C_INT.withName("migraphx_save_compiled_model"), MemoryLayout.paddingLayout(4), onnxruntime_all_h.C_POINTER.withName("migraphx_save_model_path"), onnxruntime_all_h.C_INT.withName("migraphx_load_compiled_model"), MemoryLayout.paddingLayout(4), onnxruntime_all_h.C_POINTER.withName("migraphx_load_model_path"), onnxruntime_all_h.C_BOOL.withName("migraphx_exhaustive_tune"), MemoryLayout.paddingLayout(7), onnxruntime_all_h.C_LONG.withName("migraphx_mem_limit"), onnxruntime_all_h.C_INT.withName("migraphx_arena_extend_strategy"), MemoryLayout.paddingLayout(4)).withName("OrtMIGraphXProviderOptions");
 
     /**
      * The layout of this struct
      */
     public static final GroupLayout layout() {
-        return $LAYOUT;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static final OfInt device_id$LAYOUT = (OfInt) $LAYOUT.select(groupElement("device_id"));
@@ -75,7 +55,7 @@ public class OrtMIGraphXProviderOptions {
      * }
      */
     public static final OfInt device_id$layout() {
-        return device_id$LAYOUT;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static final long device_id$OFFSET = $LAYOUT.byteOffset(groupElement("device_id"));
@@ -87,7 +67,7 @@ public class OrtMIGraphXProviderOptions {
      * }
      */
     public static final long device_id$offset() {
-        return device_id$OFFSET;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -97,7 +77,7 @@ public class OrtMIGraphXProviderOptions {
      * }
      */
     public static int device_id(MemorySegment struct) {
-        return struct.get(device_id$LAYOUT, device_id$OFFSET);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -107,11 +87,10 @@ public class OrtMIGraphXProviderOptions {
      * }
      */
     public static void device_id(MemorySegment struct, int fieldValue) {
-        struct.set(device_id$LAYOUT, device_id$OFFSET, fieldValue);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private static final OfInt migraphx_fp16_enable$LAYOUT =
-            (OfInt) $LAYOUT.select(groupElement("migraphx_fp16_enable"));
+    private static final OfInt migraphx_fp16_enable$LAYOUT = (OfInt) $LAYOUT.select(groupElement("migraphx_fp16_enable"));
 
     /**
      * Layout for field:
@@ -120,7 +99,7 @@ public class OrtMIGraphXProviderOptions {
      * }
      */
     public static final OfInt migraphx_fp16_enable$layout() {
-        return migraphx_fp16_enable$LAYOUT;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static final long migraphx_fp16_enable$OFFSET = $LAYOUT.byteOffset(groupElement("migraphx_fp16_enable"));
@@ -132,7 +111,7 @@ public class OrtMIGraphXProviderOptions {
      * }
      */
     public static final long migraphx_fp16_enable$offset() {
-        return migraphx_fp16_enable$OFFSET;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -142,7 +121,7 @@ public class OrtMIGraphXProviderOptions {
      * }
      */
     public static int migraphx_fp16_enable(MemorySegment struct) {
-        return struct.get(migraphx_fp16_enable$LAYOUT, migraphx_fp16_enable$OFFSET);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -152,7 +131,7 @@ public class OrtMIGraphXProviderOptions {
      * }
      */
     public static void migraphx_fp16_enable(MemorySegment struct, int fieldValue) {
-        struct.set(migraphx_fp16_enable$LAYOUT, migraphx_fp16_enable$OFFSET, fieldValue);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static final OfInt migraphx_fp8_enable$LAYOUT = (OfInt) $LAYOUT.select(groupElement("migraphx_fp8_enable"));
@@ -164,7 +143,7 @@ public class OrtMIGraphXProviderOptions {
      * }
      */
     public static final OfInt migraphx_fp8_enable$layout() {
-        return migraphx_fp8_enable$LAYOUT;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static final long migraphx_fp8_enable$OFFSET = $LAYOUT.byteOffset(groupElement("migraphx_fp8_enable"));
@@ -176,7 +155,7 @@ public class OrtMIGraphXProviderOptions {
      * }
      */
     public static final long migraphx_fp8_enable$offset() {
-        return migraphx_fp8_enable$OFFSET;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -186,7 +165,7 @@ public class OrtMIGraphXProviderOptions {
      * }
      */
     public static int migraphx_fp8_enable(MemorySegment struct) {
-        return struct.get(migraphx_fp8_enable$LAYOUT, migraphx_fp8_enable$OFFSET);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -196,11 +175,10 @@ public class OrtMIGraphXProviderOptions {
      * }
      */
     public static void migraphx_fp8_enable(MemorySegment struct, int fieldValue) {
-        struct.set(migraphx_fp8_enable$LAYOUT, migraphx_fp8_enable$OFFSET, fieldValue);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private static final OfInt migraphx_int8_enable$LAYOUT =
-            (OfInt) $LAYOUT.select(groupElement("migraphx_int8_enable"));
+    private static final OfInt migraphx_int8_enable$LAYOUT = (OfInt) $LAYOUT.select(groupElement("migraphx_int8_enable"));
 
     /**
      * Layout for field:
@@ -209,7 +187,7 @@ public class OrtMIGraphXProviderOptions {
      * }
      */
     public static final OfInt migraphx_int8_enable$layout() {
-        return migraphx_int8_enable$LAYOUT;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static final long migraphx_int8_enable$OFFSET = $LAYOUT.byteOffset(groupElement("migraphx_int8_enable"));
@@ -221,7 +199,7 @@ public class OrtMIGraphXProviderOptions {
      * }
      */
     public static final long migraphx_int8_enable$offset() {
-        return migraphx_int8_enable$OFFSET;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -231,7 +209,7 @@ public class OrtMIGraphXProviderOptions {
      * }
      */
     public static int migraphx_int8_enable(MemorySegment struct) {
-        return struct.get(migraphx_int8_enable$LAYOUT, migraphx_int8_enable$OFFSET);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -241,11 +219,10 @@ public class OrtMIGraphXProviderOptions {
      * }
      */
     public static void migraphx_int8_enable(MemorySegment struct, int fieldValue) {
-        struct.set(migraphx_int8_enable$LAYOUT, migraphx_int8_enable$OFFSET, fieldValue);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private static final OfInt migraphx_use_native_calibration_table$LAYOUT =
-            (OfInt) $LAYOUT.select(groupElement("migraphx_use_native_calibration_table"));
+    private static final OfInt migraphx_use_native_calibration_table$LAYOUT = (OfInt) $LAYOUT.select(groupElement("migraphx_use_native_calibration_table"));
 
     /**
      * Layout for field:
@@ -254,11 +231,10 @@ public class OrtMIGraphXProviderOptions {
      * }
      */
     public static final OfInt migraphx_use_native_calibration_table$layout() {
-        return migraphx_use_native_calibration_table$LAYOUT;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private static final long migraphx_use_native_calibration_table$OFFSET =
-            $LAYOUT.byteOffset(groupElement("migraphx_use_native_calibration_table"));
+    private static final long migraphx_use_native_calibration_table$OFFSET = $LAYOUT.byteOffset(groupElement("migraphx_use_native_calibration_table"));
 
     /**
      * Offset for field:
@@ -267,7 +243,7 @@ public class OrtMIGraphXProviderOptions {
      * }
      */
     public static final long migraphx_use_native_calibration_table$offset() {
-        return migraphx_use_native_calibration_table$OFFSET;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -277,7 +253,7 @@ public class OrtMIGraphXProviderOptions {
      * }
      */
     public static int migraphx_use_native_calibration_table(MemorySegment struct) {
-        return struct.get(migraphx_use_native_calibration_table$LAYOUT, migraphx_use_native_calibration_table$OFFSET);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -287,12 +263,10 @@ public class OrtMIGraphXProviderOptions {
      * }
      */
     public static void migraphx_use_native_calibration_table(MemorySegment struct, int fieldValue) {
-        struct.set(
-                migraphx_use_native_calibration_table$LAYOUT, migraphx_use_native_calibration_table$OFFSET, fieldValue);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private static final AddressLayout migraphx_int8_calibration_table_name$LAYOUT =
-            (AddressLayout) $LAYOUT.select(groupElement("migraphx_int8_calibration_table_name"));
+    private static final AddressLayout migraphx_int8_calibration_table_name$LAYOUT = (AddressLayout) $LAYOUT.select(groupElement("migraphx_int8_calibration_table_name"));
 
     /**
      * Layout for field:
@@ -301,11 +275,10 @@ public class OrtMIGraphXProviderOptions {
      * }
      */
     public static final AddressLayout migraphx_int8_calibration_table_name$layout() {
-        return migraphx_int8_calibration_table_name$LAYOUT;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private static final long migraphx_int8_calibration_table_name$OFFSET =
-            $LAYOUT.byteOffset(groupElement("migraphx_int8_calibration_table_name"));
+    private static final long migraphx_int8_calibration_table_name$OFFSET = $LAYOUT.byteOffset(groupElement("migraphx_int8_calibration_table_name"));
 
     /**
      * Offset for field:
@@ -314,7 +287,7 @@ public class OrtMIGraphXProviderOptions {
      * }
      */
     public static final long migraphx_int8_calibration_table_name$offset() {
-        return migraphx_int8_calibration_table_name$OFFSET;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -324,7 +297,7 @@ public class OrtMIGraphXProviderOptions {
      * }
      */
     public static MemorySegment migraphx_int8_calibration_table_name(MemorySegment struct) {
-        return struct.get(migraphx_int8_calibration_table_name$LAYOUT, migraphx_int8_calibration_table_name$OFFSET);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -334,12 +307,10 @@ public class OrtMIGraphXProviderOptions {
      * }
      */
     public static void migraphx_int8_calibration_table_name(MemorySegment struct, MemorySegment fieldValue) {
-        struct.set(
-                migraphx_int8_calibration_table_name$LAYOUT, migraphx_int8_calibration_table_name$OFFSET, fieldValue);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private static final OfInt migraphx_save_compiled_model$LAYOUT =
-            (OfInt) $LAYOUT.select(groupElement("migraphx_save_compiled_model"));
+    private static final OfInt migraphx_save_compiled_model$LAYOUT = (OfInt) $LAYOUT.select(groupElement("migraphx_save_compiled_model"));
 
     /**
      * Layout for field:
@@ -348,11 +319,10 @@ public class OrtMIGraphXProviderOptions {
      * }
      */
     public static final OfInt migraphx_save_compiled_model$layout() {
-        return migraphx_save_compiled_model$LAYOUT;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private static final long migraphx_save_compiled_model$OFFSET =
-            $LAYOUT.byteOffset(groupElement("migraphx_save_compiled_model"));
+    private static final long migraphx_save_compiled_model$OFFSET = $LAYOUT.byteOffset(groupElement("migraphx_save_compiled_model"));
 
     /**
      * Offset for field:
@@ -361,7 +331,7 @@ public class OrtMIGraphXProviderOptions {
      * }
      */
     public static final long migraphx_save_compiled_model$offset() {
-        return migraphx_save_compiled_model$OFFSET;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -371,7 +341,7 @@ public class OrtMIGraphXProviderOptions {
      * }
      */
     public static int migraphx_save_compiled_model(MemorySegment struct) {
-        return struct.get(migraphx_save_compiled_model$LAYOUT, migraphx_save_compiled_model$OFFSET);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -381,11 +351,10 @@ public class OrtMIGraphXProviderOptions {
      * }
      */
     public static void migraphx_save_compiled_model(MemorySegment struct, int fieldValue) {
-        struct.set(migraphx_save_compiled_model$LAYOUT, migraphx_save_compiled_model$OFFSET, fieldValue);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private static final AddressLayout migraphx_save_model_path$LAYOUT =
-            (AddressLayout) $LAYOUT.select(groupElement("migraphx_save_model_path"));
+    private static final AddressLayout migraphx_save_model_path$LAYOUT = (AddressLayout) $LAYOUT.select(groupElement("migraphx_save_model_path"));
 
     /**
      * Layout for field:
@@ -394,11 +363,10 @@ public class OrtMIGraphXProviderOptions {
      * }
      */
     public static final AddressLayout migraphx_save_model_path$layout() {
-        return migraphx_save_model_path$LAYOUT;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private static final long migraphx_save_model_path$OFFSET =
-            $LAYOUT.byteOffset(groupElement("migraphx_save_model_path"));
+    private static final long migraphx_save_model_path$OFFSET = $LAYOUT.byteOffset(groupElement("migraphx_save_model_path"));
 
     /**
      * Offset for field:
@@ -407,7 +375,7 @@ public class OrtMIGraphXProviderOptions {
      * }
      */
     public static final long migraphx_save_model_path$offset() {
-        return migraphx_save_model_path$OFFSET;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -417,7 +385,7 @@ public class OrtMIGraphXProviderOptions {
      * }
      */
     public static MemorySegment migraphx_save_model_path(MemorySegment struct) {
-        return struct.get(migraphx_save_model_path$LAYOUT, migraphx_save_model_path$OFFSET);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -427,11 +395,10 @@ public class OrtMIGraphXProviderOptions {
      * }
      */
     public static void migraphx_save_model_path(MemorySegment struct, MemorySegment fieldValue) {
-        struct.set(migraphx_save_model_path$LAYOUT, migraphx_save_model_path$OFFSET, fieldValue);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private static final OfInt migraphx_load_compiled_model$LAYOUT =
-            (OfInt) $LAYOUT.select(groupElement("migraphx_load_compiled_model"));
+    private static final OfInt migraphx_load_compiled_model$LAYOUT = (OfInt) $LAYOUT.select(groupElement("migraphx_load_compiled_model"));
 
     /**
      * Layout for field:
@@ -440,11 +407,10 @@ public class OrtMIGraphXProviderOptions {
      * }
      */
     public static final OfInt migraphx_load_compiled_model$layout() {
-        return migraphx_load_compiled_model$LAYOUT;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private static final long migraphx_load_compiled_model$OFFSET =
-            $LAYOUT.byteOffset(groupElement("migraphx_load_compiled_model"));
+    private static final long migraphx_load_compiled_model$OFFSET = $LAYOUT.byteOffset(groupElement("migraphx_load_compiled_model"));
 
     /**
      * Offset for field:
@@ -453,7 +419,7 @@ public class OrtMIGraphXProviderOptions {
      * }
      */
     public static final long migraphx_load_compiled_model$offset() {
-        return migraphx_load_compiled_model$OFFSET;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -463,7 +429,7 @@ public class OrtMIGraphXProviderOptions {
      * }
      */
     public static int migraphx_load_compiled_model(MemorySegment struct) {
-        return struct.get(migraphx_load_compiled_model$LAYOUT, migraphx_load_compiled_model$OFFSET);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -473,11 +439,10 @@ public class OrtMIGraphXProviderOptions {
      * }
      */
     public static void migraphx_load_compiled_model(MemorySegment struct, int fieldValue) {
-        struct.set(migraphx_load_compiled_model$LAYOUT, migraphx_load_compiled_model$OFFSET, fieldValue);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private static final AddressLayout migraphx_load_model_path$LAYOUT =
-            (AddressLayout) $LAYOUT.select(groupElement("migraphx_load_model_path"));
+    private static final AddressLayout migraphx_load_model_path$LAYOUT = (AddressLayout) $LAYOUT.select(groupElement("migraphx_load_model_path"));
 
     /**
      * Layout for field:
@@ -486,11 +451,10 @@ public class OrtMIGraphXProviderOptions {
      * }
      */
     public static final AddressLayout migraphx_load_model_path$layout() {
-        return migraphx_load_model_path$LAYOUT;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private static final long migraphx_load_model_path$OFFSET =
-            $LAYOUT.byteOffset(groupElement("migraphx_load_model_path"));
+    private static final long migraphx_load_model_path$OFFSET = $LAYOUT.byteOffset(groupElement("migraphx_load_model_path"));
 
     /**
      * Offset for field:
@@ -499,7 +463,7 @@ public class OrtMIGraphXProviderOptions {
      * }
      */
     public static final long migraphx_load_model_path$offset() {
-        return migraphx_load_model_path$OFFSET;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -509,7 +473,7 @@ public class OrtMIGraphXProviderOptions {
      * }
      */
     public static MemorySegment migraphx_load_model_path(MemorySegment struct) {
-        return struct.get(migraphx_load_model_path$LAYOUT, migraphx_load_model_path$OFFSET);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -519,11 +483,10 @@ public class OrtMIGraphXProviderOptions {
      * }
      */
     public static void migraphx_load_model_path(MemorySegment struct, MemorySegment fieldValue) {
-        struct.set(migraphx_load_model_path$LAYOUT, migraphx_load_model_path$OFFSET, fieldValue);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private static final OfBoolean migraphx_exhaustive_tune$LAYOUT =
-            (OfBoolean) $LAYOUT.select(groupElement("migraphx_exhaustive_tune"));
+    private static final OfBoolean migraphx_exhaustive_tune$LAYOUT = (OfBoolean) $LAYOUT.select(groupElement("migraphx_exhaustive_tune"));
 
     /**
      * Layout for field:
@@ -532,11 +495,10 @@ public class OrtMIGraphXProviderOptions {
      * }
      */
     public static final OfBoolean migraphx_exhaustive_tune$layout() {
-        return migraphx_exhaustive_tune$LAYOUT;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private static final long migraphx_exhaustive_tune$OFFSET =
-            $LAYOUT.byteOffset(groupElement("migraphx_exhaustive_tune"));
+    private static final long migraphx_exhaustive_tune$OFFSET = $LAYOUT.byteOffset(groupElement("migraphx_exhaustive_tune"));
 
     /**
      * Offset for field:
@@ -545,7 +507,7 @@ public class OrtMIGraphXProviderOptions {
      * }
      */
     public static final long migraphx_exhaustive_tune$offset() {
-        return migraphx_exhaustive_tune$OFFSET;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -555,7 +517,7 @@ public class OrtMIGraphXProviderOptions {
      * }
      */
     public static boolean migraphx_exhaustive_tune(MemorySegment struct) {
-        return struct.get(migraphx_exhaustive_tune$LAYOUT, migraphx_exhaustive_tune$OFFSET);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -565,7 +527,7 @@ public class OrtMIGraphXProviderOptions {
      * }
      */
     public static void migraphx_exhaustive_tune(MemorySegment struct, boolean fieldValue) {
-        struct.set(migraphx_exhaustive_tune$LAYOUT, migraphx_exhaustive_tune$OFFSET, fieldValue);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static final OfLong migraphx_mem_limit$LAYOUT = (OfLong) $LAYOUT.select(groupElement("migraphx_mem_limit"));
@@ -577,7 +539,7 @@ public class OrtMIGraphXProviderOptions {
      * }
      */
     public static final OfLong migraphx_mem_limit$layout() {
-        return migraphx_mem_limit$LAYOUT;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static final long migraphx_mem_limit$OFFSET = $LAYOUT.byteOffset(groupElement("migraphx_mem_limit"));
@@ -589,7 +551,7 @@ public class OrtMIGraphXProviderOptions {
      * }
      */
     public static final long migraphx_mem_limit$offset() {
-        return migraphx_mem_limit$OFFSET;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -599,7 +561,7 @@ public class OrtMIGraphXProviderOptions {
      * }
      */
     public static long migraphx_mem_limit(MemorySegment struct) {
-        return struct.get(migraphx_mem_limit$LAYOUT, migraphx_mem_limit$OFFSET);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -609,11 +571,10 @@ public class OrtMIGraphXProviderOptions {
      * }
      */
     public static void migraphx_mem_limit(MemorySegment struct, long fieldValue) {
-        struct.set(migraphx_mem_limit$LAYOUT, migraphx_mem_limit$OFFSET, fieldValue);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private static final OfInt migraphx_arena_extend_strategy$LAYOUT =
-            (OfInt) $LAYOUT.select(groupElement("migraphx_arena_extend_strategy"));
+    private static final OfInt migraphx_arena_extend_strategy$LAYOUT = (OfInt) $LAYOUT.select(groupElement("migraphx_arena_extend_strategy"));
 
     /**
      * Layout for field:
@@ -622,11 +583,10 @@ public class OrtMIGraphXProviderOptions {
      * }
      */
     public static final OfInt migraphx_arena_extend_strategy$layout() {
-        return migraphx_arena_extend_strategy$LAYOUT;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private static final long migraphx_arena_extend_strategy$OFFSET =
-            $LAYOUT.byteOffset(groupElement("migraphx_arena_extend_strategy"));
+    private static final long migraphx_arena_extend_strategy$OFFSET = $LAYOUT.byteOffset(groupElement("migraphx_arena_extend_strategy"));
 
     /**
      * Offset for field:
@@ -635,7 +595,7 @@ public class OrtMIGraphXProviderOptions {
      * }
      */
     public static final long migraphx_arena_extend_strategy$offset() {
-        return migraphx_arena_extend_strategy$OFFSET;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -645,7 +605,7 @@ public class OrtMIGraphXProviderOptions {
      * }
      */
     public static int migraphx_arena_extend_strategy(MemorySegment struct) {
-        return struct.get(migraphx_arena_extend_strategy$LAYOUT, migraphx_arena_extend_strategy$OFFSET);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -655,7 +615,7 @@ public class OrtMIGraphXProviderOptions {
      * }
      */
     public static void migraphx_arena_extend_strategy(MemorySegment struct, int fieldValue) {
-        struct.set(migraphx_arena_extend_strategy$LAYOUT, migraphx_arena_extend_strategy$OFFSET, fieldValue);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -663,21 +623,21 @@ public class OrtMIGraphXProviderOptions {
      * The returned segment has address {@code arrayParam.address() + index * layout().byteSize()}
      */
     public static MemorySegment asSlice(MemorySegment array, long index) {
-        return array.asSlice(layout().byteSize() * index);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * The size (in bytes) of this struct
      */
     public static long sizeof() {
-        return layout().byteSize();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Allocate a segment of size {@code layout().byteSize()} using {@code allocator}
      */
     public static MemorySegment allocate(SegmentAllocator allocator) {
-        return allocator.allocate(layout());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -685,7 +645,7 @@ public class OrtMIGraphXProviderOptions {
      * The returned segment has size {@code elementCount * layout().byteSize()}.
      */
     public static MemorySegment allocateArray(long elementCount, SegmentAllocator allocator) {
-        return allocator.allocate(MemoryLayout.sequenceLayout(elementCount, layout()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -693,15 +653,14 @@ public class OrtMIGraphXProviderOptions {
      * The returned segment has size {@code layout().byteSize()}
      */
     public static MemorySegment reinterpret(MemorySegment addr, Arena arena, Consumer<MemorySegment> cleanup) {
-        return reinterpret(addr, 1, arena, cleanup);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Reinterprets {@code addr} using target {@code arena} and {@code cleanupAction} (if any).
      * The returned segment has size {@code elementCount * layout().byteSize()}
      */
-    public static MemorySegment reinterpret(
-            MemorySegment addr, long elementCount, Arena arena, Consumer<MemorySegment> cleanup) {
-        return addr.reinterpret(layout().byteSize() * elementCount, arena, cleanup);
+    public static MemorySegment reinterpret(MemorySegment addr, long elementCount, Arena arena, Consumer<MemorySegment> cleanup) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

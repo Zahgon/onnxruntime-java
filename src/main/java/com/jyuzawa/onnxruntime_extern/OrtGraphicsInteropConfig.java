@@ -6,7 +6,6 @@ package com.jyuzawa.onnxruntime_extern;
 
 import static java.lang.foreign.MemoryLayout.PathElement.*;
 import static java.lang.foreign.ValueLayout.*;
-
 import java.lang.foreign.*;
 import java.lang.invoke.*;
 import java.util.*;
@@ -29,18 +28,13 @@ public class OrtGraphicsInteropConfig {
         // Should not be called directly
     }
 
-    private static final GroupLayout $LAYOUT = MemoryLayout.structLayout(
-                    onnxruntime_all_h.C_INT.withName("version"),
-                    onnxruntime_all_h.C_INT.withName("graphics_api"),
-                    onnxruntime_all_h.C_POINTER.withName("command_queue"),
-                    onnxruntime_all_h.C_POINTER.withName("additional_options"))
-            .withName("OrtGraphicsInteropConfig");
+    private static final GroupLayout $LAYOUT = MemoryLayout.structLayout(onnxruntime_all_h.C_INT.withName("version"), onnxruntime_all_h.C_INT.withName("graphics_api"), onnxruntime_all_h.C_POINTER.withName("command_queue"), onnxruntime_all_h.C_POINTER.withName("additional_options")).withName("OrtGraphicsInteropConfig");
 
     /**
      * The layout of this struct
      */
     public static final GroupLayout layout() {
-        return $LAYOUT;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static final OfInt version$LAYOUT = (OfInt) $LAYOUT.select(groupElement("version"));
@@ -52,7 +46,7 @@ public class OrtGraphicsInteropConfig {
      * }
      */
     public static final OfInt version$layout() {
-        return version$LAYOUT;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static final long version$OFFSET = $LAYOUT.byteOffset(groupElement("version"));
@@ -64,7 +58,7 @@ public class OrtGraphicsInteropConfig {
      * }
      */
     public static final long version$offset() {
-        return version$OFFSET;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -74,7 +68,7 @@ public class OrtGraphicsInteropConfig {
      * }
      */
     public static int version(MemorySegment struct) {
-        return struct.get(version$LAYOUT, version$OFFSET);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -84,7 +78,7 @@ public class OrtGraphicsInteropConfig {
      * }
      */
     public static void version(MemorySegment struct, int fieldValue) {
-        struct.set(version$LAYOUT, version$OFFSET, fieldValue);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static final OfInt graphics_api$LAYOUT = (OfInt) $LAYOUT.select(groupElement("graphics_api"));
@@ -96,7 +90,7 @@ public class OrtGraphicsInteropConfig {
      * }
      */
     public static final OfInt graphics_api$layout() {
-        return graphics_api$LAYOUT;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static final long graphics_api$OFFSET = $LAYOUT.byteOffset(groupElement("graphics_api"));
@@ -108,7 +102,7 @@ public class OrtGraphicsInteropConfig {
      * }
      */
     public static final long graphics_api$offset() {
-        return graphics_api$OFFSET;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -118,7 +112,7 @@ public class OrtGraphicsInteropConfig {
      * }
      */
     public static int graphics_api(MemorySegment struct) {
-        return struct.get(graphics_api$LAYOUT, graphics_api$OFFSET);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -128,11 +122,10 @@ public class OrtGraphicsInteropConfig {
      * }
      */
     public static void graphics_api(MemorySegment struct, int fieldValue) {
-        struct.set(graphics_api$LAYOUT, graphics_api$OFFSET, fieldValue);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private static final AddressLayout command_queue$LAYOUT =
-            (AddressLayout) $LAYOUT.select(groupElement("command_queue"));
+    private static final AddressLayout command_queue$LAYOUT = (AddressLayout) $LAYOUT.select(groupElement("command_queue"));
 
     /**
      * Layout for field:
@@ -141,7 +134,7 @@ public class OrtGraphicsInteropConfig {
      * }
      */
     public static final AddressLayout command_queue$layout() {
-        return command_queue$LAYOUT;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static final long command_queue$OFFSET = $LAYOUT.byteOffset(groupElement("command_queue"));
@@ -153,7 +146,7 @@ public class OrtGraphicsInteropConfig {
      * }
      */
     public static final long command_queue$offset() {
-        return command_queue$OFFSET;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -163,7 +156,7 @@ public class OrtGraphicsInteropConfig {
      * }
      */
     public static MemorySegment command_queue(MemorySegment struct) {
-        return struct.get(command_queue$LAYOUT, command_queue$OFFSET);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -173,11 +166,10 @@ public class OrtGraphicsInteropConfig {
      * }
      */
     public static void command_queue(MemorySegment struct, MemorySegment fieldValue) {
-        struct.set(command_queue$LAYOUT, command_queue$OFFSET, fieldValue);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private static final AddressLayout additional_options$LAYOUT =
-            (AddressLayout) $LAYOUT.select(groupElement("additional_options"));
+    private static final AddressLayout additional_options$LAYOUT = (AddressLayout) $LAYOUT.select(groupElement("additional_options"));
 
     /**
      * Layout for field:
@@ -186,7 +178,7 @@ public class OrtGraphicsInteropConfig {
      * }
      */
     public static final AddressLayout additional_options$layout() {
-        return additional_options$LAYOUT;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static final long additional_options$OFFSET = $LAYOUT.byteOffset(groupElement("additional_options"));
@@ -198,7 +190,7 @@ public class OrtGraphicsInteropConfig {
      * }
      */
     public static final long additional_options$offset() {
-        return additional_options$OFFSET;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -208,7 +200,7 @@ public class OrtGraphicsInteropConfig {
      * }
      */
     public static MemorySegment additional_options(MemorySegment struct) {
-        return struct.get(additional_options$LAYOUT, additional_options$OFFSET);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -218,7 +210,7 @@ public class OrtGraphicsInteropConfig {
      * }
      */
     public static void additional_options(MemorySegment struct, MemorySegment fieldValue) {
-        struct.set(additional_options$LAYOUT, additional_options$OFFSET, fieldValue);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -226,21 +218,21 @@ public class OrtGraphicsInteropConfig {
      * The returned segment has address {@code arrayParam.address() + index * layout().byteSize()}
      */
     public static MemorySegment asSlice(MemorySegment array, long index) {
-        return array.asSlice(layout().byteSize() * index);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * The size (in bytes) of this struct
      */
     public static long sizeof() {
-        return layout().byteSize();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Allocate a segment of size {@code layout().byteSize()} using {@code allocator}
      */
     public static MemorySegment allocate(SegmentAllocator allocator) {
-        return allocator.allocate(layout());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -248,7 +240,7 @@ public class OrtGraphicsInteropConfig {
      * The returned segment has size {@code elementCount * layout().byteSize()}.
      */
     public static MemorySegment allocateArray(long elementCount, SegmentAllocator allocator) {
-        return allocator.allocate(MemoryLayout.sequenceLayout(elementCount, layout()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -256,15 +248,14 @@ public class OrtGraphicsInteropConfig {
      * The returned segment has size {@code layout().byteSize()}
      */
     public static MemorySegment reinterpret(MemorySegment addr, Arena arena, Consumer<MemorySegment> cleanup) {
-        return reinterpret(addr, 1, arena, cleanup);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Reinterprets {@code addr} using target {@code arena} and {@code cleanupAction} (if any).
      * The returned segment has size {@code elementCount * layout().byteSize()}
      */
-    public static MemorySegment reinterpret(
-            MemorySegment addr, long elementCount, Arena arena, Consumer<MemorySegment> cleanup) {
-        return addr.reinterpret(layout().byteSize() * elementCount, arena, cleanup);
+    public static MemorySegment reinterpret(MemorySegment addr, long elementCount, Arena arena, Consumer<MemorySegment> cleanup) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

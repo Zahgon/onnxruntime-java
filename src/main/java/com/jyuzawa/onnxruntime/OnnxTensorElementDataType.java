@@ -5,7 +5,6 @@
 package com.jyuzawa.onnxruntime;
 
 import static com.jyuzawa.onnxruntime_extern.onnxruntime_all_h.*;
-
 import java.lang.foreign.ValueLayout;
 import java.util.Map;
 
@@ -15,6 +14,7 @@ import java.util.Map;
  * @since 1.0.0
  */
 public enum OnnxTensorElementDataType implements OnnxRuntimeEnum {
+
     UNDEFINED(ONNX_TENSOR_ELEMENT_DATA_TYPE_UNDEFINED(), null),
     FLOAT(ONNX_TENSOR_ELEMENT_DATA_TYPE_FLOAT(), C_FLOAT),
     UINT8(ONNX_TENSOR_ELEMENT_DATA_TYPE_UINT8(), null),
@@ -40,6 +40,7 @@ public enum OnnxTensorElementDataType implements OnnxRuntimeEnum {
     INT4(ONNX_TENSOR_ELEMENT_DATA_TYPE_INT4(), null);
 
     private final int number;
+
     private final ValueLayout valueLayout;
 
     private OnnxTensorElementDataType(int number, ValueLayout valueLayout) {
@@ -49,11 +50,10 @@ public enum OnnxTensorElementDataType implements OnnxRuntimeEnum {
 
     @Override
     public int getNumber() {
-        return number;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private static final Map<Integer, OnnxTensorElementDataType> NUMBER_TO_VALUE =
-            new NumberMap<>(OnnxTensorElementDataType.class);
+    private static final Map<Integer, OnnxTensorElementDataType> NUMBER_TO_VALUE = new NumberMap<>(OnnxTensorElementDataType.class);
 
     /**
      * Get a level based off its internal number.
@@ -63,10 +63,10 @@ public enum OnnxTensorElementDataType implements OnnxRuntimeEnum {
      * @return the level, UNDEFINED if not found
      */
     public static final OnnxTensorElementDataType forNumber(int number) {
-        return NUMBER_TO_VALUE.getOrDefault(number, UNDEFINED);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     ValueLayout getValueLayout() {
-        return valueLayout;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

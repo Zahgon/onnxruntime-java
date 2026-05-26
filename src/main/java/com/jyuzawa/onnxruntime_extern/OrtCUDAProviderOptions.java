@@ -6,7 +6,6 @@ package com.jyuzawa.onnxruntime_extern;
 
 import static java.lang.foreign.MemoryLayout.PathElement.*;
 import static java.lang.foreign.ValueLayout.*;
-
 import java.lang.foreign.*;
 import java.lang.invoke.*;
 import java.util.*;
@@ -36,27 +35,13 @@ public class OrtCUDAProviderOptions {
         // Should not be called directly
     }
 
-    private static final GroupLayout $LAYOUT = MemoryLayout.structLayout(
-                    onnxruntime_all_h.C_INT.withName("device_id"),
-                    onnxruntime_all_h.C_INT.withName("cudnn_conv_algo_search"),
-                    onnxruntime_all_h.C_LONG.withName("gpu_mem_limit"),
-                    onnxruntime_all_h.C_INT.withName("arena_extend_strategy"),
-                    onnxruntime_all_h.C_INT.withName("do_copy_in_default_stream"),
-                    onnxruntime_all_h.C_INT.withName("has_user_compute_stream"),
-                    MemoryLayout.paddingLayout(4),
-                    onnxruntime_all_h.C_POINTER.withName("user_compute_stream"),
-                    onnxruntime_all_h.C_POINTER.withName("default_memory_arena_cfg"),
-                    onnxruntime_all_h.C_INT.withName("tunable_op_enable"),
-                    onnxruntime_all_h.C_INT.withName("tunable_op_tuning_enable"),
-                    onnxruntime_all_h.C_INT.withName("tunable_op_max_tuning_duration_ms"),
-                    MemoryLayout.paddingLayout(4))
-            .withName("OrtCUDAProviderOptions");
+    private static final GroupLayout $LAYOUT = MemoryLayout.structLayout(onnxruntime_all_h.C_INT.withName("device_id"), onnxruntime_all_h.C_INT.withName("cudnn_conv_algo_search"), onnxruntime_all_h.C_LONG.withName("gpu_mem_limit"), onnxruntime_all_h.C_INT.withName("arena_extend_strategy"), onnxruntime_all_h.C_INT.withName("do_copy_in_default_stream"), onnxruntime_all_h.C_INT.withName("has_user_compute_stream"), MemoryLayout.paddingLayout(4), onnxruntime_all_h.C_POINTER.withName("user_compute_stream"), onnxruntime_all_h.C_POINTER.withName("default_memory_arena_cfg"), onnxruntime_all_h.C_INT.withName("tunable_op_enable"), onnxruntime_all_h.C_INT.withName("tunable_op_tuning_enable"), onnxruntime_all_h.C_INT.withName("tunable_op_max_tuning_duration_ms"), MemoryLayout.paddingLayout(4)).withName("OrtCUDAProviderOptions");
 
     /**
      * The layout of this struct
      */
     public static final GroupLayout layout() {
-        return $LAYOUT;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static final OfInt device_id$LAYOUT = (OfInt) $LAYOUT.select(groupElement("device_id"));
@@ -68,7 +53,7 @@ public class OrtCUDAProviderOptions {
      * }
      */
     public static final OfInt device_id$layout() {
-        return device_id$LAYOUT;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static final long device_id$OFFSET = $LAYOUT.byteOffset(groupElement("device_id"));
@@ -80,7 +65,7 @@ public class OrtCUDAProviderOptions {
      * }
      */
     public static final long device_id$offset() {
-        return device_id$OFFSET;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -90,7 +75,7 @@ public class OrtCUDAProviderOptions {
      * }
      */
     public static int device_id(MemorySegment struct) {
-        return struct.get(device_id$LAYOUT, device_id$OFFSET);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -100,11 +85,10 @@ public class OrtCUDAProviderOptions {
      * }
      */
     public static void device_id(MemorySegment struct, int fieldValue) {
-        struct.set(device_id$LAYOUT, device_id$OFFSET, fieldValue);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private static final OfInt cudnn_conv_algo_search$LAYOUT =
-            (OfInt) $LAYOUT.select(groupElement("cudnn_conv_algo_search"));
+    private static final OfInt cudnn_conv_algo_search$LAYOUT = (OfInt) $LAYOUT.select(groupElement("cudnn_conv_algo_search"));
 
     /**
      * Layout for field:
@@ -113,11 +97,10 @@ public class OrtCUDAProviderOptions {
      * }
      */
     public static final OfInt cudnn_conv_algo_search$layout() {
-        return cudnn_conv_algo_search$LAYOUT;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private static final long cudnn_conv_algo_search$OFFSET =
-            $LAYOUT.byteOffset(groupElement("cudnn_conv_algo_search"));
+    private static final long cudnn_conv_algo_search$OFFSET = $LAYOUT.byteOffset(groupElement("cudnn_conv_algo_search"));
 
     /**
      * Offset for field:
@@ -126,7 +109,7 @@ public class OrtCUDAProviderOptions {
      * }
      */
     public static final long cudnn_conv_algo_search$offset() {
-        return cudnn_conv_algo_search$OFFSET;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -136,7 +119,7 @@ public class OrtCUDAProviderOptions {
      * }
      */
     public static int cudnn_conv_algo_search(MemorySegment struct) {
-        return struct.get(cudnn_conv_algo_search$LAYOUT, cudnn_conv_algo_search$OFFSET);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -146,7 +129,7 @@ public class OrtCUDAProviderOptions {
      * }
      */
     public static void cudnn_conv_algo_search(MemorySegment struct, int fieldValue) {
-        struct.set(cudnn_conv_algo_search$LAYOUT, cudnn_conv_algo_search$OFFSET, fieldValue);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static final OfLong gpu_mem_limit$LAYOUT = (OfLong) $LAYOUT.select(groupElement("gpu_mem_limit"));
@@ -158,7 +141,7 @@ public class OrtCUDAProviderOptions {
      * }
      */
     public static final OfLong gpu_mem_limit$layout() {
-        return gpu_mem_limit$LAYOUT;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static final long gpu_mem_limit$OFFSET = $LAYOUT.byteOffset(groupElement("gpu_mem_limit"));
@@ -170,7 +153,7 @@ public class OrtCUDAProviderOptions {
      * }
      */
     public static final long gpu_mem_limit$offset() {
-        return gpu_mem_limit$OFFSET;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -180,7 +163,7 @@ public class OrtCUDAProviderOptions {
      * }
      */
     public static long gpu_mem_limit(MemorySegment struct) {
-        return struct.get(gpu_mem_limit$LAYOUT, gpu_mem_limit$OFFSET);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -190,11 +173,10 @@ public class OrtCUDAProviderOptions {
      * }
      */
     public static void gpu_mem_limit(MemorySegment struct, long fieldValue) {
-        struct.set(gpu_mem_limit$LAYOUT, gpu_mem_limit$OFFSET, fieldValue);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private static final OfInt arena_extend_strategy$LAYOUT =
-            (OfInt) $LAYOUT.select(groupElement("arena_extend_strategy"));
+    private static final OfInt arena_extend_strategy$LAYOUT = (OfInt) $LAYOUT.select(groupElement("arena_extend_strategy"));
 
     /**
      * Layout for field:
@@ -203,7 +185,7 @@ public class OrtCUDAProviderOptions {
      * }
      */
     public static final OfInt arena_extend_strategy$layout() {
-        return arena_extend_strategy$LAYOUT;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static final long arena_extend_strategy$OFFSET = $LAYOUT.byteOffset(groupElement("arena_extend_strategy"));
@@ -215,7 +197,7 @@ public class OrtCUDAProviderOptions {
      * }
      */
     public static final long arena_extend_strategy$offset() {
-        return arena_extend_strategy$OFFSET;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -225,7 +207,7 @@ public class OrtCUDAProviderOptions {
      * }
      */
     public static int arena_extend_strategy(MemorySegment struct) {
-        return struct.get(arena_extend_strategy$LAYOUT, arena_extend_strategy$OFFSET);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -235,11 +217,10 @@ public class OrtCUDAProviderOptions {
      * }
      */
     public static void arena_extend_strategy(MemorySegment struct, int fieldValue) {
-        struct.set(arena_extend_strategy$LAYOUT, arena_extend_strategy$OFFSET, fieldValue);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private static final OfInt do_copy_in_default_stream$LAYOUT =
-            (OfInt) $LAYOUT.select(groupElement("do_copy_in_default_stream"));
+    private static final OfInt do_copy_in_default_stream$LAYOUT = (OfInt) $LAYOUT.select(groupElement("do_copy_in_default_stream"));
 
     /**
      * Layout for field:
@@ -248,11 +229,10 @@ public class OrtCUDAProviderOptions {
      * }
      */
     public static final OfInt do_copy_in_default_stream$layout() {
-        return do_copy_in_default_stream$LAYOUT;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private static final long do_copy_in_default_stream$OFFSET =
-            $LAYOUT.byteOffset(groupElement("do_copy_in_default_stream"));
+    private static final long do_copy_in_default_stream$OFFSET = $LAYOUT.byteOffset(groupElement("do_copy_in_default_stream"));
 
     /**
      * Offset for field:
@@ -261,7 +241,7 @@ public class OrtCUDAProviderOptions {
      * }
      */
     public static final long do_copy_in_default_stream$offset() {
-        return do_copy_in_default_stream$OFFSET;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -271,7 +251,7 @@ public class OrtCUDAProviderOptions {
      * }
      */
     public static int do_copy_in_default_stream(MemorySegment struct) {
-        return struct.get(do_copy_in_default_stream$LAYOUT, do_copy_in_default_stream$OFFSET);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -281,11 +261,10 @@ public class OrtCUDAProviderOptions {
      * }
      */
     public static void do_copy_in_default_stream(MemorySegment struct, int fieldValue) {
-        struct.set(do_copy_in_default_stream$LAYOUT, do_copy_in_default_stream$OFFSET, fieldValue);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private static final OfInt has_user_compute_stream$LAYOUT =
-            (OfInt) $LAYOUT.select(groupElement("has_user_compute_stream"));
+    private static final OfInt has_user_compute_stream$LAYOUT = (OfInt) $LAYOUT.select(groupElement("has_user_compute_stream"));
 
     /**
      * Layout for field:
@@ -294,11 +273,10 @@ public class OrtCUDAProviderOptions {
      * }
      */
     public static final OfInt has_user_compute_stream$layout() {
-        return has_user_compute_stream$LAYOUT;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private static final long has_user_compute_stream$OFFSET =
-            $LAYOUT.byteOffset(groupElement("has_user_compute_stream"));
+    private static final long has_user_compute_stream$OFFSET = $LAYOUT.byteOffset(groupElement("has_user_compute_stream"));
 
     /**
      * Offset for field:
@@ -307,7 +285,7 @@ public class OrtCUDAProviderOptions {
      * }
      */
     public static final long has_user_compute_stream$offset() {
-        return has_user_compute_stream$OFFSET;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -317,7 +295,7 @@ public class OrtCUDAProviderOptions {
      * }
      */
     public static int has_user_compute_stream(MemorySegment struct) {
-        return struct.get(has_user_compute_stream$LAYOUT, has_user_compute_stream$OFFSET);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -327,11 +305,10 @@ public class OrtCUDAProviderOptions {
      * }
      */
     public static void has_user_compute_stream(MemorySegment struct, int fieldValue) {
-        struct.set(has_user_compute_stream$LAYOUT, has_user_compute_stream$OFFSET, fieldValue);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private static final AddressLayout user_compute_stream$LAYOUT =
-            (AddressLayout) $LAYOUT.select(groupElement("user_compute_stream"));
+    private static final AddressLayout user_compute_stream$LAYOUT = (AddressLayout) $LAYOUT.select(groupElement("user_compute_stream"));
 
     /**
      * Layout for field:
@@ -340,7 +317,7 @@ public class OrtCUDAProviderOptions {
      * }
      */
     public static final AddressLayout user_compute_stream$layout() {
-        return user_compute_stream$LAYOUT;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static final long user_compute_stream$OFFSET = $LAYOUT.byteOffset(groupElement("user_compute_stream"));
@@ -352,7 +329,7 @@ public class OrtCUDAProviderOptions {
      * }
      */
     public static final long user_compute_stream$offset() {
-        return user_compute_stream$OFFSET;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -362,7 +339,7 @@ public class OrtCUDAProviderOptions {
      * }
      */
     public static MemorySegment user_compute_stream(MemorySegment struct) {
-        return struct.get(user_compute_stream$LAYOUT, user_compute_stream$OFFSET);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -372,11 +349,10 @@ public class OrtCUDAProviderOptions {
      * }
      */
     public static void user_compute_stream(MemorySegment struct, MemorySegment fieldValue) {
-        struct.set(user_compute_stream$LAYOUT, user_compute_stream$OFFSET, fieldValue);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private static final AddressLayout default_memory_arena_cfg$LAYOUT =
-            (AddressLayout) $LAYOUT.select(groupElement("default_memory_arena_cfg"));
+    private static final AddressLayout default_memory_arena_cfg$LAYOUT = (AddressLayout) $LAYOUT.select(groupElement("default_memory_arena_cfg"));
 
     /**
      * Layout for field:
@@ -385,11 +361,10 @@ public class OrtCUDAProviderOptions {
      * }
      */
     public static final AddressLayout default_memory_arena_cfg$layout() {
-        return default_memory_arena_cfg$LAYOUT;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private static final long default_memory_arena_cfg$OFFSET =
-            $LAYOUT.byteOffset(groupElement("default_memory_arena_cfg"));
+    private static final long default_memory_arena_cfg$OFFSET = $LAYOUT.byteOffset(groupElement("default_memory_arena_cfg"));
 
     /**
      * Offset for field:
@@ -398,7 +373,7 @@ public class OrtCUDAProviderOptions {
      * }
      */
     public static final long default_memory_arena_cfg$offset() {
-        return default_memory_arena_cfg$OFFSET;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -408,7 +383,7 @@ public class OrtCUDAProviderOptions {
      * }
      */
     public static MemorySegment default_memory_arena_cfg(MemorySegment struct) {
-        return struct.get(default_memory_arena_cfg$LAYOUT, default_memory_arena_cfg$OFFSET);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -418,7 +393,7 @@ public class OrtCUDAProviderOptions {
      * }
      */
     public static void default_memory_arena_cfg(MemorySegment struct, MemorySegment fieldValue) {
-        struct.set(default_memory_arena_cfg$LAYOUT, default_memory_arena_cfg$OFFSET, fieldValue);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static final OfInt tunable_op_enable$LAYOUT = (OfInt) $LAYOUT.select(groupElement("tunable_op_enable"));
@@ -430,7 +405,7 @@ public class OrtCUDAProviderOptions {
      * }
      */
     public static final OfInt tunable_op_enable$layout() {
-        return tunable_op_enable$LAYOUT;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static final long tunable_op_enable$OFFSET = $LAYOUT.byteOffset(groupElement("tunable_op_enable"));
@@ -442,7 +417,7 @@ public class OrtCUDAProviderOptions {
      * }
      */
     public static final long tunable_op_enable$offset() {
-        return tunable_op_enable$OFFSET;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -452,7 +427,7 @@ public class OrtCUDAProviderOptions {
      * }
      */
     public static int tunable_op_enable(MemorySegment struct) {
-        return struct.get(tunable_op_enable$LAYOUT, tunable_op_enable$OFFSET);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -462,11 +437,10 @@ public class OrtCUDAProviderOptions {
      * }
      */
     public static void tunable_op_enable(MemorySegment struct, int fieldValue) {
-        struct.set(tunable_op_enable$LAYOUT, tunable_op_enable$OFFSET, fieldValue);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private static final OfInt tunable_op_tuning_enable$LAYOUT =
-            (OfInt) $LAYOUT.select(groupElement("tunable_op_tuning_enable"));
+    private static final OfInt tunable_op_tuning_enable$LAYOUT = (OfInt) $LAYOUT.select(groupElement("tunable_op_tuning_enable"));
 
     /**
      * Layout for field:
@@ -475,11 +449,10 @@ public class OrtCUDAProviderOptions {
      * }
      */
     public static final OfInt tunable_op_tuning_enable$layout() {
-        return tunable_op_tuning_enable$LAYOUT;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private static final long tunable_op_tuning_enable$OFFSET =
-            $LAYOUT.byteOffset(groupElement("tunable_op_tuning_enable"));
+    private static final long tunable_op_tuning_enable$OFFSET = $LAYOUT.byteOffset(groupElement("tunable_op_tuning_enable"));
 
     /**
      * Offset for field:
@@ -488,7 +461,7 @@ public class OrtCUDAProviderOptions {
      * }
      */
     public static final long tunable_op_tuning_enable$offset() {
-        return tunable_op_tuning_enable$OFFSET;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -498,7 +471,7 @@ public class OrtCUDAProviderOptions {
      * }
      */
     public static int tunable_op_tuning_enable(MemorySegment struct) {
-        return struct.get(tunable_op_tuning_enable$LAYOUT, tunable_op_tuning_enable$OFFSET);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -508,11 +481,10 @@ public class OrtCUDAProviderOptions {
      * }
      */
     public static void tunable_op_tuning_enable(MemorySegment struct, int fieldValue) {
-        struct.set(tunable_op_tuning_enable$LAYOUT, tunable_op_tuning_enable$OFFSET, fieldValue);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private static final OfInt tunable_op_max_tuning_duration_ms$LAYOUT =
-            (OfInt) $LAYOUT.select(groupElement("tunable_op_max_tuning_duration_ms"));
+    private static final OfInt tunable_op_max_tuning_duration_ms$LAYOUT = (OfInt) $LAYOUT.select(groupElement("tunable_op_max_tuning_duration_ms"));
 
     /**
      * Layout for field:
@@ -521,11 +493,10 @@ public class OrtCUDAProviderOptions {
      * }
      */
     public static final OfInt tunable_op_max_tuning_duration_ms$layout() {
-        return tunable_op_max_tuning_duration_ms$LAYOUT;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private static final long tunable_op_max_tuning_duration_ms$OFFSET =
-            $LAYOUT.byteOffset(groupElement("tunable_op_max_tuning_duration_ms"));
+    private static final long tunable_op_max_tuning_duration_ms$OFFSET = $LAYOUT.byteOffset(groupElement("tunable_op_max_tuning_duration_ms"));
 
     /**
      * Offset for field:
@@ -534,7 +505,7 @@ public class OrtCUDAProviderOptions {
      * }
      */
     public static final long tunable_op_max_tuning_duration_ms$offset() {
-        return tunable_op_max_tuning_duration_ms$OFFSET;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -544,7 +515,7 @@ public class OrtCUDAProviderOptions {
      * }
      */
     public static int tunable_op_max_tuning_duration_ms(MemorySegment struct) {
-        return struct.get(tunable_op_max_tuning_duration_ms$LAYOUT, tunable_op_max_tuning_duration_ms$OFFSET);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -554,7 +525,7 @@ public class OrtCUDAProviderOptions {
      * }
      */
     public static void tunable_op_max_tuning_duration_ms(MemorySegment struct, int fieldValue) {
-        struct.set(tunable_op_max_tuning_duration_ms$LAYOUT, tunable_op_max_tuning_duration_ms$OFFSET, fieldValue);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -562,21 +533,21 @@ public class OrtCUDAProviderOptions {
      * The returned segment has address {@code arrayParam.address() + index * layout().byteSize()}
      */
     public static MemorySegment asSlice(MemorySegment array, long index) {
-        return array.asSlice(layout().byteSize() * index);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * The size (in bytes) of this struct
      */
     public static long sizeof() {
-        return layout().byteSize();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Allocate a segment of size {@code layout().byteSize()} using {@code allocator}
      */
     public static MemorySegment allocate(SegmentAllocator allocator) {
-        return allocator.allocate(layout());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -584,7 +555,7 @@ public class OrtCUDAProviderOptions {
      * The returned segment has size {@code elementCount * layout().byteSize()}.
      */
     public static MemorySegment allocateArray(long elementCount, SegmentAllocator allocator) {
-        return allocator.allocate(MemoryLayout.sequenceLayout(elementCount, layout()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -592,15 +563,14 @@ public class OrtCUDAProviderOptions {
      * The returned segment has size {@code layout().byteSize()}
      */
     public static MemorySegment reinterpret(MemorySegment addr, Arena arena, Consumer<MemorySegment> cleanup) {
-        return reinterpret(addr, 1, arena, cleanup);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Reinterprets {@code addr} using target {@code arena} and {@code cleanupAction} (if any).
      * The returned segment has size {@code elementCount * layout().byteSize()}
      */
-    public static MemorySegment reinterpret(
-            MemorySegment addr, long elementCount, Arena arena, Consumer<MemorySegment> cleanup) {
-        return addr.reinterpret(layout().byteSize() * elementCount, arena, cleanup);
+    public static MemorySegment reinterpret(MemorySegment addr, long elementCount, Arena arena, Consumer<MemorySegment> cleanup) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

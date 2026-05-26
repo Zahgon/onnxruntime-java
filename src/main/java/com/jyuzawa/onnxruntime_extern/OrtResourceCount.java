@@ -6,7 +6,6 @@ package com.jyuzawa.onnxruntime_extern;
 
 import static java.lang.foreign.MemoryLayout.PathElement.*;
 import static java.lang.foreign.ValueLayout.*;
-
 import java.lang.foreign.*;
 import java.lang.invoke.*;
 import java.util.*;
@@ -31,17 +30,13 @@ public class OrtResourceCount {
         // Should not be called directly
     }
 
-    private static final GroupLayout $LAYOUT = MemoryLayout.structLayout(
-                    onnxruntime_all_h.C_INT.withName("kind"),
-                    onnxruntime_all_h.C_INT.withName("reserved"),
-                    OrtResourceCount.value.layout().withName("value"))
-            .withName("OrtResourceCount");
+    private static final GroupLayout $LAYOUT = MemoryLayout.structLayout(onnxruntime_all_h.C_INT.withName("kind"), onnxruntime_all_h.C_INT.withName("reserved"), OrtResourceCount.value.layout().withName("value")).withName("OrtResourceCount");
 
     /**
      * The layout of this struct
      */
     public static final GroupLayout layout() {
-        return $LAYOUT;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static final OfInt kind$LAYOUT = (OfInt) $LAYOUT.select(groupElement("kind"));
@@ -53,7 +48,7 @@ public class OrtResourceCount {
      * }
      */
     public static final OfInt kind$layout() {
-        return kind$LAYOUT;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static final long kind$OFFSET = $LAYOUT.byteOffset(groupElement("kind"));
@@ -65,7 +60,7 @@ public class OrtResourceCount {
      * }
      */
     public static final long kind$offset() {
-        return kind$OFFSET;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -75,7 +70,7 @@ public class OrtResourceCount {
      * }
      */
     public static int kind(MemorySegment struct) {
-        return struct.get(kind$LAYOUT, kind$OFFSET);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -85,7 +80,7 @@ public class OrtResourceCount {
      * }
      */
     public static void kind(MemorySegment struct, int fieldValue) {
-        struct.set(kind$LAYOUT, kind$OFFSET, fieldValue);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static final OfInt reserved$LAYOUT = (OfInt) $LAYOUT.select(groupElement("reserved"));
@@ -97,7 +92,7 @@ public class OrtResourceCount {
      * }
      */
     public static final OfInt reserved$layout() {
-        return reserved$LAYOUT;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static final long reserved$OFFSET = $LAYOUT.byteOffset(groupElement("reserved"));
@@ -109,7 +104,7 @@ public class OrtResourceCount {
      * }
      */
     public static final long reserved$offset() {
-        return reserved$OFFSET;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -119,7 +114,7 @@ public class OrtResourceCount {
      * }
      */
     public static int reserved(MemorySegment struct) {
-        return struct.get(reserved$LAYOUT, reserved$OFFSET);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -129,7 +124,7 @@ public class OrtResourceCount {
      * }
      */
     public static void reserved(MemorySegment struct, int fieldValue) {
-        struct.set(reserved$LAYOUT, reserved$OFFSET, fieldValue);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -146,16 +141,13 @@ public class OrtResourceCount {
             // Should not be called directly
         }
 
-        private static final GroupLayout $LAYOUT = MemoryLayout.unionLayout(
-                        onnxruntime_all_h.C_LONG.withName("total_bytes"),
-                        MemoryLayout.sequenceLayout(6, onnxruntime_all_h.C_LONG).withName("reserved_words"))
-                .withName("$anon$983:3");
+        private static final GroupLayout $LAYOUT = MemoryLayout.unionLayout(onnxruntime_all_h.C_LONG.withName("total_bytes"), MemoryLayout.sequenceLayout(6, onnxruntime_all_h.C_LONG).withName("reserved_words")).withName("$anon$983:3");
 
         /**
          * The layout of this union
          */
         public static final GroupLayout layout() {
-            return $LAYOUT;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         private static final OfLong total_bytes$LAYOUT = (OfLong) $LAYOUT.select(groupElement("total_bytes"));
@@ -167,7 +159,7 @@ public class OrtResourceCount {
          * }
          */
         public static final OfLong total_bytes$layout() {
-            return total_bytes$LAYOUT;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         private static final long total_bytes$OFFSET = $LAYOUT.byteOffset(groupElement("total_bytes"));
@@ -179,7 +171,7 @@ public class OrtResourceCount {
          * }
          */
         public static final long total_bytes$offset() {
-            return total_bytes$OFFSET;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -189,7 +181,7 @@ public class OrtResourceCount {
          * }
          */
         public static long total_bytes(MemorySegment union) {
-            return union.get(total_bytes$LAYOUT, total_bytes$OFFSET);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -199,11 +191,10 @@ public class OrtResourceCount {
          * }
          */
         public static void total_bytes(MemorySegment union, long fieldValue) {
-            union.set(total_bytes$LAYOUT, total_bytes$OFFSET, fieldValue);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        private static final SequenceLayout reserved_words$LAYOUT =
-                (SequenceLayout) $LAYOUT.select(groupElement("reserved_words"));
+        private static final SequenceLayout reserved_words$LAYOUT = (SequenceLayout) $LAYOUT.select(groupElement("reserved_words"));
 
         /**
          * Layout for field:
@@ -212,7 +203,7 @@ public class OrtResourceCount {
          * }
          */
         public static final SequenceLayout reserved_words$layout() {
-            return reserved_words$LAYOUT;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         private static final long reserved_words$OFFSET = $LAYOUT.byteOffset(groupElement("reserved_words"));
@@ -224,7 +215,7 @@ public class OrtResourceCount {
          * }
          */
         public static final long reserved_words$offset() {
-            return reserved_words$OFFSET;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -234,7 +225,7 @@ public class OrtResourceCount {
          * }
          */
         public static MemorySegment reserved_words(MemorySegment union) {
-            return union.asSlice(reserved_words$OFFSET, reserved_words$LAYOUT.byteSize());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -244,10 +235,10 @@ public class OrtResourceCount {
          * }
          */
         public static void reserved_words(MemorySegment union, MemorySegment fieldValue) {
-            MemorySegment.copy(fieldValue, 0L, union, reserved_words$OFFSET, reserved_words$LAYOUT.byteSize());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        private static long[] reserved_words$DIMS = {6};
+        private static long[] reserved_words$DIMS = { 6 };
 
         /**
          * Dimensions for array field:
@@ -256,7 +247,7 @@ public class OrtResourceCount {
          * }
          */
         public static long[] reserved_words$dimensions() {
-            return reserved_words$DIMS;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         private static final VarHandle reserved_words$ELEM_HANDLE = reserved_words$LAYOUT.varHandle(sequenceElement());
@@ -268,7 +259,7 @@ public class OrtResourceCount {
          * }
          */
         public static long reserved_words(MemorySegment union, long index0) {
-            return (long) reserved_words$ELEM_HANDLE.get(union, reserved_words$OFFSET, index0);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -278,7 +269,7 @@ public class OrtResourceCount {
          * }
          */
         public static void reserved_words(MemorySegment union, long index0, long fieldValue) {
-            reserved_words$ELEM_HANDLE.set(union, reserved_words$OFFSET, index0, fieldValue);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -286,21 +277,21 @@ public class OrtResourceCount {
          * The returned segment has address {@code arrayParam.address() + index * layout().byteSize()}
          */
         public static MemorySegment asSlice(MemorySegment array, long index) {
-            return array.asSlice(layout().byteSize() * index);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
          * The size (in bytes) of this union
          */
         public static long sizeof() {
-            return layout().byteSize();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
          * Allocate a segment of size {@code layout().byteSize()} using {@code allocator}
          */
         public static MemorySegment allocate(SegmentAllocator allocator) {
-            return allocator.allocate(layout());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -308,7 +299,7 @@ public class OrtResourceCount {
          * The returned segment has size {@code elementCount * layout().byteSize()}.
          */
         public static MemorySegment allocateArray(long elementCount, SegmentAllocator allocator) {
-            return allocator.allocate(MemoryLayout.sequenceLayout(elementCount, layout()));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -316,16 +307,15 @@ public class OrtResourceCount {
          * The returned segment has size {@code layout().byteSize()}
          */
         public static MemorySegment reinterpret(MemorySegment addr, Arena arena, Consumer<MemorySegment> cleanup) {
-            return reinterpret(addr, 1, arena, cleanup);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
          * Reinterprets {@code addr} using target {@code arena} and {@code cleanupAction} (if any).
          * The returned segment has size {@code elementCount * layout().byteSize()}
          */
-        public static MemorySegment reinterpret(
-                MemorySegment addr, long elementCount, Arena arena, Consumer<MemorySegment> cleanup) {
-            return addr.reinterpret(layout().byteSize() * elementCount, arena, cleanup);
+        public static MemorySegment reinterpret(MemorySegment addr, long elementCount, Arena arena, Consumer<MemorySegment> cleanup) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -341,7 +331,7 @@ public class OrtResourceCount {
      * }
      */
     public static final GroupLayout value$layout() {
-        return value$LAYOUT;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static final long value$OFFSET = $LAYOUT.byteOffset(groupElement("value"));
@@ -356,7 +346,7 @@ public class OrtResourceCount {
      * }
      */
     public static final long value$offset() {
-        return value$OFFSET;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -369,7 +359,7 @@ public class OrtResourceCount {
      * }
      */
     public static MemorySegment value(MemorySegment struct) {
-        return struct.asSlice(value$OFFSET, value$LAYOUT.byteSize());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -382,7 +372,7 @@ public class OrtResourceCount {
      * }
      */
     public static void value(MemorySegment struct, MemorySegment fieldValue) {
-        MemorySegment.copy(fieldValue, 0L, struct, value$OFFSET, value$LAYOUT.byteSize());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -390,21 +380,21 @@ public class OrtResourceCount {
      * The returned segment has address {@code arrayParam.address() + index * layout().byteSize()}
      */
     public static MemorySegment asSlice(MemorySegment array, long index) {
-        return array.asSlice(layout().byteSize() * index);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * The size (in bytes) of this struct
      */
     public static long sizeof() {
-        return layout().byteSize();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Allocate a segment of size {@code layout().byteSize()} using {@code allocator}
      */
     public static MemorySegment allocate(SegmentAllocator allocator) {
-        return allocator.allocate(layout());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -412,7 +402,7 @@ public class OrtResourceCount {
      * The returned segment has size {@code elementCount * layout().byteSize()}.
      */
     public static MemorySegment allocateArray(long elementCount, SegmentAllocator allocator) {
-        return allocator.allocate(MemoryLayout.sequenceLayout(elementCount, layout()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -420,15 +410,14 @@ public class OrtResourceCount {
      * The returned segment has size {@code layout().byteSize()}
      */
     public static MemorySegment reinterpret(MemorySegment addr, Arena arena, Consumer<MemorySegment> cleanup) {
-        return reinterpret(addr, 1, arena, cleanup);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Reinterprets {@code addr} using target {@code arena} and {@code cleanupAction} (if any).
      * The returned segment has size {@code elementCount * layout().byteSize()}
      */
-    public static MemorySegment reinterpret(
-            MemorySegment addr, long elementCount, Arena arena, Consumer<MemorySegment> cleanup) {
-        return addr.reinterpret(layout().byteSize() * elementCount, arena, cleanup);
+    public static MemorySegment reinterpret(MemorySegment addr, long elementCount, Arena arena, Consumer<MemorySegment> cleanup) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

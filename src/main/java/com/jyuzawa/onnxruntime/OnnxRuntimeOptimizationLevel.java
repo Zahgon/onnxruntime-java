@@ -5,7 +5,6 @@
 package com.jyuzawa.onnxruntime;
 
 import static com.jyuzawa.onnxruntime_extern.onnxruntime_all_h.*;
-
 import java.util.Map;
 
 /**
@@ -14,11 +13,8 @@ import java.util.Map;
  * @since 1.0.0
  */
 public enum OnnxRuntimeOptimizationLevel implements OnnxRuntimeEnum {
-    DISABLE_ALL(ORT_DISABLE_ALL()),
-    ENABLE_BASIC(ORT_ENABLE_BASIC()),
-    ENABLE_EXTENDED(ORT_ENABLE_EXTENDED()),
-    ENABLE_LAYOUT(ORT_ENABLE_LAYOUT()),
-    ENABLE_ALL(ORT_ENABLE_ALL());
+
+    DISABLE_ALL(ORT_DISABLE_ALL()), ENABLE_BASIC(ORT_ENABLE_BASIC()), ENABLE_EXTENDED(ORT_ENABLE_EXTENDED()), ENABLE_LAYOUT(ORT_ENABLE_LAYOUT()), ENABLE_ALL(ORT_ENABLE_ALL());
 
     private final int number;
 
@@ -28,13 +24,12 @@ public enum OnnxRuntimeOptimizationLevel implements OnnxRuntimeEnum {
 
     @Override
     public int getNumber() {
-        return number;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private static final Map<Integer, OnnxRuntimeOptimizationLevel> NUMBER_TO_VALUE =
-            new NumberMap<>(OnnxRuntimeOptimizationLevel.class);
+    private static final Map<Integer, OnnxRuntimeOptimizationLevel> NUMBER_TO_VALUE = new NumberMap<>(OnnxRuntimeOptimizationLevel.class);
 
     public static final OnnxRuntimeOptimizationLevel forNumber(int number) {
-        return NUMBER_TO_VALUE.getOrDefault(number, DISABLE_ALL);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

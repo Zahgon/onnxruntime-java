@@ -15,22 +15,21 @@ final class ExecutionProviderTensorRTConfig extends ExecutionProviderObjectConfi
 
     @Override
     protected MemorySegment create(ApiImpl api, MemorySegment out) {
-        return api.CreateTensorRTProviderOptions.apply(out);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected void release(ApiImpl api, MemorySegment config) {
-        api.ReleaseTensorRTProviderOptions.apply(config);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    protected MemorySegment update(
-            ApiImpl api, MemorySegment config, MemorySegment keys, MemorySegment values, int numProperties) {
-        return api.UpdateTensorRTProviderOptions.apply(config, keys, values, numProperties);
+    protected MemorySegment update(ApiImpl api, MemorySegment config, MemorySegment keys, MemorySegment values, int numProperties) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected MemorySegment append(ApiImpl api, MemorySegment sessionOptions, MemorySegment config) {
-        return api.SessionOptionsAppendExecutionProvider_TensorRT_V2.apply(sessionOptions, config);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

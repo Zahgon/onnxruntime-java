@@ -9,7 +9,9 @@ import java.lang.foreign.MemorySegment;
 final class NodeInfoImpl implements NodeInfo {
 
     private final String name;
+
     final MemorySegment nameSegment;
+
     private final TypeInfoImpl typeInfo;
 
     NodeInfoImpl(String name, MemorySegment nameSegment, TypeInfoImpl typeInfo) {
@@ -20,16 +22,16 @@ final class NodeInfoImpl implements NodeInfo {
 
     @Override
     public String getName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public TypeInfoImpl getTypeInfo() {
-        return typeInfo;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "{NodeInfo: name=" + name + ", typeInfo=" + typeInfo + "}";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }
